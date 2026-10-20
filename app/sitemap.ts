@@ -3,8 +3,9 @@ import fs from 'fs';
 import path from 'path';
 import matter from 'gray-matter';
 
-export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = 'https://www.medwisetech.co.ke';
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  // Updated to use the complete organization domain name
+  const baseUrl = 'https://www.medwisetechnicalconsulting.co.ke';
 
   // 1. Core Static Pages
   const staticRoutes: MetadataRoute.Sitemap = [
@@ -23,7 +24,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   // 2. Dynamic Blog Routes from MDX content directory
   let blogRoutes: MetadataRoute.Sitemap = [];
-  
   try {
     const blogDirectory = path.join(process.cwd(), 'content/blog');
     if (fs.existsSync(blogDirectory)) {
@@ -35,11 +35,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
           const fileContent = fs.readFileSync(filePath, 'utf8');
           const { data } = matter(fileContent);
           const slug = file.replace(/\.mdx$/, '');
-
+          
           return {
             url: `${baseUrl}/blog/${slug}`,
             lastModified: data.date ? new Date(data.date) : new Date(),
-            changeFrequency: 'monthly',
+            changeFrequency: 'monthly' as const,
             priority: 0.6,
           };
         });
