@@ -10,7 +10,7 @@ import {
   Activity,
   Layers,
 } from 'lucide-react';
-import { OtherDepartmentProduct, OTHER_PRODUCTS_CATALOG } from '@/lib/otherProducts';
+import { OtherDepartmentProduct, OTHER_PRODUCTS_CATALOG } from '@/lib/homecareOrthopaedic';
 import OtherProductCard from './OtherProductCard';
 import OtherProductSpecModal from './OtherProductSpecModal';
 
