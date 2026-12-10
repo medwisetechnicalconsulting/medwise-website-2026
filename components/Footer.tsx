@@ -230,9 +230,6 @@ export default function Footer() {
             <Link href="/contact" className="hover:text-[hsl(var(--foreground))] transition-colors">
               Contact
             </Link>
-            <Link href="/admin" className="hover:text-[hsl(var(--foreground))] transition-colors">
-              Admin Portal
-            </Link>
           </div>
         </div>
 

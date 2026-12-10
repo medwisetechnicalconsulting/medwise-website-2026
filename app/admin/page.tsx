@@ -164,6 +164,20 @@ export default function AdminDashboardPage() {
     setIsAuthenticated(false);
   };
 
+  // fetch() for admin API routes: sends the session token and logs out when it has expired.
+  const adminFetch = async (url: string, init: RequestInit = {}) => {
+    const token = sessionStorage.getItem('medwise_admin_token') ?? '';
+    const res = await fetch(url, {
+      ...init,
+      headers: { ...init.headers, Authorization: `Bearer ${token}` },
+    });
+    if (res.status === 401) {
+      handleLogout();
+      showNotification('Session expired. Please log in again.');
+    }
+    return res;
+  };
+
   const fetchInitialData = async () => {
     fetchPosts();
     fetchServices();
@@ -174,7 +188,7 @@ export default function AdminDashboardPage() {
   const fetchPosts = async () => {
     setLoadingPosts(true);
     try {
-      const res = await fetch('/api/admin/blogs');
+      const res = await adminFetch('/api/admin/blogs');
       const data = await res.json();
       if (Array.isArray(data)) {
         setPosts(data);
@@ -207,7 +221,7 @@ export default function AdminDashboardPage() {
     setEditingSlug(slug);
     setPreviewMode(false);
     try {
-      const res = await fetch(`/api/admin/blogs?slug=${slug}`);
+      const res = await adminFetch(`/api/admin/blogs?slug=${slug}`);
       const data = await res.json();
       if (data && data.title) {
         setBlogFormData({
@@ -241,7 +255,7 @@ export default function AdminDashboardPage() {
         ...blogFormData,
       };
 
-      const res = await fetch('/api/admin/blogs', {
+      const res = await adminFetch('/api/admin/blogs', {
         method,
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),
@@ -269,7 +283,7 @@ export default function AdminDashboardPage() {
     }
 
     try {
-      const res = await fetch(`/api/admin/blogs?slug=${slug}`, { method: 'DELETE' });
+      const res = await adminFetch(`/api/admin/blogs?slug=${slug}`, { method: 'DELETE' });
       const data = await res.json();
       if (data.success) {
         showNotification(`Deleted "${title}" successfully`);
@@ -287,7 +301,7 @@ export default function AdminDashboardPage() {
   const fetchServices = async () => {
     setLoadingServices(true);
     try {
-      const res = await fetch('/api/admin/services');
+      const res = await adminFetch('/api/admin/services');
       const data = await res.json();
       if (Array.isArray(data)) {
         setServices(data);
@@ -347,7 +361,7 @@ export default function AdminDashboardPage() {
         image: serviceFormData.image,
       };
 
-      const res = await fetch('/api/admin/services', {
+      const res = await adminFetch('/api/admin/services', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),
@@ -373,7 +387,7 @@ export default function AdminDashboardPage() {
     if (!confirm(`Delete service "${title}"?`)) return;
 
     try {
-      const res = await fetch(`/api/admin/services?id=${id}`, { method: 'DELETE' });
+      const res = await adminFetch(`/api/admin/services?id=${id}`, { method: 'DELETE' });
       const data = await res.json();
       if (data.success) {
         showNotification(`Service "${title}" deleted`);
@@ -388,7 +402,7 @@ export default function AdminDashboardPage() {
   const fetchSettings = async () => {
     setLoadingSettings(true);
     try {
-      const res = await fetch('/api/admin/settings');
+      const res = await adminFetch('/api/admin/settings');
       const data = await res.json();
       if (data && data.siteTitle) {
         setSettings(data);
@@ -405,7 +419,7 @@ export default function AdminDashboardPage() {
     setSavingSettings(true);
 
     try {
-      const res = await fetch('/api/admin/settings', {
+      const res = await adminFetch('/api/admin/settings', {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(settings),

@@ -38,12 +38,12 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     title: service.seoTitle,
     description: service.metaDescription,
     alternates: {
-      canonical: `https://www.medwisetechnicalconsulting.co.ke/services/${service.slug}`,
+      canonical: `${SITE_CONFIG.url}/services/${service.slug}`,
     },
     openGraph: {
       title: service.seoTitle,
       description: service.metaDescription,
-      url: `https://www.medwisetechnicalconsulting.co.ke/services/${service.slug}`,
+      url: `${SITE_CONFIG.url}/services/${service.slug}`,
       siteName: 'Medwise Technical Consulting',
       locale: 'en_KE',
       type: 'article',
@@ -74,7 +74,7 @@ export default async function IndividualServicePage({ params }: PageProps) {
       '@type': 'MedicalBusiness',
       name: 'Medwise Technical Consulting',
       telephone: SITE_CONFIG.telephone,
-      url: 'https://www.medwisetechnicalconsulting.co.ke',
+      url: SITE_CONFIG.url,
     },
     areaServed: {
       '@type': 'Country',

@@ -2,43 +2,56 @@ import { MetadataRoute } from 'next';
 import fs from 'fs';
 import path from 'path';
 import matter from 'gray-matter';
+import { SITE_CONFIG } from '@/lib/seo/schema';
+import { SERVICES_DATA } from '@/lib/services-data';
 
-export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  // Updated to use the complete organization domain name
-  const baseUrl = 'https://www.medwisetechnicalconsulting.co.ke';
+type ChangeFrequency = NonNullable<MetadataRoute.Sitemap[number]['changeFrequency']>;
 
-  // 1. Core Static Pages
-  const staticRoutes: MetadataRoute.Sitemap = [
+export default function sitemap(): MetadataRoute.Sitemap {
+  const baseUrl = SITE_CONFIG.url;
+  const now = new Date();
+
+  // 1. Core static pages
+  const staticPages: { route: string; priority: number; changeFrequency: ChangeFrequency }[] = [
     { route: '', priority: 1.0, changeFrequency: 'weekly' },
-    { route: '/services', priority: 0.8, changeFrequency: 'weekly' },
+    { route: '/services', priority: 0.9, changeFrequency: 'monthly' },
     { route: '/products', priority: 0.9, changeFrequency: 'weekly' },
+    { route: '/products/consumables', priority: 0.8, changeFrequency: 'weekly' },
     { route: '/products/spare-parts', priority: 0.8, changeFrequency: 'weekly' },
+    { route: '/products/others', priority: 0.8, changeFrequency: 'weekly' },
     { route: '/about', priority: 0.7, changeFrequency: 'monthly' },
-    { route: '/blog', priority: 0.8, changeFrequency: 'daily' },
-  ].map((item) => ({
-    url: `${baseUrl}${item.route}`,
-    lastModified: new Date(),
-    changeFrequency: item.changeFrequency as 'weekly' | 'monthly' | 'daily',
-    priority: item.priority,
+    { route: '/contact', priority: 0.7, changeFrequency: 'monthly' },
+    { route: '/blog', priority: 0.8, changeFrequency: 'weekly' },
+  ];
+
+  const staticRoutes: MetadataRoute.Sitemap = staticPages.map((page) => ({
+    url: `${baseUrl}${page.route}`,
+    lastModified: now,
+    changeFrequency: page.changeFrequency,
+    priority: page.priority,
   }));
 
-  // 2. Dynamic Blog Routes from MDX content directory
+  // 2. Individual service pages (/services/[slug])
+  const serviceRoutes: MetadataRoute.Sitemap = Object.values(SERVICES_DATA).map((service) => ({
+    url: `${baseUrl}/services/${service.slug}`,
+    lastModified: now,
+    changeFrequency: 'monthly',
+    priority: 0.8,
+  }));
+
+  // 3. Blog posts from the MDX content directory
   let blogRoutes: MetadataRoute.Sitemap = [];
   try {
     const blogDirectory = path.join(process.cwd(), 'content/blog');
     if (fs.existsSync(blogDirectory)) {
-      const filenames = fs.readdirSync(blogDirectory);
-      blogRoutes = filenames
+      blogRoutes = fs
+        .readdirSync(blogDirectory)
         .filter((file) => file.endsWith('.mdx'))
         .map((file) => {
-          const filePath = path.join(blogDirectory, file);
-          const fileContent = fs.readFileSync(filePath, 'utf8');
-          const { data } = matter(fileContent);
-          const slug = file.replace(/\.mdx$/, '');
-          
+          const { data } = matter(fs.readFileSync(path.join(blogDirectory, file), 'utf8'));
           return {
-            url: `${baseUrl}/blog/${slug}`,
-            lastModified: data.date ? new Date(data.date) : new Date(),
+            url: `${baseUrl}/blog/${file.replace(/\.mdx$/, '')}`,
+            lastModified: data.date ? new Date(data.date) : now,
             changeFrequency: 'monthly' as const,
             priority: 0.6,
           };
@@ -48,5 +61,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     console.error('Failed to parse blog directory for sitemap:', error);
   }
 
-  return [...staticRoutes, ...blogRoutes];
+  return [...staticRoutes, ...serviceRoutes, ...blogRoutes];
 }

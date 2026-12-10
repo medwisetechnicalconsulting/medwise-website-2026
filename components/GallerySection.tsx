@@ -350,7 +350,7 @@ export default function GallerySection() {
           '@type': 'ImageObject',
           name: photo.title,
           caption: `${photo.title} at ${facility.facility}, ${facility.location}`,
-          contentUrl: `https://medwisetechnicalconsulting.co.ke${photo.image}`,
+          contentUrl: `${SITE_CONFIG.url}${photo.image}`,
           description: photo.caption,
         },
       }))

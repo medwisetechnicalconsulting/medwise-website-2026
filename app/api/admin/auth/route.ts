@@ -1,16 +1,19 @@
 import { NextResponse } from 'next/server';
-
-const ADMIN_PASSCODE = process.env.ADMIN_PASSCODE || 'medwise2026';
+import { checkPasscode, createAdminToken, isAdminConfigured } from '@/lib/admin-auth';
 
 export async function POST(request: Request) {
+  if (!isAdminConfigured()) {
+    return NextResponse.json(
+      { success: false, error: 'Admin login is disabled: ADMIN_PASSCODE is not set on the server.' },
+      { status: 503 }
+    );
+  }
+
   try {
     const { passcode } = await request.json();
 
-    if (passcode === ADMIN_PASSCODE) {
-      return NextResponse.json({
-        success: true,
-        token: 'medwise_admin_authenticated_session_token_2026',
-      });
+    if (checkPasscode(passcode)) {
+      return NextResponse.json({ success: true, token: createAdminToken() });
     }
 
     return NextResponse.json(

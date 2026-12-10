@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { requireAdmin } from '@/lib/admin-auth';
 import fs from 'fs';
 import path from 'path';
 
@@ -28,7 +29,10 @@ function writeSettingsData(data: unknown) {
   fs.writeFileSync(SETTINGS_FILE, JSON.stringify(data, null, 2), 'utf8');
 }
 
-export async function GET() {
+export async function GET(request: Request) {
+  const denied = requireAdmin(request);
+  if (denied) return denied;
+
   try {
     const settings = readSettingsData();
     return NextResponse.json(settings);
@@ -39,6 +43,9 @@ export async function GET() {
 }
 
 export async function PUT(request: Request) {
+  const denied = requireAdmin(request);
+  if (denied) return denied;
+
   try {
     const updatedSettings = await request.json();
     writeSettingsData(updatedSettings);
