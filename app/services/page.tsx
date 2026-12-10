@@ -13,15 +13,15 @@ import { SERVICES_DATA } from '@/lib/services-data';
 import ServiceCard from '@/components/ServiceCard';
 
 export const metadata: Metadata = {
-  title: 'Medical Equipment Consulting & Technical Services in Kenya | Medwise Technical Consulting',
+  title: 'Medical Equipment Consulting & Technical Services Kenya',
   description: 'Independent medical equipment technical consulting, installation, preventive maintenance, repair, calibration, and procurement guidance for healthcare facilities across Kenya.',
   alternates: {
-    canonical: 'https://www.medwisetechnicalconsulting.co.ke/services',
+    canonical: `${SITE_CONFIG.url}/services`,
   },
   openGraph: {
     title: 'Medical Equipment Consulting & Technical Services in Kenya',
     description: 'Comprehensive biomedical engineering field support from pre-purchase guidance to maintenance and calibration across Kenya.',
-    url: 'https://www.medwisetechnicalconsulting.co.ke/services',
+    url: `${SITE_CONFIG.url}/services`,
     siteName: 'Medwise Technical Consulting',
     locale: 'en_KE',
     type: 'website',

@@ -11,11 +11,11 @@ export default function FinalCtaSection() {
         
         <h2 className="font-extrabold text-[clamp(2.2rem,4vw,3.8rem)] tracking-[-0.03em] text-white leading-tight">
           Equip your healthcare facility <br />
-          with absolute certainty.
+          with confidence.
         </h2>
 
         <p className="font-light text-base text-white/75 mt-5 max-w-lg mx-auto leading-relaxed">
-          Request an independent technical consultation or medical equipment quotation in under 2 minutes. Transparent pricing with zero brand bias.
+          Request an independent technical consultation or medical equipment quotation in under 2 minutes. We recommend equipment on fit and running cost, not brand.
         </p>
 
         {/* CTA Row */}
@@ -38,8 +38,8 @@ export default function FinalCtaSection() {
 
         {/* Trust Line */}
         <div className="flex justify-center gap-6 sm:gap-8 flex-wrap mt-9 font-light text-sm text-white/60">
-          <span>✓ Flat-rate transparent pricing</span>
-          <span>✓ Certified metrology calibration</span>
+          <span>✓ 4-hour average emergency response</span>
+          <span>✓ Certified calibration</span>
           <span>✓ 10-year support commitment</span>
         </div>
 

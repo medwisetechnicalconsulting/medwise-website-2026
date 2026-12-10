@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
 import {
   MessageSquare,
   Info,
@@ -15,7 +16,7 @@ import {
   Copy,
   CheckCheck,
 } from 'lucide-react';
-import { Product, getProductWhatsAppUrl } from '@/lib/products';
+import { Product, getProductWhatsAppUrl, getProductPath } from '@/lib/products';
 import { SITE_CONFIG } from '@/lib/seo/schema';
 
 interface ProductCardProps {
@@ -29,7 +30,7 @@ export default function ProductCard({ product, onOpenSpecs }: ProductCardProps) 
 
   const currentUrl = typeof window !== 'undefined' ? window.location.origin : '';
   const waUrl = getProductWhatsAppUrl(product, { customBaseUrl: currentUrl });
-  const shareableUrl = `${currentUrl || SITE_CONFIG.url}/products#${product.id}`;
+  const shareableUrl = `${currentUrl || SITE_CONFIG.url}${getProductPath(product.id)}`;
 
   const copyProductLink = async (e: React.MouseEvent) => {
     e.preventDefault();
@@ -97,13 +98,16 @@ export default function ProductCard({ product, onOpenSpecs }: ProductCardProps) 
         {/* Product Visual Area */}
         <div className="relative mb-4 flex h-48 w-full items-center justify-center overflow-hidden rounded-xl bg-[hsl(var(--muted))] border border-[hsl(var(--border))] p-4">
           {product.image && !imgError ? (
-            <img
-              src={product.image}
-              alt={product.name}
-              onError={() => setImgError(true)}
-              className="h-full w-full object-contain transition-transform duration-300 group-hover:scale-105"
-              loading="lazy"
-            />
+            <div className="relative h-full w-full">
+              <Image
+                src={product.image}
+                alt={product.name}
+                onError={() => setImgError(true)}
+                fill
+                sizes="(max-width: 768px) 90vw, (max-width: 1200px) 45vw, 360px"
+                className="object-contain transition-transform duration-300 group-hover:scale-105"
+              />
+            </div>
           ) : (
             <div className="flex flex-col items-center justify-center text-center">
               <div className="flex h-12 w-12 items-center justify-center rounded-full bg-white shadow-xs border border-[hsl(var(--border))]">
@@ -140,7 +144,9 @@ export default function ProductCard({ product, onOpenSpecs }: ProductCardProps) 
 
         {/* Product Title & Tagline */}
         <h3 className="font-bold text-base text-[hsl(var(--foreground))] group-hover:text-[hsl(var(--primary))] transition-colors leading-snug line-clamp-2">
-          {product.name}
+          <Link href={getProductPath(product.id)} className="hover:underline">
+            {product.name}
+          </Link>
         </h3>
         <p className="mt-1.5 font-light text-xs text-[hsl(var(--muted-foreground))] line-clamp-2 leading-relaxed">
           {product.tagline}
@@ -159,17 +165,14 @@ export default function ProductCard({ product, onOpenSpecs }: ProductCardProps) 
 
       {/* Action Section */}
       <div className="pt-2 space-y-2.5">
-        <button
-          type="button"
-          onClick={(e) => {
-            e.stopPropagation();
-            onOpenSpecs(product);
-          }}
+        <Link
+          href={getProductPath(product.id)}
+          onClick={(e) => e.stopPropagation()}
           className="btn-pill-secondary w-full py-2.5 text-xs font-semibold min-h-[40px]"
         >
           <Info className="w-3.5 h-3.5 text-[hsl(var(--primary))]" />
-          <span>Technical Specifications</span>
-        </button>
+          <span>Full Details &amp; Specifications</span>
+        </Link>
 
         <a
           href={waUrl}

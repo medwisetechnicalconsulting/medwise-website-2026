@@ -2,6 +2,7 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
+import { formatDate } from '@/lib/utils';
 import { Calendar, Clock, ArrowRight } from 'lucide-react';
 import type { BlogPostMeta } from '@/lib/mdx';
 
@@ -50,7 +51,7 @@ export default function AnimatedBlogCards({ posts }: { posts: BlogPostMeta[] }) 
             <div className="pt-4 border-t border-[hsl(var(--border))] flex items-center justify-between text-xs mt-6">
               <div className="flex items-center gap-1.5 text-[hsl(var(--muted-foreground))] font-light">
                 <Calendar className="w-3.5 h-3.5" />
-                <span>{post.date}</span>
+                <time dateTime={post.date}>{formatDate(post.date)}</time>
               </div>
               <Link
                 href={`/blog/${post.slug}`}

@@ -4,7 +4,7 @@ import { getBreadcrumbSchema, SITE_CONFIG } from '@/lib/seo/schema';
 import CtaBanner from '@/components/CtaBanner';
 
 export const metadata: Metadata = {
-  title: 'About Us | Medwise Technical Consulting Kenya',
+  title: 'About Us: Biomedical Engineers in Kisumu & Nairobi',
   description:
     'Learn about Medwise Technical Consulting in Kisumu and Nairobi, our biomedical engineering team, and our mission to provide independent medical device advice and maintenance across Kenya.',
   alternates: {
@@ -19,8 +19,6 @@ export const metadata: Metadata = {
     images: [
       {
         url: SITE_CONFIG.ogImage,
-        width: 1200,
-        height: 630,
         alt: `${SITE_CONFIG.name}: Biomedical Engineering Team & Mission`,
       },
     ],
@@ -87,7 +85,7 @@ export default function AboutPage() {
               Supporting Diagnostic Labs &amp; Hospitals Across Kenya
             </h2>
             <p className="text-sm sm:text-base text-slate-600 leading-relaxed font-normal">
-              Our engineering team handles pre-purchase technical assessments, equipment commissioning, preventative maintenance, and metrology calibration so your clinical analyzers deliver dependable results every test cycle.
+              Our engineering team handles pre-purchase technical assessments, equipment commissioning, preventative maintenance, and calibration so your clinical analyzers deliver dependable results every test cycle.
             </p>
           </div>
 

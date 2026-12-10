@@ -35,9 +35,9 @@ const SERVICES: ServiceItem[] = [
   },
   {
     id: 'installation',
-    badge: 'VERIFIED METROLOGY',
+    badge: 'CALIBRATION CERTIFICATE',
     title: 'Installation & Calibration',
-    description: 'Electrical and mechanical setup with certified metrological calibration traceable to international hospital standards.',
+    description: 'Electrical and mechanical setup, then calibration with a traceable certificate.',
     image: '/images/services/installation-calibration.png',
     alt: 'Engineer performing calibration and electrical safety testing',
     gradientBg: 'from-emerald-50 to-emerald-100/40',
@@ -62,7 +62,7 @@ const SERVICES: ServiceItem[] = [
   },
   {
     id: 'emergency',
-    badge: '24/7 RAPID DISPATCH',
+    badge: '4-HOUR RESPONSE',
     title: 'Urgent Breakdown & Board Repair',
     description: 'Motor PCB board repairs, hydraulic pump troubleshooting, and rapid engineer dispatch across Kenya.',
     image: '/images/gallery/lukanji-2.jpeg',
@@ -79,12 +79,8 @@ export default function ServicesSection() {
         {/* Header Row */}
         <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-12 sm:mb-14 gap-6">
           <div>
-            <span className="font-semibold text-[0.68rem] tracking-[0.2em] uppercase text-[hsl(var(--primary))] block mb-3">
-              OUR SERVICES
-            </span>
             <h2 className="font-extrabold text-[clamp(2rem,3.2vw,2.8rem)] tracking-[-0.025em] leading-[1.15] text-[hsl(var(--foreground))]">
-              Biomedical advisory, sourcing, and <br className="hidden sm:inline" />
-              everything in between.
+              What we do
             </h2>
           </div>
 

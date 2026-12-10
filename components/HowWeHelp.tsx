@@ -20,10 +20,10 @@ export default function HowWeHelp() {
     },
     {
       number: '03',
-      title: 'Sourcing & Metrology',
-      description: 'We manage secure delivery, mechanical placement, electrical stabilization, and certified metrological calibration.',
+      title: 'Delivery & Installation',
+      description: 'We deliver, position and connect the equipment, check the power supply, and calibrate it.',
       image: '/images/services/installation-calibration.png',
-      alt: 'Biomedical engineer executing precision equipment calibration',
+      alt: 'Biomedical engineer calibrating equipment',
     },
     {
       number: '04',
@@ -40,11 +40,8 @@ export default function HowWeHelp() {
         
         {/* Label + H2 */}
         <div className="text-center mb-14 sm:mb-16">
-          <span className="font-semibold text-xs tracking-[0.2em] uppercase text-[hsl(var(--primary))] block mb-3">
-            HOW IT WORKS
-          </span>
           <h2 className="font-extrabold text-[clamp(2rem,3.2vw,2.8rem)] tracking-[-0.025em] text-[hsl(var(--foreground))]">
-            From clinical audit to turnkey diagnostic operation.
+            How a project runs
           </h2>
         </div>
 

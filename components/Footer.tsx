@@ -99,7 +99,7 @@ export default function Footer() {
               </li>
               <li>
                 <Link href="/services#emergency" className="hover:text-[hsl(var(--primary))] transition-colors">
-                  24/7 Breakdown &amp; PCB Repair
+                  Breakdown &amp; PCB Repair
                 </Link>
               </li>
             </ul>
@@ -159,7 +159,7 @@ export default function Footer() {
               <p>Saturday: 9:00am &ndash; 1:00pm</p>
               <p className="text-[hsl(var(--muted-foreground))] text-xs">Sunday: Emergency Dispatch Only</p>
               <p className="text-[hsl(var(--primary))] font-bold text-xs pt-2">
-                ⚡ 24/7 Emergency: {SITE_CONFIG.telephone}
+                ⚡ Emergency line: {SITE_CONFIG.telephone}
               </p>
             </div>
 
@@ -229,9 +229,6 @@ export default function Footer() {
             </Link>
             <Link href="/contact" className="hover:text-[hsl(var(--foreground))] transition-colors">
               Contact
-            </Link>
-            <Link href="/admin" className="hover:text-[hsl(var(--foreground))] transition-colors">
-              Admin Portal
             </Link>
           </div>
         </div>

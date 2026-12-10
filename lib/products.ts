@@ -264,7 +264,7 @@ export const PRODUCTS_CATALOG: Product[] = [
       { label: 'Connectivity', value: 'LAN port (HL7 protocol for LIS/HIS), USB ports' },
       { label: 'Reagent Management', value: 'On-board RFID reagent tracking with 3 routine reagents' },
     ],
-    warranty: '1 Year Full Warranty + Medwise Professional Metrological Calibration',
+    warranty: '1 Year Full Warranty + Medwise Professional Calibration',
     delivery: 'Nationwide Kenyan delivery with hands-on biomedical engineer installation',
   },
   {
@@ -313,7 +313,6 @@ export const PRODUCTS_CATALOG: Product[] = [
     price: 900000,
     priceFormatted: 'KSh 900,000',
     tagline: 'High-speed 60 T/H 5-part analyzer with 25 diagnostic + 6 research parameters.',
-    image: '/images/products/dymind-df-55.webp',
     description:
       'The Dymind DF 55 is a precision 5-part hematology analyzer built with flow cytometry (FCM) and tri-angle laser scatter. Capable of analyzing 60 samples per hour with 20 μL aspiration, it offers 25 diagnostic parameters plus 6 advanced research parameters (including NRBC & immature cells), backed by 100,000-record storage.',
     badge: '25+6 Parameters (NRBC)',
@@ -545,7 +544,7 @@ export const PRODUCTS_CATALOG: Product[] = [
     image: '/images/products/mindray-bs-240.webp',
     description:
       'The Mindray BS-240 is an industry-benchmark fully automated benchtop chemistry analyzer offering up to 200 photometric tests/hour (expandable to 400 tests/hour with optional ISE). Featuring an 80-position refrigerated carousel, reusable reaction cuvettes with automated step-washing, and 100 μL micro-reaction volume, it sets the gold standard for clinical reliability.',
-    badge: 'Industry Gold Standard',
+    badge: 'Up to 400 Tests/Hour',
     highlights: [
       'Throughput: 200 tests/hour (up to 400 T/H with ISE)',
       'Flexible 80 reagent positions + 40 sample positions',
@@ -1041,7 +1040,7 @@ export function getProductWhatsAppUrl(
   options?: { customBaseUrl?: string }
 ): string {
   const baseUrl = (options?.customBaseUrl || SITE_CONFIG.url || 'https://www.medwisetechnicalconsulting.co.ke').replace(/\/$/, '');
-  const productUrl = `${baseUrl}/products#${product.id}`;
+  const productUrl = `${baseUrl}${getProductPath(product.id)}`;
 
   const message = [
     `Hello Medwise Technical Consulting,`,
@@ -1055,4 +1054,13 @@ export function getProductWhatsAppUrl(
   ].join('\n');
 
   return `https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${encodeURIComponent(message)}`;
+}
+
+/** Path of a product's own detail page, e.g. /products/mindray-bc-10 */
+export function getProductPath(id: string): string {
+  return `/products/${id}`;
+}
+
+export function getProductById(id: string): Product | undefined {
+  return PRODUCTS_CATALOG.find((product) => product.id === id);
 }

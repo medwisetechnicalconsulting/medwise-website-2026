@@ -30,12 +30,8 @@ export default function ServiceAreasSection() {
         
         {/* LEFT: Copy & Tag Cloud */}
         <div>
-          <span className="font-semibold text-xs tracking-[0.2em] uppercase text-[hsl(var(--primary))] block mb-3">
-            SERVICE AREAS &amp; DISPATCH
-          </span>
-
           <h2 className="font-extrabold text-2xl sm:text-3xl tracking-[-0.02em] text-[hsl(var(--foreground))]">
-            We cover Western Kenya, Nairobi, and nationwide.
+            Where we work
           </h2>
 
           <p className="font-light text-base text-[hsl(var(--muted-foreground))] mt-3 leading-relaxed">

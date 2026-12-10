@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { requireAdmin } from '@/lib/admin-auth';
 import fs from 'fs';
 import path from 'path';
 
@@ -9,11 +10,11 @@ function readSettingsData() {
     return {
       siteTitle: 'Medwise Technical Consulting',
       siteDescription: 'Independent Biomedical Engineering Advisory & Equipment Calibration in Kenya.',
-      contactEmail: 'info@medwise.co.ke',
-      contactPhone: '+254 700 000 000',
-      whatsappPhone: '+254 700 000 000',
-      officeAddress: 'Nairobi, Kenya',
-      emergencyHotline: '+254 711 000 000',
+      contactEmail: 'medwisetechnicalconsulting@gmail.com',
+      contactPhone: '+254117233522',
+      whatsappPhone: '+254117233522',
+      officeAddress: 'Kisumu-Kakamega Road, Kisumu, Kenya',
+      emergencyHotline: '+254117233522',
     };
   }
   const fileContents = fs.readFileSync(SETTINGS_FILE, 'utf8');
@@ -28,7 +29,10 @@ function writeSettingsData(data: unknown) {
   fs.writeFileSync(SETTINGS_FILE, JSON.stringify(data, null, 2), 'utf8');
 }
 
-export async function GET() {
+export async function GET(request: Request) {
+  const denied = requireAdmin(request);
+  if (denied) return denied;
+
   try {
     const settings = readSettingsData();
     return NextResponse.json(settings);
@@ -39,6 +43,9 @@ export async function GET() {
 }
 
 export async function PUT(request: Request) {
+  const denied = requireAdmin(request);
+  if (denied) return denied;
+
   try {
     const updatedSettings = await request.json();
     writeSettingsData(updatedSettings);

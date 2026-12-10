@@ -107,11 +107,11 @@ export default function AdminDashboardPage() {
   const [settings, setSettings] = useState<SiteSettings>({
     siteTitle: 'Medwise Technical Consulting',
     siteDescription: 'Independent Biomedical Engineering Advisory & Equipment Calibration in Kenya.',
-    contactEmail: 'info@medwise.co.ke',
-    contactPhone: '+254 700 000 000',
-    whatsappPhone: '+254 700 000 000',
-    officeAddress: 'Nairobi, Kenya',
-    emergencyHotline: '+254 711 000 000',
+    contactEmail: 'medwisetechnicalconsulting@gmail.com',
+    contactPhone: '+254117233522',
+    whatsappPhone: '+254117233522',
+    officeAddress: 'Kisumu-Kakamega Road, Kisumu, Kenya',
+    emergencyHotline: '+254117233522',
   });
   const [loadingSettings, setLoadingSettings] = useState<boolean>(false);
   const [savingSettings, setSavingSettings] = useState<boolean>(false);
@@ -164,6 +164,20 @@ export default function AdminDashboardPage() {
     setIsAuthenticated(false);
   };
 
+  // fetch() for admin API routes: sends the session token and logs out when it has expired.
+  const adminFetch = async (url: string, init: RequestInit = {}) => {
+    const token = sessionStorage.getItem('medwise_admin_token') ?? '';
+    const res = await fetch(url, {
+      ...init,
+      headers: { ...init.headers, Authorization: `Bearer ${token}` },
+    });
+    if (res.status === 401) {
+      handleLogout();
+      showNotification('Session expired. Please log in again.');
+    }
+    return res;
+  };
+
   const fetchInitialData = async () => {
     fetchPosts();
     fetchServices();
@@ -174,7 +188,7 @@ export default function AdminDashboardPage() {
   const fetchPosts = async () => {
     setLoadingPosts(true);
     try {
-      const res = await fetch('/api/admin/blogs');
+      const res = await adminFetch('/api/admin/blogs');
       const data = await res.json();
       if (Array.isArray(data)) {
         setPosts(data);
@@ -207,7 +221,7 @@ export default function AdminDashboardPage() {
     setEditingSlug(slug);
     setPreviewMode(false);
     try {
-      const res = await fetch(`/api/admin/blogs?slug=${slug}`);
+      const res = await adminFetch(`/api/admin/blogs?slug=${slug}`);
       const data = await res.json();
       if (data && data.title) {
         setBlogFormData({
@@ -241,7 +255,7 @@ export default function AdminDashboardPage() {
         ...blogFormData,
       };
 
-      const res = await fetch('/api/admin/blogs', {
+      const res = await adminFetch('/api/admin/blogs', {
         method,
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),
@@ -269,7 +283,7 @@ export default function AdminDashboardPage() {
     }
 
     try {
-      const res = await fetch(`/api/admin/blogs?slug=${slug}`, { method: 'DELETE' });
+      const res = await adminFetch(`/api/admin/blogs?slug=${slug}`, { method: 'DELETE' });
       const data = await res.json();
       if (data.success) {
         showNotification(`Deleted "${title}" successfully`);
@@ -287,7 +301,7 @@ export default function AdminDashboardPage() {
   const fetchServices = async () => {
     setLoadingServices(true);
     try {
-      const res = await fetch('/api/admin/services');
+      const res = await adminFetch('/api/admin/services');
       const data = await res.json();
       if (Array.isArray(data)) {
         setServices(data);
@@ -347,7 +361,7 @@ export default function AdminDashboardPage() {
         image: serviceFormData.image,
       };
 
-      const res = await fetch('/api/admin/services', {
+      const res = await adminFetch('/api/admin/services', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),
@@ -373,7 +387,7 @@ export default function AdminDashboardPage() {
     if (!confirm(`Delete service "${title}"?`)) return;
 
     try {
-      const res = await fetch(`/api/admin/services?id=${id}`, { method: 'DELETE' });
+      const res = await adminFetch(`/api/admin/services?id=${id}`, { method: 'DELETE' });
       const data = await res.json();
       if (data.success) {
         showNotification(`Service "${title}" deleted`);
@@ -388,7 +402,7 @@ export default function AdminDashboardPage() {
   const fetchSettings = async () => {
     setLoadingSettings(true);
     try {
-      const res = await fetch('/api/admin/settings');
+      const res = await adminFetch('/api/admin/settings');
       const data = await res.json();
       if (data && data.siteTitle) {
         setSettings(data);
@@ -405,7 +419,7 @@ export default function AdminDashboardPage() {
     setSavingSettings(true);
 
     try {
-      const res = await fetch('/api/admin/settings', {
+      const res = await adminFetch('/api/admin/settings', {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(settings),
@@ -1082,7 +1096,7 @@ export default function AdminDashboardPage() {
                     <div className="mt-2 flex flex-wrap items-center gap-2">
                       <span className="text-[10px] text-slate-500 font-bold uppercase">Quick Presets:</span>
                       {[
-                        { label: 'Hematology', path: '/images/blog/hematology-analyzer-guide.png' },
+                        { label: 'Hematology', path: '/images/blog/hematology-analyzer-guide.jpg' },
                         { label: 'Chemistry POCT', path: '/images/blog/chemistry-analyzer-guide.jpg' },
                         { label: 'Biochem Guide', path: '/images/blog/biochemistry-buyers-guide-kenya.png' },
                         { label: 'Calibration', path: '/images/blog/biomedical-calibration-guide.jpg' },

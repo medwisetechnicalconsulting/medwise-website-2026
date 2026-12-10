@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
+import { formatDate } from '@/lib/utils';
 import { getAllPosts, getPostBySlug } from '@/lib/mdx';
 import { getArticleSchema, getBreadcrumbSchema, SITE_CONFIG } from '@/lib/seo/schema';
 import { MDXRemote } from 'next-mdx-remote/rsc';
@@ -26,21 +27,26 @@ function getTextFromChildren(children: React.ReactNode): string {
   return '';
 }
 
+const SectionHeading = ({ children, ...props }: React.HTMLAttributes<HTMLHeadingElement>) => {
+  const text = getTextFromChildren(children);
+  const id = text ? slugify(text) : undefined;
+  return (
+    <h2
+      id={id}
+      className="text-xl sm:text-2xl lg:text-3xl font-extrabold text-foreground tracking-tight mt-14 mb-6 pt-8 border-t border-border flex items-center gap-3 scroll-mt-24 first:mt-0 first:pt-0"
+      {...props}
+    >
+      <span className="w-1.5 h-6 rounded-full bg-primary shrink-0 inline-block" />
+      <span>{children}</span>
+    </h2>
+  );
+};
+
 const mdxComponents = {
-  h2: ({ children, ...props }: React.HTMLAttributes<HTMLHeadingElement>) => {
-    const text = getTextFromChildren(children);
-    const id = text ? slugify(text) : undefined;
-    return (
-      <h2
-        id={id}
-        className="text-xl sm:text-2xl lg:text-3xl font-extrabold text-foreground tracking-tight mt-14 mb-6 pt-8 border-t border-border flex items-center gap-3 scroll-mt-24 first:mt-0 first:pt-0"
-        {...props}
-      >
-        <span className="w-1.5 h-6 rounded-full bg-primary shrink-0 inline-block" />
-        <span>{children}</span>
-      </h2>
-    );
-  },
+  // The page already renders the post title as the only <h1>, so a "# Heading"
+  // inside a post is rendered as an <h2> to keep one H1 per page.
+  h1: SectionHeading,
+  h2: SectionHeading,
   h3: ({ children, ...props }: React.HTMLAttributes<HTMLHeadingElement>) => (
     <h3
       className="text-lg sm:text-xl font-bold text-foreground tracking-tight mt-10 mb-4 scroll-mt-24 flex items-center gap-2.5 before:w-1.5 before:h-4 before:rounded-full before:bg-primary/60 before:inline-block"
@@ -177,9 +183,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       authors: [post.author || SITE_CONFIG.name],
       images: [
         {
-          url: imageUrl,
-          width: 1200,
-          height: 630,
+          url: imageUrl,
           alt: post.title,
         },
       ],
@@ -274,7 +278,7 @@ export default async function BlogPostDetailPage({ params }: PageProps) {
             </span>
             <div className="flex items-center gap-1.5 text-slate-500 font-mono text-[11px]">
               <Calendar className="h-3.5 w-3.5 text-slate-400" />
-              <span>Published {post.date}</span>
+              <span>Published <time dateTime={post.date}>{formatDate(post.date)}</time></span>
             </div>
             <span>•</span>
             <div className="flex items-center gap-1.5 text-slate-500 font-mono text-[11px]">

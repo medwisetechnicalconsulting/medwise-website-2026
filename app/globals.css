@@ -15,8 +15,8 @@
 }
 
 @theme {
-  --font-sans: 'Plus Jakarta Sans', var(--font-sans), system-ui, -apple-system, sans-serif;
-  --font-heading: 'Plus Jakarta Sans', var(--font-sans), system-ui, -apple-system, sans-serif;
+  --font-sans: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+  --font-heading: var(--font-jakarta), system-ui, -apple-system, sans-serif;
   --color-background: hsl(var(--background));
   --color-foreground: hsl(var(--foreground));
   --color-primary: hsl(var(--primary));
@@ -40,7 +40,7 @@
   }
 
   body {
-    font-family: 'Plus Jakarta Sans', var(--font-sans), system-ui, -apple-system, sans-serif;
+    font-family: var(--font-jakarta), system-ui, -apple-system, sans-serif;
     background-color: hsl(var(--background));
     color: hsl(var(--foreground));
     -webkit-font-smoothing: antialiased;
@@ -49,7 +49,7 @@
   }
   
   h1, h2, h3, h4, h5, h6 {
-    font-family: 'Plus Jakarta Sans', var(--font-sans), system-ui, sans-serif;
+    font-family: var(--font-jakarta), system-ui, sans-serif;
     color: hsl(var(--foreground));
   }
 
@@ -62,26 +62,26 @@
 
 /* Typography styles matching design system */
 .font-heading-h1 {
-  font-family: 'Plus Jakarta Sans', var(--font-sans), sans-serif;
+  font-family: var(--font-jakarta), sans-serif;
   font-weight: 800;
   letter-spacing: -0.04em;
   line-height: 0.96;
 }
 
 .font-heading-h2 {
-  font-family: 'Plus Jakarta Sans', var(--font-sans), sans-serif;
+  font-family: var(--font-jakarta), sans-serif;
   font-weight: 800;
   letter-spacing: -0.025em;
   line-height: 1.15;
 }
 
 .font-heading-h3 {
-  font-family: 'Plus Jakarta Sans', var(--font-sans), sans-serif;
+  font-family: var(--font-jakarta), sans-serif;
   font-weight: 700;
 }
 
 .font-sub-label {
-  font-family: 'Plus Jakarta Sans', var(--font-sans), sans-serif;
+  font-family: var(--font-jakarta), sans-serif;
   font-weight: 600;
   font-size: 0.68rem;
   letter-spacing: 0.2em;

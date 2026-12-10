@@ -1,8 +1,12 @@
 import { NextResponse } from 'next/server';
+import { requireAdmin } from '@/lib/admin-auth';
 import { getAllPosts, getPostBySlug, savePost, deletePost } from '@/lib/mdx';
 
 // GET all blog posts or single blog post by slug query parameter
 export async function GET(request: Request) {
+  const denied = requireAdmin(request);
+  if (denied) return denied;
+
   try {
     const { searchParams } = new URL(request.url);
     const slug = searchParams.get('slug');
@@ -25,6 +29,9 @@ export async function GET(request: Request) {
 
 // POST create new blog post
 export async function POST(request: Request) {
+  const denied = requireAdmin(request);
+  if (denied) return denied;
+
   try {
     const body = await request.json();
     const { title, slug, metaDescription, targetKeyword, author, category, image, date, content } = body;
@@ -61,6 +68,9 @@ export async function POST(request: Request) {
 
 // PUT update existing blog post
 export async function PUT(request: Request) {
+  const denied = requireAdmin(request);
+  if (denied) return denied;
+
   try {
     const body = await request.json();
     const { originalSlug, title, slug, metaDescription, targetKeyword, author, category, image, date, content } = body;
@@ -102,6 +112,9 @@ export async function PUT(request: Request) {
 
 // DELETE delete blog post
 export async function DELETE(request: Request) {
+  const denied = requireAdmin(request);
+  if (denied) return denied;
+
   try {
     const { searchParams } = new URL(request.url);
     const slug = searchParams.get('slug');

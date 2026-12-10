@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { Search, X, ChevronRight, ArrowRight } from 'lucide-react';
+import { getLiveDepartments } from '@/lib/departments';
 
 interface DepartmentCard {
   id: string;
@@ -10,6 +11,7 @@ interface DepartmentCard {
   department: string;
   description: string;
   estimatedPrice: string;
+  /** Department page slug in lib/departments.ts (shown as a link once it has products). */
   slug: string;
   constituents: string[];
 }
@@ -21,7 +23,7 @@ const DEPARTMENTS: DepartmentCard[] = [
     department: "Dental Unit",
     description: "Complete dental surgery setup including electric dental chair, silent air compressor, intraoral X-ray, and scaling instrumentation.",
     estimatedPrice: "KES 1,200,000 - 2,200,000",
-    slug: "/products/others#dental",
+    slug: "dental",
     constituents: [
       "Fully Electric Dental Chair Unit",
       "Oil-Free Silent Air Compressor",
@@ -35,7 +37,7 @@ const DEPARTMENTS: DepartmentCard[] = [
     department: "Operating Theatre",
     description: "Surgical OT installation comprising anesthesia workstation, electro-hydraulic operating table, shadowless LED lights, and diathermy.",
     estimatedPrice: "KES 2,800,000 - 5,500,000",
-    slug: "/products/others#theatre",
+    slug: "theater-and-icu",
     constituents: [
       "Electro-Hydraulic Operating Table",
       "Anesthesia Workstation with Ventilator",
@@ -49,7 +51,7 @@ const DEPARTMENTS: DepartmentCard[] = [
     department: "Maternity Ward",
     description: "Complete labor, delivery, and recovery setup with obstetric delivery beds, CTG monitors, radiant warmers, and suction units.",
     estimatedPrice: "KES 850,000 - 1,800,000",
-    slug: "/products/others#maternity",
+    slug: "maternity",
     constituents: [
       "Hydraulic Obstetric Delivery Bed",
       "Cardiotocography (CTG) Fetal Monitor",
@@ -63,7 +65,7 @@ const DEPARTMENTS: DepartmentCard[] = [
     department: "Critical Care",
     description: "Critical care equipment bundle including multi-parameter patient monitors, ICU ventilators, syringe pumps, and crash carts.",
     estimatedPrice: "KES 3,200,000 - 6,800,000",
-    slug: "/products/others#icu",
+    slug: "theater-and-icu",
     constituents: [
       "Multi-Parameter ICU Patient Monitor",
       "ICU Ventilator (Invasive/Non-Invasive)",
@@ -74,6 +76,7 @@ const DEPARTMENTS: DepartmentCard[] = [
 ];
 
 export default function OthersProductsPage() {
+  const liveSlugs = new Set(getLiveDepartments().map((d) => d.slug));
   const [searchQuery, setSearchQuery] = useState('');
 
   const filtered = DEPARTMENTS.filter(
@@ -98,7 +101,7 @@ export default function OthersProductsPage() {
             Specialized Department Setup Packages
           </h1>
           <p className="text-sm sm:text-base text-slate-600">
-            Complete equipment suites for specialized hospital departments in Kenya. Certified metrology calibration and full installation included.
+            Complete equipment suites for specialized hospital departments in Kenya. Installation and certified calibration included.
           </p>
         </div>
 
@@ -126,6 +129,7 @@ export default function OthersProductsPage() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {filtered.map((dept) => (
             <div
+              id={dept.id}
               key={dept.id}
               className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm hover:shadow-md transition-all flex flex-col justify-between"
             >
@@ -169,6 +173,15 @@ export default function OthersProductsPage() {
                     {dept.estimatedPrice}
                   </span>
                 </div>
+
+                {liveSlugs.has(dept.slug) && (
+                  <Link
+                    href={`/products/${dept.slug}`}
+                    className="text-xs font-bold text-emerald-700 hover:underline"
+                  >
+                    View products
+                  </Link>
+                )}
 
                 <Link
                   href="/contact"

@@ -35,7 +35,7 @@ export default function CtaBanner() {
             Ready to equip or service your facility?
           </h2>
           <p className="font-light text-base text-white/75 mt-2 leading-relaxed">
-            Independent advisory. Transparent flat-rate pricing. 100% clinical compliance.
+            Independent advisory. Registered biomedical engineers. Certified calibration.
           </p>
         </div>
 

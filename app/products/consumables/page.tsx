@@ -12,11 +12,11 @@ import {
   CalendarCheck,
 } from 'lucide-react';
 import ConsumablesCatalogClient from '@/components/ConsumablesCatalogClient';
-import { SITE_CONFIG, getBreadcrumbSchema, getFaqSchema } from '@/lib/seo/schema';
+import { SITE_CONFIG, getBreadcrumbSchema, getCatalogListSchema, getFaqSchema } from '@/lib/seo/schema';
 import { CONSUMABLES_CATALOG } from '@/lib/consumables';
 
 export const metadata: Metadata = {
-  title: 'Laboratory Consumables & Rapid Diagnostic Kits Kenya | Medwise',
+  title: 'Laboratory Consumables & Rapid Diagnostic Kits Kenya',
   description:
     'Standardized clinical laboratory consumables in Kenya: vacuum blood collection tubes (EDTA, plain clot activator), rapid diagnostic test kits (Widal, Brucella, Malaria RDT, HBsAg, HCG), staining kits (Gram’s, Field’s, ZN), microscope slides, tips, and clinical PPE with prompt nationwide delivery.',
   keywords: [
@@ -51,8 +51,6 @@ export const metadata: Metadata = {
     images: [
       {
         url: SITE_CONFIG.ogImage,
-        width: 1200,
-        height: 630,
         alt: 'Medwise Laboratory Consumables & Diagnostic Reagents Kenya',
       },
     ],
@@ -103,33 +101,23 @@ export default function ConsumablesPage() {
 
   const faqLd = getFaqSchema(consumablesFaqs);
 
-  // Structured ItemList schema for SEO rich snippet
-  const consumablesListLd = {
-    '@context': 'https://schema.org',
-    '@type': 'ItemList',
-    itemListElement: CONSUMABLES_CATALOG.map((item, index) => ({
-      '@type': 'ListItem',
-      position: index + 1,
-      item: {
-        '@type': 'Product',
-        name: item.name,
-        description: item.description,
-        category: item.subcategory,
-        url: `${SITE_CONFIG.url}/products/consumables#${item.id}`,
-        offers: {
-          '@type': 'Offer',
-          availability: 'https://schema.org/InStock',
-          priceCurrency: 'KES',
-          price: '0',
-          priceSpecification: {
-            '@type': 'PriceSpecification',
-            priceCurrency: 'KES',
-            valueAddedTaxIncluded: true,
-          },
-        },
-      },
-    })),
-  };
+  // Consumables have no listed prices, so they are listed by name and URL only.
+  const consumablesListLd = getCatalogListSchema(
+    {
+      name: 'Laboratory Consumables & Rapid Diagnostic Kits Kenya',
+      description:
+        'Blood collection tubes, rapid diagnostic kits, staining kits, slides, pipette tips and other laboratory consumables supplied in Kenya.',
+      pagePath: '/products/consumables',
+    },
+    CONSUMABLES_CATALOG.map((item) => ({
+      id: item.id,
+      name: item.name,
+      description: item.description,
+      pagePath: '/products/consumables',
+      image: item.image,
+      category: item.subcategory,
+    }))
+  );
 
   return (
     <div className="bg-background min-h-screen text-foreground">
