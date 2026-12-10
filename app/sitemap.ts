@@ -5,6 +5,7 @@ import matter from 'gray-matter';
 import { SITE_CONFIG } from '@/lib/seo/schema';
 import { SERVICES_DATA } from '@/lib/services-data';
 import { PRODUCTS_CATALOG, getProductPath } from '@/lib/products';
+import { getLiveDepartments } from '@/lib/departments';
 
 type ChangeFrequency = NonNullable<MetadataRoute.Sitemap[number]['changeFrequency']>;
 
@@ -48,6 +49,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.7,
   }));
 
+  // Department pages only exist once their catalog has products.
+  const departmentRoutes: MetadataRoute.Sitemap = getLiveDepartments().map((department) => ({
+    url: `${baseUrl}/products/${department.slug}`,
+    lastModified: now,
+    changeFrequency: 'weekly',
+    priority: 0.8,
+  }));
+
   // 4. Blog posts from the MDX content directory
   let blogRoutes: MetadataRoute.Sitemap = [];
   try {
@@ -70,5 +79,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     console.error('Failed to parse blog directory for sitemap:', error);
   }
 
-  return [...staticRoutes, ...serviceRoutes, ...productRoutes, ...blogRoutes];
+  return [...staticRoutes, ...serviceRoutes, ...productRoutes, ...departmentRoutes, ...blogRoutes];
 }
