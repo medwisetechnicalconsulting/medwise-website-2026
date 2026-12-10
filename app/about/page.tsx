@@ -85,7 +85,7 @@ export default function AboutPage() {
               Supporting Diagnostic Labs &amp; Hospitals Across Kenya
             </h2>
             <p className="text-sm sm:text-base text-slate-600 leading-relaxed font-normal">
-              Our engineering team handles pre-purchase technical assessments, equipment commissioning, preventative maintenance, and metrology calibration so your clinical analyzers deliver dependable results every test cycle.
+              Our engineering team handles pre-purchase technical assessments, equipment commissioning, preventative maintenance, and calibration so your clinical analyzers deliver dependable results every test cycle.
             </p>
           </div>
 

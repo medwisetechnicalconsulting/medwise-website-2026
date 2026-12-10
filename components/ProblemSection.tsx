@@ -20,7 +20,7 @@ export default function ProblemSection() {
       title: 'Unexpected Reagent & Maintenance Bills',
       category: 'COST OF OWNERSHIP',
       description:
-        'Purchasing analyzers without verifying local reagent supply chains, proprietary closed-system consumables, or annual calibration schedules leads to crippling downtime and inflated cost-per-test expenses.',
+        'Purchasing analyzers without verifying local reagent supply chains, proprietary closed-system consumables, or annual calibration schedules leads to long downtime and a higher cost per test.',
       prevention: 'We calculate realistic 3-year Total Cost of Ownership (TCO) across competing open/closed platforms.',
     },
     {

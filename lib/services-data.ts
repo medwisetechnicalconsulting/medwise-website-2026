@@ -115,7 +115,7 @@ export const SERVICES_DATA: Record<string, ServiceItem> = {
     image: '/images/services/sourcing-medical-equipment.jpg',
     imageAlt: 'Medical equipment sourcing, procurement, and supply delivery in Kenya',
     iconName: 'PackageCheck',
-    intro: 'After establishing exact technical requirements, Medwise Technical Consulting assists facilities with transparent equipment sourcing and procurement. We leverage verified direct channels to provide reliable diagnostic machinery and clinical equipment with manufacturer warranties.',
+    intro: 'After establishing exact technical requirements, Medwise Technical Consulting assists facilities with transparent equipment sourcing and procurement. We buy through direct channels to provide reliable diagnostic machinery and clinical equipment with manufacturer warranties.',
     sections: [
       {
         heading: 'Transparent Sourcing & Supplier Identification',
@@ -209,12 +209,12 @@ export const SERVICES_DATA: Record<string, ServiceItem> = {
     slug: 'calibration-quality-control',
     title: 'Calibration & Quality Control Support',
     seoTitle: 'Medical Equipment Calibration & Quality Control in Kenya',
-    metaDescription: 'Precision medical equipment calibration, metrology verification, quality control runs, and compliance documentation in Kenya.',
+    metaDescription: 'Medical and laboratory equipment calibration, quality control runs and calibration certificates in Kenya.',
     shortDescription: 'We provide calibration and quality control support for applicable medical, laboratory, theatre and diagnostic equipment, helping facilities maintain measurement accuracy, reliability and appropriate documentation.',
     image: '/images/services/calibration-quality-control.jpg',
-    imageAlt: 'Biomedical engineering metrology calibration and quality control verification',
+    imageAlt: 'Engineer calibrating laboratory equipment and checking quality control results',
     iconName: 'Sliders',
-    intro: 'Accurate clinical diagnostics depend directly on calibrated instrumentation. Medwise Technical Consulting offers precision calibration, metrology verification, and quality control support to ensure your clinical output remains reliable and compliant.',
+    intro: 'Accurate clinical diagnostics depend directly on calibrated instrumentation. Medwise Technical Consulting calibrates equipment and supports your quality control to ensure your clinical output remains reliable and compliant.',
     sections: [
       {
         heading: 'Understanding Calibration vs. Quality Control',
@@ -222,7 +222,7 @@ export const SERVICES_DATA: Record<string, ServiceItem> = {
       },
       {
         heading: 'Our Step-by-Step Calibration Process',
-        content: 'Our engineers execute structured metrology procedures to maintain equipment precision:',
+        content: 'Our engineers follow the same steps on every calibration:',
         bullets: [
           'Equipment identification & preliminary visual inspection',
           'Initial output baseline measurement against reference standards',
@@ -234,11 +234,11 @@ export const SERVICES_DATA: Record<string, ServiceItem> = {
       },
       {
         heading: 'Core Equipment Categories Calibrated',
-        content: 'We support metrology verification across hematology and chemistry analyzers, centrifuges, spectrophotometers, multiparameter patient monitors, autoclaves, surgical diathermy units, and incubators.'
+        content: 'We calibrate hematology and chemistry analyzers, centrifuges, spectrophotometers, multiparameter patient monitors, autoclaves, surgical diathermy units, and incubators.'
       }
     ],
     relatedSlugs: ['preventive-maintenance-service-contracts', 'installation-user-training', 'medical-equipment-repair'],
     ctaHeadline: 'Ensure Your Equipment Delivers Accurate Diagnostic Results',
-    ctaText: 'Schedule a calibration audit or routine quality control verification with our biomedical metrology team.'
+    ctaText: 'Schedule a calibration audit or routine quality control verification with our calibration engineers.'
   }
 };

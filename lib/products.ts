@@ -264,7 +264,7 @@ export const PRODUCTS_CATALOG: Product[] = [
       { label: 'Connectivity', value: 'LAN port (HL7 protocol for LIS/HIS), USB ports' },
       { label: 'Reagent Management', value: 'On-board RFID reagent tracking with 3 routine reagents' },
     ],
-    warranty: '1 Year Full Warranty + Medwise Professional Metrological Calibration',
+    warranty: '1 Year Full Warranty + Medwise Professional Calibration',
     delivery: 'Nationwide Kenyan delivery with hands-on biomedical engineer installation',
   },
   {
@@ -544,7 +544,7 @@ export const PRODUCTS_CATALOG: Product[] = [
     image: '/images/products/mindray-bs-240.webp',
     description:
       'The Mindray BS-240 is an industry-benchmark fully automated benchtop chemistry analyzer offering up to 200 photometric tests/hour (expandable to 400 tests/hour with optional ISE). Featuring an 80-position refrigerated carousel, reusable reaction cuvettes with automated step-washing, and 100 μL micro-reaction volume, it sets the gold standard for clinical reliability.',
-    badge: 'Industry Gold Standard',
+    badge: 'Up to 400 Tests/Hour',
     highlights: [
       'Throughput: 200 tests/hour (up to 400 T/H with ISE)',
       'Flexible 80 reagent positions + 40 sample positions',

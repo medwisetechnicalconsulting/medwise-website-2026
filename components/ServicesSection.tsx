@@ -35,9 +35,9 @@ const SERVICES: ServiceItem[] = [
   },
   {
     id: 'installation',
-    badge: 'VERIFIED METROLOGY',
+    badge: 'CALIBRATION CERTIFICATE',
     title: 'Installation & Calibration',
-    description: 'Electrical and mechanical setup with certified metrological calibration traceable to international hospital standards.',
+    description: 'Electrical and mechanical setup, then calibration with a traceable certificate.',
     image: '/images/services/installation-calibration.png',
     alt: 'Engineer performing calibration and electrical safety testing',
     gradientBg: 'from-emerald-50 to-emerald-100/40',

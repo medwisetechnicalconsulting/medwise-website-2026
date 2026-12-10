@@ -20,10 +20,10 @@ export default function HowWeHelp() {
     },
     {
       number: '03',
-      title: 'Sourcing & Metrology',
-      description: 'We manage secure delivery, mechanical placement, electrical stabilization, and certified metrological calibration.',
+      title: 'Delivery & Installation',
+      description: 'We deliver, position and connect the equipment, check the power supply, and calibrate it.',
       image: '/images/services/installation-calibration.png',
-      alt: 'Biomedical engineer executing precision equipment calibration',
+      alt: 'Biomedical engineer calibrating equipment',
     },
     {
       number: '04',

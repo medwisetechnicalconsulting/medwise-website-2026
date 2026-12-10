@@ -38,7 +38,7 @@ export default function Hero() {
             </div>
             <div className="inline-flex items-center gap-1.5 bg-[hsl(var(--muted))] border border-[hsl(var(--border))] rounded-full px-3.5 py-1.5">
               <CheckCircle className="w-3.5 h-3.5 text-[hsl(var(--success))]" />
-              <span className="font-medium text-[0.72rem] text-[hsl(var(--foreground))]">Certified Metrology Calibration</span>
+              <span className="font-medium text-[0.72rem] text-[hsl(var(--foreground))]">Certified Calibration</span>
             </div>
             <div className="inline-flex items-center gap-1.5 bg-[hsl(var(--muted))] border border-[hsl(var(--border))] rounded-full px-3.5 py-1.5">
               <CheckCircle className="w-3.5 h-3.5 text-[hsl(var(--success))]" />
@@ -90,10 +90,10 @@ export default function Hero() {
               PRECISION CALIBRATION
             </span>
             <span className="font-bold text-base text-[hsl(var(--foreground))] mt-1 block">
-              Certified Metrology
+              Certified Calibration
             </span>
             <span className="font-light text-xs text-[hsl(var(--muted-foreground))] mt-0.5 block leading-tight">
-              Traceable to international hospital standards
+              With a traceable calibration certificate
             </span>
           </div>
 

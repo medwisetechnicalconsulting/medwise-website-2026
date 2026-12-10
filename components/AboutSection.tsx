@@ -12,14 +12,14 @@ export default function AboutSection() {
     },
     {
       title: 'Licensed Biomedical Engineers',
-      desc: 'The gold standard in clinical device diagnostics, electrical safety, and metrology.',
+      desc: 'Trained in equipment diagnostics, electrical safety testing and calibration.',
     },
     {
       title: 'All Major Medical Brands',
       desc: 'Mindray, Zybio, Dymind, Olympus, Dirui, Urit, Sysmex, Beckman Coulter & more.',
     },
     {
-      title: 'Certified Metrological Warranty',
+      title: 'Calibration Certificate on Every Install',
       desc: 'Traceable calibration certificates provided on every clinical installation.',
     },
     {

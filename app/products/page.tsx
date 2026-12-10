@@ -89,7 +89,7 @@ const productsFaqs = [
   {
     question: 'Do you provide delivery, installation, and calibration across Kenya?',
     answer:
-      'Yes. Medwise operates from Kisumu (Kisumu-Kakamega Road HQ) and our Nairobi Field Hub, serving all 47 counties across Kenya including Mombasa, Eldoret, Nakuru, Machakos, and Western Kenya. Every machine includes professional biomedical engineer installation, operator training, and metrological calibration certificates.',
+      'Yes. Medwise operates from Kisumu (Kisumu-Kakamega Road HQ) and our Nairobi Field Hub, serving all 47 counties across Kenya including Mombasa, Eldoret, Nakuru, Machakos, and Western Kenya. Every machine includes professional biomedical engineer installation, operator training, and calibration certificates.',
   },
   {
     question: 'Should my facility choose a 3-part or 5-part hematology analyzer?',
@@ -170,7 +170,7 @@ export default function ProductsPage() {
             </h1>
 
             <p className="font-light text-base sm:text-lg text-[hsl(var(--muted-foreground))] leading-relaxed mt-5 max-w-2xl">
-              Compare verified clinical laboratory machines with independent technical specifications. Every analyzer includes manufacturer warranty, precision metrological calibration, and professional biomedical installation by Medwise engineers.
+              Compare verified clinical laboratory machines with independent technical specifications. Every analyzer includes manufacturer warranty, calibration, and professional biomedical installation by Medwise engineers.
             </p>
 
             <div className="pt-4 flex flex-wrap items-center gap-2 text-xs">
@@ -188,7 +188,7 @@ export default function ProductsPage() {
           <div className="mt-8 flex flex-wrap gap-2.5 pt-6 border-t border-[hsl(var(--border))] text-xs">
             <div className="inline-flex items-center gap-2 rounded-full bg-[hsl(var(--muted))] border border-[hsl(var(--border))] px-4 py-2 font-medium">
               <ShieldCheck className="w-4 h-4 text-[hsl(var(--success))]" />
-              <span>1-Year Warranty &amp; Onsite Metrology</span>
+              <span>1-Year Warranty &amp; Onsite Calibration</span>
             </div>
 
             <div className="inline-flex items-center gap-2 rounded-full bg-[hsl(var(--muted))] border border-[hsl(var(--border))] px-4 py-2 font-medium">

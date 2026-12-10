@@ -174,7 +174,7 @@ export function getMedicalBusinessSchema() {
             '@type': 'Service',
             name: 'Installation & Calibration',
             description:
-              'Certified medical device installation, room commissioning, and precise metrology calibration to manufacturer standards.',
+              'Certified medical device installation, room commissioning, and calibration to manufacturer standards.',
           },
         },
         {

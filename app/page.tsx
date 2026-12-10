@@ -41,7 +41,7 @@ const homeFaqs = [
   {
     question: 'What does Medwise Technical Consulting do?',
     answer:
-      'Medwise provides independent pre-purchase advisory, medical equipment sourcing, mechanical and electrical installation, clinical staff training, precision metrological calibration, and ongoing biomedical preventive maintenance for hospitals and clinics across Kenya.',
+      'Medwise provides independent pre-purchase advisory, medical equipment sourcing, mechanical and electrical installation, clinical staff training, calibration, and ongoing biomedical preventive maintenance for hospitals and clinics across Kenya.',
   },
   {
     question: 'Why choose an independent medical equipment consultant in Kenya?',
@@ -54,9 +54,9 @@ const homeFaqs = [
       'Yes, our qualified biomedical engineers perform PCB motor drive board diagnosis, microfluidic maintenance, precision optical calibration, and Quality Control (QC) verification on Zybio Z3, Mindray, and other clinical laboratory analyzers.',
   },
   {
-    question: 'Do you provide certified metrology calibration reports?',
+    question: 'Do you provide calibration certificates?',
     answer:
-      'Yes. Every calibration service is performed using certified simulator standards and comes with a traceable metrological certificate detailing test parameters, tolerances, and calibration status suitable for KMPDC, KNRA, and ISO hospital accreditation audits.',
+      'Yes. Every calibration service is performed using certified simulator standards and comes with a traceable calibration certificate detailing test parameters, tolerances, and calibration status suitable for KMPDC, KNRA, and ISO hospital accreditation audits.',
   },
   {
     question: 'Where is Medwise Technical Consulting located in Kenya?',

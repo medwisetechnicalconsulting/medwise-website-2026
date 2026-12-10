@@ -62,7 +62,7 @@ export const OTHER_PRODUCTS_CATALOG: OtherDepartmentProduct[] = [
       { label: 'Warranty & Support', value: '1 Year comprehensive warranty + onsite biomedical engineer installation in Kenya' },
     ],
     priceRange: 'Custom Clinic & Hospital Quotations in KSh',
-    warranty: '1 Year Comprehensive Warranty + Metrological Calibration',
+    warranty: '1 Year Comprehensive Warranty + Calibration',
     deliveryTime: '24–48 Hours Dispatch Across All 47 Counties in Kenya',
   },
 

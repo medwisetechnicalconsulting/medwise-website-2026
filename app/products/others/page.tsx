@@ -101,7 +101,7 @@ export default function OthersProductsPage() {
             Specialized Department Setup Packages
           </h1>
           <p className="text-sm sm:text-base text-slate-600">
-            Complete equipment suites for specialized hospital departments in Kenya. Certified metrology calibration and full installation included.
+            Complete equipment suites for specialized hospital departments in Kenya. Installation and certified calibration included.
           </p>
         </div>
 

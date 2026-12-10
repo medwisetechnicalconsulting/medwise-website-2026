@@ -198,7 +198,7 @@ export default function ProductSpecModal({ product, onClose }: ProductSpecModalP
               <div>
                 <span className="font-bold text-foreground block text-sm">Warranty &amp; Calibration:</span>
                 <p className="text-slate-600 mt-1 leading-relaxed">
-                  {product.warranty || '1 Year Comprehensive Warranty + Metrological Calibration by Medwise engineers.'}
+                  {product.warranty || '1 Year Comprehensive Warranty + Calibration by Medwise engineers.'}
                 </p>
               </div>
             </div>
