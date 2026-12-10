@@ -8,7 +8,6 @@ import HowWeHelp from '@/components/HowWeHelp';
 import ProblemSection from '@/components/ProblemSection';
 import BrandsSection from '@/components/BrandsSection';
 import CtaBanner from '@/components/CtaBanner';
-import TestimonialsSection from '@/components/TestimonialsSection';
 import ServiceAreasSection from '@/components/ServiceAreasSection';
 import GallerySection from '@/components/GallerySection';
 import FaqSection from '@/components/FaqSection';
@@ -106,9 +105,6 @@ export default function HomePage() {
 
       {/* 9. Full-Width Photo CTA Banner with Gradient */}
       <CtaBanner />
-
-      {/* 10. Customer Reviews & Field Proof (White background) */}
-      <TestimonialsSection />
 
       {/* 11. Regional Coverage & Service Areas (Muted background) */}
       <ServiceAreasSection />
