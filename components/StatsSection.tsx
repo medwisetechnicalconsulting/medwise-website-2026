@@ -12,7 +12,7 @@ interface StatItem {
 const STATS: StatItem[] = [
   { target: 150, suffix: '+', label: 'Facilities Equipped' },
   { target: 10, suffix: '+ Years', label: 'In Clinical Engineering' },
-  { target: 99, suffix: '%', label: 'Device Accuracy & Uptime' },
+  { target: 10, suffix: '-Year', label: 'Support Commitment' },
   { target: 4, suffix: ' Hours', label: 'Avg Emergency Response' },
 ];
 

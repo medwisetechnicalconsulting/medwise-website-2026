@@ -27,7 +27,7 @@ export default function Hero() {
 
           {/* Subline */}
           <p className="font-light text-base text-[hsl(var(--muted-foreground))] leading-[1.75] mt-7 max-w-[430px]">
-            Independent biomedical engineers for Kenyan hospitals and clinics. Flat-rate pricing, same-day field dispatch, and certified metrological calibration on all equipment.
+            Independent biomedical engineers for Kenyan hospitals and clinics. Same-day field dispatch, certified calibration, and 10-year support on the equipment we supply.
           </p>
 
           {/* Trust Chips Row */}

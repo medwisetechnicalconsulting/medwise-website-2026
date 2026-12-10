@@ -161,7 +161,7 @@ export default function ContactPage() {
               <div className="rounded-3xl bg-primary p-6 sm:p-8 md:p-9 text-white space-y-4 shadow-xl relative overflow-hidden">
                 <div className="inline-flex items-center gap-2 rounded-full bg-white/15 px-3 py-1 text-xs font-semibold text-white/90">
                   <ShieldCheck className="h-3.5 w-3.5" />
-                  <span>24/7 Field Support</span>
+                  <span>Field Support Across Kenya</span>
                 </div>
                 <h3 className="text-xl sm:text-2xl font-extrabold text-white tracking-tight">Need Urgent Field Technical Support?</h3>
                 <p className="text-sm text-white/80 leading-relaxed font-normal">

@@ -200,7 +200,7 @@ export const OTHER_PRODUCTS_CATALOG: OtherDepartmentProduct[] = [
       { label: 'Infusion Flow Rates', value: 'Syringe: 0.1–1500 ml/h; Volumetric: 0.1–2000 ml/h; Bolus rate up to 1800 ml/h; accuracy ±2%' },
       { label: 'Defibrillator Output', value: 'Biphasic truncated exponential 1J to 360J, AED adult/pediatric, manual sync, non-invasive pacing' },
       { label: 'ICU Bed Adjustments', value: 'Backrest (0–75°), Knee rest (0–45°), Height 450–800mm, Trendelenburg ±16°, one-touch CPR release' },
-      { label: 'Emergency Support', value: 'Includes preventative maintenance agreement & 24/7 biomedical emergency dispatch' },
+      { label: 'Emergency Support', value: 'Includes preventive maintenance agreement & biomedical emergency dispatch' },
     ],
     priceRange: 'Custom Clinic & Hospital Quotations in KSh',
     warranty: '1 Year Full Warranty + Certified Calibration',

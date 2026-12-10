@@ -7,8 +7,8 @@ import { CheckCircle } from 'lucide-react';
 export default function AboutSection() {
   const features = [
     {
-      title: 'Flat-Rate Transparent Pricing',
-      desc: 'You see the exact KSh quotation before we start. No hidden markups or sudden invoices.',
+      title: '10+ Years in Clinical Engineering',
+      desc: 'Our engineers have installed and serviced laboratory and hospital equipment in Kenya for over a decade.',
     },
     {
       title: 'Licensed Biomedical Engineers',

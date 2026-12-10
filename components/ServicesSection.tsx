@@ -62,7 +62,7 @@ const SERVICES: ServiceItem[] = [
   },
   {
     id: 'emergency',
-    badge: '24/7 RAPID DISPATCH',
+    badge: '4-HOUR RESPONSE',
     title: 'Urgent Breakdown & Board Repair',
     description: 'Motor PCB board repairs, hydraulic pump troubleshooting, and rapid engineer dispatch across Kenya.',
     image: '/images/gallery/lukanji-2.jpeg',
