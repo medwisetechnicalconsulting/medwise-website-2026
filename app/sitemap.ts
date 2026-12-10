@@ -4,6 +4,7 @@ import path from 'path';
 import matter from 'gray-matter';
 import { SITE_CONFIG } from '@/lib/seo/schema';
 import { SERVICES_DATA } from '@/lib/services-data';
+import { PRODUCTS_CATALOG, getProductPath } from '@/lib/products';
 
 type ChangeFrequency = NonNullable<MetadataRoute.Sitemap[number]['changeFrequency']>;
 
@@ -39,7 +40,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.8,
   }));
 
-  // 3. Blog posts from the MDX content directory
+  // 3. Individual product pages (/products/[id])
+  const productRoutes: MetadataRoute.Sitemap = PRODUCTS_CATALOG.map((product) => ({
+    url: `${baseUrl}${getProductPath(product.id)}`,
+    lastModified: now,
+    changeFrequency: 'weekly',
+    priority: 0.7,
+  }));
+
+  // 4. Blog posts from the MDX content directory
   let blogRoutes: MetadataRoute.Sitemap = [];
   try {
     const blogDirectory = path.join(process.cwd(), 'content/blog');
@@ -61,5 +70,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     console.error('Failed to parse blog directory for sitemap:', error);
   }
 
-  return [...staticRoutes, ...serviceRoutes, ...blogRoutes];
+  return [...staticRoutes, ...serviceRoutes, ...productRoutes, ...blogRoutes];
 }

@@ -1041,7 +1041,7 @@ export function getProductWhatsAppUrl(
   options?: { customBaseUrl?: string }
 ): string {
   const baseUrl = (options?.customBaseUrl || SITE_CONFIG.url || 'https://www.medwisetechnicalconsulting.co.ke').replace(/\/$/, '');
-  const productUrl = `${baseUrl}/products#${product.id}`;
+  const productUrl = `${baseUrl}${getProductPath(product.id)}`;
 
   const message = [
     `Hello Medwise Technical Consulting,`,
@@ -1055,4 +1055,13 @@ export function getProductWhatsAppUrl(
   ].join('\n');
 
   return `https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${encodeURIComponent(message)}`;
+}
+
+/** Path of a product's own detail page, e.g. /products/mindray-bc-10 */
+export function getProductPath(id: string): string {
+  return `/products/${id}`;
+}
+
+export function getProductById(id: string): Product | undefined {
+  return PRODUCTS_CATALOG.find((product) => product.id === id);
 }

@@ -280,6 +280,8 @@ export interface CatalogSchemaItem {
   description: string;
   /** Path of the catalog page the item is listed on, e.g. '/products'. */
   pagePath: string;
+  /** The item's own page, when it has one. Defaults to an anchor on pagePath. */
+  itemPath?: string;
   image?: string;
   brand?: string;
   model?: string;
@@ -307,7 +309,7 @@ export function getCatalogListSchema(
     url: absolute(list.pagePath),
     numberOfItems: items.length,
     itemListElement: items.map((item, index) => {
-      const url = absolute(`${item.pagePath}#${item.id}`);
+      const url = absolute(item.itemPath ?? `${item.pagePath}#${item.id}`);
 
       if (!item.price) {
         return { '@type': 'ListItem', position: index + 1, name: item.name, url };

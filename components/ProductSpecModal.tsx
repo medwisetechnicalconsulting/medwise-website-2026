@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { X, MessageSquare, Phone, ShieldCheck, Truck, Copy, CheckCheck, Award, ExternalLink } from 'lucide-react';
-import { Product, getProductWhatsAppUrl } from '@/lib/products';
+import { Product, getProductWhatsAppUrl, getProductPath } from '@/lib/products';
 import { SITE_CONFIG } from '@/lib/seo/schema';
 
 interface ProductSpecModalProps {
@@ -33,7 +33,7 @@ export default function ProductSpecModal({ product, onClose }: ProductSpecModalP
 
   const currentUrl = typeof window !== 'undefined' ? window.location.origin : '';
   const waUrl = getProductWhatsAppUrl(product, { customBaseUrl: currentUrl });
-  const shareableUrl = `${currentUrl || SITE_CONFIG.url}/products#${product.id}`;
+  const shareableUrl = `${currentUrl || SITE_CONFIG.url}${getProductPath(product.id)}`;
 
   const copyProductLink = async () => {
     try {

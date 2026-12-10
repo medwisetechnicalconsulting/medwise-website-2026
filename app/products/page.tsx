@@ -11,7 +11,7 @@ import {
 } from 'lucide-react';
 import ProductsCatalogClient from '@/components/ProductsCatalogClient';
 import { SITE_CONFIG, getBreadcrumbSchema, getCatalogListSchema, getFaqSchema } from '@/lib/seo/schema';
-import { PRODUCTS_CATALOG } from '@/lib/products';
+import { PRODUCTS_CATALOG, getProductPath } from '@/lib/products';
 
 export const metadata: Metadata = {
   title: 'Medical & Lab Equipment Prices in Kenya (KSh)',
@@ -118,6 +118,7 @@ export default function ProductsPage() {
       name: product.name,
       description: product.description,
       pagePath: '/products',
+      itemPath: getProductPath(product.id),
       image: product.image,
       brand: product.brand,
       model: product.model,
