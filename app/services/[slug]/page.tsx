@@ -30,7 +30,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   if (!service) {
     return {
-      title: 'Service Not Found | Medwise Technical Consulting',
+      title: 'Service Not Found',
     };
   }
 

@@ -25,7 +25,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_CONFIG.url),
   title: {
     default: `${SITE_CONFIG.name} | Independent Medical Equipment Consulting Kenya`,
-    template: `%s | ${SITE_CONFIG.name}`,
+    template: '%s | Medwise',
   },
   description: SITE_CONFIG.description,
   keywords: [

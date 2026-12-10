@@ -4,7 +4,7 @@ import { getBreadcrumbSchema, SITE_CONFIG } from '@/lib/seo/schema';
 import CtaBanner from '@/components/CtaBanner';
 
 export const metadata: Metadata = {
-  title: 'About Us | Medwise Technical Consulting Kenya',
+  title: 'About Us: Biomedical Engineers in Kisumu & Nairobi',
   description:
     'Learn about Medwise Technical Consulting in Kisumu and Nairobi, our biomedical engineering team, and our mission to provide independent medical device advice and maintenance across Kenya.',
   alternates: {

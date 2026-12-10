@@ -17,7 +17,7 @@ import BlogPreviewSection from '@/components/BlogPreviewSection';
 import { SITE_CONFIG, getFaqSchema } from '@/lib/seo/schema';
 
 export const metadata: Metadata = {
-  title: 'Independent Medical Equipment Sourcing, Calibration & Consulting Kenya | Medwise',
+  title: { absolute: 'Medical Equipment Sourcing, Calibration & Consulting Kenya | Medwise' },
   description:
     'Medwise Technical Consulting provides brand-neutral medical device advisory, equipment sourcing, installation, training, precision calibration, and preventive maintenance in Kenya.',
   alternates: {

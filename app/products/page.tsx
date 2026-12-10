@@ -14,7 +14,7 @@ import { SITE_CONFIG, getBreadcrumbSchema, getProductListSchema, getFaqSchema } 
 import { PRODUCTS_CATALOG } from '@/lib/products';
 
 export const metadata: Metadata = {
-  title: 'Medical Equipment & Laboratory Machinery Catalog Kenya | Prices in KSh | Medwise',
+  title: 'Medical & Lab Equipment Prices in Kenya (KSh)',
   description:
     'Explore brand-neutral medical equipment and clinical laboratory machines in Kenya. Compare prices in KSh for 3-part & 5-part hematology (Mindray BC 10, Zybio Z3, BC 5000), automated biochemistry, POCT immunoassay, microscopes, and consumables with WhatsApp ordering, warranty, and calibration.',
   keywords: [

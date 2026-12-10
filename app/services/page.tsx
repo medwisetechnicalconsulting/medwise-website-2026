@@ -13,7 +13,7 @@ import { SERVICES_DATA } from '@/lib/services-data';
 import ServiceCard from '@/components/ServiceCard';
 
 export const metadata: Metadata = {
-  title: 'Medical Equipment Consulting & Technical Services in Kenya | Medwise Technical Consulting',
+  title: 'Medical Equipment Consulting & Technical Services Kenya',
   description: 'Independent medical equipment technical consulting, installation, preventive maintenance, repair, calibration, and procurement guidance for healthcare facilities across Kenya.',
   alternates: {
     canonical: `${SITE_CONFIG.url}/services`,

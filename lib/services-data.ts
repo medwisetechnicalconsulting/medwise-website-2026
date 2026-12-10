@@ -23,7 +23,7 @@ export const SERVICES_DATA: Record<string, ServiceItem> = {
   'installation-user-training': {
     slug: 'installation-user-training',
     title: 'Installation & User Training',
-    seoTitle: 'Medical Equipment Installation & User Training in Kenya | Medwise Technical Consulting',
+    seoTitle: 'Medical Equipment Installation & User Training in Kenya',
     metaDescription: 'Professional medical equipment installation, site assessment, commissioning, user training and SOP support for healthcare facilities in Kenya.',
     shortDescription: 'From site assessment and preparation to equipment installation, commissioning and user training, Medwise Technical Consulting helps healthcare facilities ensure their equipment is correctly installed, safe, functional and ready for use.',
     image: '/images/services/installation-user-training.jpg',
@@ -76,7 +76,7 @@ export const SERVICES_DATA: Record<string, ServiceItem> = {
   'pre-purchase-consulting': {
     slug: 'pre-purchase-consulting',
     title: 'Pre-Purchase Guidance & Consulting',
-    seoTitle: 'Medical Equipment Pre-Purchase Consulting in Kenya | Medwise Technical Consulting',
+    seoTitle: 'Medical Equipment Pre-Purchase Consulting in Kenya',
     metaDescription: 'Independent technical guidance, equipment specification review, and total cost of ownership analysis for healthcare facilities in Kenya before buying.',
     shortDescription: 'We help healthcare facilities understand their technical needs, budget and operational requirements before committing to equipment purchases, providing independent technical guidance to support informed decisions.',
     image: '/images/services/pre-purchase-consulting.jpg',
@@ -109,7 +109,7 @@ export const SERVICES_DATA: Record<string, ServiceItem> = {
   'sourcing-medical-equipment': {
     slug: 'sourcing-medical-equipment',
     title: 'Sourcing & Medical Equipment Supply',
-    seoTitle: 'Medical Equipment Sourcing & Supply in Kenya | Medwise Technical Consulting',
+    seoTitle: 'Medical Equipment Sourcing & Supply in Kenya',
     metaDescription: 'Transparent medical equipment sourcing, vendor negotiation, and procurement coordination for hospitals and laboratories across Kenya.',
     shortDescription: 'Once the appropriate equipment has been identified, Medwise assists with sourcing, supplier negotiations, procurement, delivery and coordination of installation and after-sales support.',
     image: '/images/services/sourcing-medical-equipment.jpg',
@@ -142,7 +142,7 @@ export const SERVICES_DATA: Record<string, ServiceItem> = {
   'preventive-maintenance-service-contracts': {
     slug: 'preventive-maintenance-service-contracts',
     title: 'Preventive Maintenance & Service Contracts',
-    seoTitle: 'Medical Equipment Preventive Maintenance & Service Contracts Kenya | Medwise',
+    seoTitle: 'Medical Equipment Preventive Maintenance & Service Contracts Kenya',
     metaDescription: 'Planned preventive maintenance (PPM), SLA contracts, and MedwiseESMS digitized tracking for hospital and laboratory equipment in Kenya.',
     shortDescription: 'We help healthcare facilities keep critical equipment reliable through planned preventive maintenance, documented service schedules, equipment histories and responsive technical support.',
     image: '/images/services/preventive-maintenance.jpg',
@@ -175,7 +175,7 @@ export const SERVICES_DATA: Record<string, ServiceItem> = {
   'medical-equipment-repair': {
     slug: 'medical-equipment-repair',
     title: 'Medical Equipment Repair & Technical Support',
-    seoTitle: 'Medical Equipment Repair & Technical Support in Kenya | Medwise',
+    seoTitle: 'Medical Equipment Repair & Technical Support in Kenya',
     metaDescription: 'Fast diagnosis, component-level PCB repair, spare parts replacement, and repair vs replacement assessments in Kenya.',
     shortDescription: 'We diagnose equipment faults, coordinate repairs and source replacement parts where required, while helping clients determine whether repair, replacement or another solution makes the most practical sense.',
     image: '/images/services/medical-equipment-repair.jpg',
@@ -208,7 +208,7 @@ export const SERVICES_DATA: Record<string, ServiceItem> = {
   'calibration-quality-control': {
     slug: 'calibration-quality-control',
     title: 'Calibration & Quality Control Support',
-    seoTitle: 'Medical Equipment Calibration & Quality Control in Kenya | Medwise Technical Consulting',
+    seoTitle: 'Medical Equipment Calibration & Quality Control in Kenya',
     metaDescription: 'Precision medical equipment calibration, metrology verification, quality control runs, and compliance documentation in Kenya.',
     shortDescription: 'We provide calibration and quality control support for applicable medical, laboratory, theatre and diagnostic equipment, helping facilities maintain measurement accuracy, reliability and appropriate documentation.',
     image: '/images/services/calibration-quality-control.jpg',

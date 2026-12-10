@@ -16,7 +16,7 @@ import { SITE_CONFIG, getBreadcrumbSchema, getFaqSchema } from '@/lib/seo/schema
 import { CONSUMABLES_CATALOG } from '@/lib/consumables';
 
 export const metadata: Metadata = {
-  title: 'Laboratory Consumables & Rapid Diagnostic Kits Kenya | Medwise',
+  title: 'Laboratory Consumables & Rapid Diagnostic Kits Kenya',
   description:
     'Standardized clinical laboratory consumables in Kenya: vacuum blood collection tubes (EDTA, plain clot activator), rapid diagnostic test kits (Widal, Brucella, Malaria RDT, HBsAg, HCG), staining kits (Gram’s, Field’s, ZN), microscope slides, tips, and clinical PPE with prompt nationwide delivery.',
   keywords: [
