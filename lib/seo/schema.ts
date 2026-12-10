@@ -274,65 +274,74 @@ export function getFaqSchema(faqs: { question: string; answer: string }[]) {
   };
 }
 
-export function getProductListSchema(products: {
+export interface CatalogSchemaItem {
   id: string;
   name: string;
-  model: string;
-  brand: string;
-  category: string;
-  subcategory: string;
-  price: number | null;
-  priceFormatted: string;
   description: string;
-  specs: { label: string; value: string }[];
-}[]) {
+  /** Path of the catalog page the item is listed on, e.g. '/products'. */
+  pagePath: string;
+  image?: string;
+  brand?: string;
+  model?: string;
+  category?: string;
+  /** Price in KES. Leave out or null when the price is on request. */
+  price?: number | null;
+  specs?: { label: string; value: string }[];
+}
+
+// ItemList for a catalog page. Only items with a real KES price are marked up
+// as Products with an Offer: Google requires an offer (or reviews) on Product
+// markup, and we must not invent prices or stock status. Items without a price
+// are listed by name and URL only.
+export function getCatalogListSchema(
+  list: { name: string; description: string; pagePath: string },
+  items: CatalogSchemaItem[]
+) {
+  const absolute = (src: string) => (src.startsWith('http') ? src : `${SITE_CONFIG.url}${src}`);
+
   return {
     '@context': 'https://schema.org',
     '@type': 'ItemList',
-    name: 'Medical & Laboratory Equipment Sourcing Catalog Kenya',
-    description:
-      'Verified clinical laboratory machinery, hematology analyzers, biochemistry analyzers, immunoassay POCT, and microscopes with KSh prices in Kenya.',
-    url: `${SITE_CONFIG.url}/products`,
-    numberOfItems: products.length,
-    itemListElement: products.map((product, index) => ({
-      '@type': 'ListItem',
-      position: index + 1,
-      item: {
-        '@type': 'Product',
-        '@id': `${SITE_CONFIG.url}/products#${product.id}`,
-        name: product.name,
-        description: product.description,
-        model: product.model,
-        sku: `MEDWISE-${product.model.replace(/\s+/g, '-').toUpperCase()}`,
-        mpn: product.model,
-        brand: {
-          '@type': 'Brand',
-          name: product.brand,
-        },
-        category: `Medical Equipment > ${product.subcategory}`,
-        image: `${SITE_CONFIG.url}/images/medwise-og.jpg`,
-        offers: {
-          '@type': 'Offer',
-          url: `${SITE_CONFIG.url}/products#${product.id}`,
-          priceCurrency: 'KES',
-          price: product.price ? product.price : undefined,
-          priceValidUntil: '2027-12-31',
-          availability: 'https://schema.org/InStock',
-          itemCondition: 'https://schema.org/NewCondition',
-          seller: {
-            '@type': 'MedicalBusiness',
-            name: SITE_CONFIG.name,
-            url: SITE_CONFIG.url,
-            telephone: SITE_CONFIG.telephone,
+    name: list.name,
+    description: list.description,
+    url: absolute(list.pagePath),
+    numberOfItems: items.length,
+    itemListElement: items.map((item, index) => {
+      const url = absolute(`${item.pagePath}#${item.id}`);
+
+      if (!item.price) {
+        return { '@type': 'ListItem', position: index + 1, name: item.name, url };
+      }
+
+      return {
+        '@type': 'ListItem',
+        position: index + 1,
+        item: {
+          '@type': 'Product',
+          '@id': url,
+          url,
+          name: item.name,
+          description: item.description,
+          ...(item.image && { image: absolute(item.image) }),
+          ...(item.brand && { brand: { '@type': 'Brand', name: item.brand } }),
+          ...(item.model && { model: item.model }),
+          ...(item.category && { category: item.category }),
+          offers: {
+            '@type': 'Offer',
+            url,
+            price: item.price,
+            priceCurrency: 'KES',
+            seller: { '@id': `${SITE_CONFIG.url}/#organization` },
           },
+          ...(item.specs?.length && {
+            additionalProperty: item.specs.map((spec) => ({
+              '@type': 'PropertyValue',
+              name: spec.label,
+              value: spec.value,
+            })),
+          }),
         },
-        additionalProperty: product.specs.map((spec) => ({
-          '@type': 'PropertyValue',
-          name: spec.label,
-          value: spec.value,
-        })),
-      },
-    })),
+      };
+    }),
   };
 }
-

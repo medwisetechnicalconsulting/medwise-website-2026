@@ -10,7 +10,7 @@ import {
   Wrench,
 } from 'lucide-react';
 import ProductsCatalogClient from '@/components/ProductsCatalogClient';
-import { SITE_CONFIG, getBreadcrumbSchema, getProductListSchema, getFaqSchema } from '@/lib/seo/schema';
+import { SITE_CONFIG, getBreadcrumbSchema, getCatalogListSchema, getFaqSchema } from '@/lib/seo/schema';
 import { PRODUCTS_CATALOG } from '@/lib/products';
 
 export const metadata: Metadata = {
@@ -106,7 +106,26 @@ export default function ProductsPage() {
     { name: 'Medical Equipment & Products', url: '/products' },
   ]);
 
-  const productListLd = getProductListSchema(PRODUCTS_CATALOG);
+  const productListLd = getCatalogListSchema(
+    {
+      name: 'Medical & Laboratory Equipment Catalog Kenya',
+      description:
+        'Hematology, biochemistry and immunoassay analyzers, microscopes and other laboratory equipment with KSh prices in Kenya.',
+      pagePath: '/products',
+    },
+    PRODUCTS_CATALOG.map((product) => ({
+      id: product.id,
+      name: product.name,
+      description: product.description,
+      pagePath: '/products',
+      image: product.image,
+      brand: product.brand,
+      model: product.model,
+      category: product.subcategory,
+      price: product.price,
+      specs: product.specs,
+    }))
+  );
   const faqLd = getFaqSchema(productsFaqs);
 
   return (
