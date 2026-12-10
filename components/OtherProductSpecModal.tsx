@@ -17,7 +17,7 @@ import {
   Copy,
   CheckCheck,
 } from 'lucide-react';
-import { OtherDepartmentProduct, getOtherProductWhatsAppUrl } from '@/lib/otherProducts';
+import { OtherDepartmentProduct, getOtherProductWhatsAppUrl } from '@/lib/homecareOrthopaedic';
 import { SITE_CONFIG } from '@/lib/seo/schema';
 
 interface OtherProductSpecModalProps {
