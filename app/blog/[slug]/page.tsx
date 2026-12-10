@@ -26,21 +26,26 @@ function getTextFromChildren(children: React.ReactNode): string {
   return '';
 }
 
+const SectionHeading = ({ children, ...props }: React.HTMLAttributes<HTMLHeadingElement>) => {
+  const text = getTextFromChildren(children);
+  const id = text ? slugify(text) : undefined;
+  return (
+    <h2
+      id={id}
+      className="text-xl sm:text-2xl lg:text-3xl font-extrabold text-foreground tracking-tight mt-14 mb-6 pt-8 border-t border-border flex items-center gap-3 scroll-mt-24 first:mt-0 first:pt-0"
+      {...props}
+    >
+      <span className="w-1.5 h-6 rounded-full bg-primary shrink-0 inline-block" />
+      <span>{children}</span>
+    </h2>
+  );
+};
+
 const mdxComponents = {
-  h2: ({ children, ...props }: React.HTMLAttributes<HTMLHeadingElement>) => {
-    const text = getTextFromChildren(children);
-    const id = text ? slugify(text) : undefined;
-    return (
-      <h2
-        id={id}
-        className="text-xl sm:text-2xl lg:text-3xl font-extrabold text-foreground tracking-tight mt-14 mb-6 pt-8 border-t border-border flex items-center gap-3 scroll-mt-24 first:mt-0 first:pt-0"
-        {...props}
-      >
-        <span className="w-1.5 h-6 rounded-full bg-primary shrink-0 inline-block" />
-        <span>{children}</span>
-      </h2>
-    );
-  },
+  // The page already renders the post title as the only <h1>, so a "# Heading"
+  // inside a post is rendered as an <h2> to keep one H1 per page.
+  h1: SectionHeading,
+  h2: SectionHeading,
   h3: ({ children, ...props }: React.HTMLAttributes<HTMLHeadingElement>) => (
     <h3
       className="text-lg sm:text-xl font-bold text-foreground tracking-tight mt-10 mb-4 scroll-mt-24 flex items-center gap-2.5 before:w-1.5 before:h-4 before:rounded-full before:bg-primary/60 before:inline-block"

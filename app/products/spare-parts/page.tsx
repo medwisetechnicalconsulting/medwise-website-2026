@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import { 
   Wrench, 
@@ -10,6 +11,22 @@ import {
   PhoneCall, 
   MessageSquare 
 } from 'lucide-react';
+import { SITE_CONFIG } from '@/lib/seo/schema';
+
+export const metadata: Metadata = {
+  title: 'Medical Equipment Spare Parts & Accessories Kenya',
+  description:
+    'Analyzer valves, pumps and cuvettes, autoclave gaskets, patient monitor probes and stands, dialysis bloodlines, OT consumables and biosafety UV lamps. Stocked in Kenya, with fitting by our engineers.',
+  alternates: { canonical: '/products/spare-parts' },
+  openGraph: {
+    title: 'Medical Equipment Spare Parts & Accessories in Kenya',
+    description:
+      'Analyzer, autoclave, patient monitor, dialysis and OT spare parts, stocked in Kenya with fitting by our engineers.',
+    url: `${SITE_CONFIG.url}/products/spare-parts`,
+    siteName: SITE_CONFIG.name,
+    images: [{ url: SITE_CONFIG.ogImage, width: 1200, height: 630 }],
+  },
+};
 
 const sparePartsCategories = [
   {
@@ -111,7 +128,7 @@ const sparePartsCategories = [
   },
 ];
 
-export default function SparePartsSection() {
+export default function SparePartsPage() {
   return (
     <section className="bg-slate-50/50 py-16 sm:py-20 px-4 sm:px-6 lg:px-8 border-t border-border">
       <div className="mx-auto max-w-[1200px] space-y-12">
@@ -121,9 +138,9 @@ export default function SparePartsSection() {
             <Wrench className="h-3.5 w-3.5" />
             <span>Spare Parts, Consumables &amp; Equipment Mounts</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-foreground tracking-tight">
+          <h1 className="text-3xl sm:text-4xl font-extrabold text-foreground tracking-tight">
             Medical Equipment Spare Parts, Sensors &amp; OT Consumables in Kenya
-          </h2>
+          </h1>
           <p className="text-base sm:text-lg text-slate-600 leading-relaxed">
             Eliminate facility downtime with our stocked inventory of analyzer valves, autoclave gaskets, dialysis bloodlines, monitor rolling stands, biosafety UV lamps, and patient monitor probes.
           </p>
