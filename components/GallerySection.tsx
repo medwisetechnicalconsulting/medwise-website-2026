@@ -368,14 +368,11 @@ export default function GallerySection() {
         
         {/* Section Header */}
         <div className="text-center max-w-2xl mx-auto mb-10">
-          <span className="font-semibold text-xs tracking-[0.2em] uppercase text-[hsl(var(--primary))] block mb-3">
-            FIELDWORK DOCUMENTATION
-          </span>
           <h2 className="font-extrabold text-[clamp(2rem,3vw,2.8rem)] tracking-[-0.025em] text-[hsl(var(--foreground))]">
-            Engineering fieldwork &amp; project gallery.
+            Recent work
           </h2>
           <p className="font-light text-base text-[hsl(var(--muted-foreground))] mt-2 leading-relaxed">
-            Real hospital project photographs grouped by facility. Click any healthcare facility to view verified field photos and technical project scope.
+            Installations, servicing and training at hospitals and clinics in Kenya. Tap a facility to see the photos from site.
           </p>
         </div>
 

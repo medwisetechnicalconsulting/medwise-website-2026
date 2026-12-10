@@ -126,14 +126,11 @@ export default function BrandsSection() {
         
         {/* Section Header */}
         <div className="text-center max-w-2xl mx-auto mb-12">
-          <span className="font-semibold text-xs tracking-[0.2em] uppercase text-[hsl(var(--primary))] block mb-3">
-            EQUIPMENT COMPATIBILITY
-          </span>
           <h2 className="font-extrabold text-[clamp(2rem,3vw,2.8rem)] tracking-[-0.025em] text-[hsl(var(--foreground))]">
-            Multi-vendor technical support &amp; sourcing.
+            Brands we install and service
           </h2>
           <p className="font-light text-base text-[hsl(var(--muted-foreground))] mt-3 leading-relaxed">
-            Our biomedical engineers maintain repair, routine calibration, and sourcing expertise across leading global healthcare equipment manufacturers.
+            We install, repair and calibrate equipment from these manufacturers, and source from them.
           </p>
         </div>
 

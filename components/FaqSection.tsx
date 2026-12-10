@@ -3,44 +3,7 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ChevronDown } from 'lucide-react';
-
-interface FaqItem {
-  question: string;
-  answer: string;
-}
-
-const FAQS: FaqItem[] = [
-  {
-    question: 'What does Medwise Technical Consulting do?',
-    answer:
-      'Medwise provides independent pre-purchase technical advisory, medical equipment sourcing, mechanical and electrical installation, clinical staff training, calibration, and ongoing biomedical preventive maintenance for healthcare facilities across Kenya.',
-  },
-  {
-    question: 'Why choose an independent medical equipment consultant in Kenya?',
-    answer:
-      'Single-brand distributors are incentivized to push models from their own inventory with high sales quotas. Medwise operates as your independent technical advocate: we evaluate clinical throughput, facility power stability, and budget without brand bias, ensuring you invest in reliable machinery without hidden ownership traps.',
-  },
-  {
-    question: 'Do you repair laboratory analyzers like the Zybio Z3 and Mindray BC series?',
-    answer:
-      'Yes, our qualified biomedical engineers perform motor PCB drive board diagnosis, microfluidic maintenance, optical calibration, and Quality Control (QC) verification on Zybio Z3, Mindray BC-10/BC-5000, Dymind, and other clinical laboratory instruments.',
-  },
-  {
-    question: 'Do you provide calibration certificates?',
-    answer:
-      'Yes. Every calibration service is performed using certified simulator standards and comes with a traceable calibration certificate detailing test parameters, tolerances, and calibration status suitable for KMPDC, KNRA, and ISO hospital accreditation audits.',
-  },
-  {
-    question: 'How quickly can your engineers dispatch to our facility?',
-    answer:
-      'For scheduled inspections, calibration, and sourcing consults, we coordinate site visits across Kenya within 24–48 hours. For critical equipment breakdowns affecting clinical operations, our field engineers dispatch rapidly from our Kisumu HQ and Nairobi Field Hub with a 4-hour average response target.',
-  },
-  {
-    question: 'Can you supply laboratory consumables and reagents as well?',
-    answer:
-      'Yes. We supply over 38+ verified clinical consumables and reagents including blood collection vacutainers, staining kits, rapid diagnostic test kits, and analyzer consumables with guaranteed cold-chain integrity and nationwide delivery.',
-  },
-];
+import { HOME_FAQS as FAQS } from '@/lib/home-faqs';
 
 export default function FaqSection() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
@@ -55,11 +18,8 @@ export default function FaqSection() {
         
         {/* Header */}
         <div className="text-center mb-12">
-          <span className="font-semibold text-xs tracking-[0.2em] uppercase text-[hsl(var(--primary))] block mb-3">
-            FAQ
-          </span>
           <h2 className="font-extrabold text-[clamp(2rem,3.2vw,2.8rem)] tracking-[-0.025em] text-[hsl(var(--foreground))]">
-            Straight answers for healthcare managers.
+            Common questions
           </h2>
         </div>
 

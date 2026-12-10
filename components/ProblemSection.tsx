@@ -40,14 +40,11 @@ export default function ProblemSection() {
         
         {/* Section Header */}
         <div className="max-w-2xl mb-12">
-          <span className="font-semibold text-xs tracking-[0.2em] uppercase text-[hsl(var(--primary))] block mb-3">
-            PROCUREMENT REALITY
-          </span>
           <h2 className="font-extrabold text-[clamp(2rem,3vw,2.8rem)] tracking-[-0.025em] text-[hsl(var(--foreground))]">
-            Common pitfalls when sourcing medical equipment.
+            Three mistakes we see often
           </h2>
           <p className="font-light text-base text-[hsl(var(--muted-foreground))] mt-3 leading-relaxed">
-            Single-brand distributors are incentivized to sell from their own inventory. Medwise acts as your independent technical advocate, focusing on clinical suitability, long-term parts availability, and true operating costs.
+            Distributors usually recommend what they stock. We look at the workload your lab actually runs, whether parts are available locally, and what each test will cost you to run.
           </p>
         </div>
 
