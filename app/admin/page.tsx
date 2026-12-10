@@ -107,11 +107,11 @@ export default function AdminDashboardPage() {
   const [settings, setSettings] = useState<SiteSettings>({
     siteTitle: 'Medwise Technical Consulting',
     siteDescription: 'Independent Biomedical Engineering Advisory & Equipment Calibration in Kenya.',
-    contactEmail: 'info@medwise.co.ke',
-    contactPhone: '+254 700 000 000',
-    whatsappPhone: '+254 700 000 000',
-    officeAddress: 'Nairobi, Kenya',
-    emergencyHotline: '+254 711 000 000',
+    contactEmail: 'medwisetechnicalconsulting@gmail.com',
+    contactPhone: '+254117233522',
+    whatsappPhone: '+254117233522',
+    officeAddress: 'Kisumu-Kakamega Road, Kisumu, Kenya',
+    emergencyHotline: '+254117233522',
   });
   const [loadingSettings, setLoadingSettings] = useState<boolean>(false);
   const [savingSettings, setSavingSettings] = useState<boolean>(false);
@@ -1096,7 +1096,7 @@ export default function AdminDashboardPage() {
                     <div className="mt-2 flex flex-wrap items-center gap-2">
                       <span className="text-[10px] text-slate-500 font-bold uppercase">Quick Presets:</span>
                       {[
-                        { label: 'Hematology', path: '/images/blog/hematology-analyzer-guide.png' },
+                        { label: 'Hematology', path: '/images/blog/hematology-analyzer-guide.jpg' },
                         { label: 'Chemistry POCT', path: '/images/blog/chemistry-analyzer-guide.jpg' },
                         { label: 'Biochem Guide', path: '/images/blog/biochemistry-buyers-guide-kenya.png' },
                         { label: 'Calibration', path: '/images/blog/biomedical-calibration-guide.jpg' },
