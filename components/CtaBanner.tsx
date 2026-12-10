@@ -11,8 +11,8 @@ export default function CtaBanner() {
       {/* Background Image */}
       <div className="absolute inset-0 z-0">
         <Image
-          src="/images/hero-bg.jpg"
-          alt="Medwise Technical Consulting biomedical engineering team"
+          src="/images/gallery/polani-3.jpeg"
+          alt="Laboratory bench equipped by Medwise at Polani Medical Centre"
           fill
           priority
           className="object-cover object-center"

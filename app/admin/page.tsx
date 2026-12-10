@@ -99,7 +99,7 @@ export default function AdminDashboardPage() {
     subtitle: '',
     description: '',
     featuresText: '',
-    image: '/images/services/pre-purchase-consulting.png',
+    image: '/images/services/pre-purchase-consulting.jpg',
   });
   const [savingService, setSavingService] = useState<boolean>(false);
 
@@ -322,7 +322,7 @@ export default function AdminDashboardPage() {
       subtitle: '',
       description: '',
       featuresText: 'Feature 1\nFeature 2\nFeature 3',
-      image: '/images/services/pre-purchase-consulting.png',
+      image: '/images/services/pre-purchase-consulting.jpg',
     });
     setIsServiceModalOpen(true);
   };
@@ -336,7 +336,7 @@ export default function AdminDashboardPage() {
       subtitle: service.subtitle || '',
       description: service.description,
       featuresText: (service.features || []).join('\n'),
-      image: service.image || '/images/services/pre-purchase-consulting.png',
+      image: service.image || '/images/services/pre-purchase-consulting.jpg',
     });
     setIsServiceModalOpen(true);
   };
