@@ -73,32 +73,32 @@ export default function Footer() {
             </span>
             <ul className="space-y-3 font-normal text-sm text-slate-600">
               <li>
-                <Link href="/services#consulting" className="hover:text-[hsl(var(--primary))] transition-colors">
+                <Link href="/services/pre-purchase-consulting" className="hover:text-[hsl(var(--primary))] transition-colors">
                   Pre-Purchase Consulting
                 </Link>
               </li>
               <li>
-                <Link href="/services#sourcing" className="hover:text-[hsl(var(--primary))] transition-colors">
+                <Link href="/services/sourcing-medical-equipment" className="hover:text-[hsl(var(--primary))] transition-colors">
                   Equipment Sourcing &amp; Supply
                 </Link>
               </li>
               <li>
-                <Link href="/services#installation" className="hover:text-[hsl(var(--primary))] transition-colors">
+                <Link href="/services/installation-user-training" className="hover:text-[hsl(var(--primary))] transition-colors">
                   Installation &amp; Calibration
                 </Link>
               </li>
               <li>
-                <Link href="/services#training" className="hover:text-[hsl(var(--primary))] transition-colors">
+                <Link href="/services/installation-user-training" className="hover:text-[hsl(var(--primary))] transition-colors">
                   Staff Operational Training
                 </Link>
               </li>
               <li>
-                <Link href="/services#maintenance" className="hover:text-[hsl(var(--primary))] transition-colors">
+                <Link href="/services/preventive-maintenance-service-contracts" className="hover:text-[hsl(var(--primary))] transition-colors">
                   Preventive Maintenance &amp; SLA
                 </Link>
               </li>
               <li>
-                <Link href="/services#emergency" className="hover:text-[hsl(var(--primary))] transition-colors">
+                <Link href="/services/medical-equipment-repair" className="hover:text-[hsl(var(--primary))] transition-colors">
                   Breakdown &amp; PCB Repair
                 </Link>
               </li>

@@ -4,6 +4,16 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { ArrowRight } from 'lucide-react';
 
+// Homepage card id -> its service page under /services.
+const SERVICE_PAGES: Record<string, string> = {
+  consulting: 'pre-purchase-consulting',
+  sourcing: 'sourcing-medical-equipment',
+  installation: 'installation-user-training',
+  training: 'installation-user-training',
+  maintenance: 'preventive-maintenance-service-contracts',
+  emergency: 'medical-equipment-repair',
+};
+
 interface ServiceItem {
   id: string;
   badge: string;
@@ -97,7 +107,7 @@ export default function ServicesSection() {
           {SERVICES.map((service) => (
             <Link
               key={service.id}
-              href={`/services#${service.id}`}
+              href={`/services/${SERVICE_PAGES[service.id]}`}
               className="bg-white rounded-2xl overflow-hidden border border-[hsl(var(--border))] cursor-pointer service-card flex flex-col justify-between group"
             >
               <div>
