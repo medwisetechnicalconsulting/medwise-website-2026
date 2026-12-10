@@ -21,9 +21,7 @@ export const metadata: Metadata = {
     siteName: SITE_CONFIG.name,
     images: [
       {
-        url: SITE_CONFIG.ogImage,
-        width: 1200,
-        height: 630,
+        url: SITE_CONFIG.ogImage,
         alt: `${SITE_CONFIG.name}: Technical Knowledge & Guides`,
       },
     ],

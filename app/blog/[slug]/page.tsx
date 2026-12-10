@@ -182,9 +182,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       authors: [post.author || SITE_CONFIG.name],
       images: [
         {
-          url: imageUrl,
-          width: 1200,
-          height: 630,
+          url: imageUrl,
           alt: post.title,
         },
       ],

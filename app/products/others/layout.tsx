@@ -13,7 +13,7 @@ export const metadata: Metadata = {
       'Department equipment packages with KSh price ranges, installation and calibration across Kenya.',
     url: `${SITE_CONFIG.url}/products/others`,
     siteName: SITE_CONFIG.name,
-    images: [{ url: SITE_CONFIG.ogImage, width: 1200, height: 630 }],
+    images: [{ url: SITE_CONFIG.ogImage }],
   },
 };
 

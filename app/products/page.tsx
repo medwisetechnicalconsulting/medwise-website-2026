@@ -52,8 +52,6 @@ export const metadata: Metadata = {
     images: [
       {
         url: SITE_CONFIG.ogImage,
-        width: 1200,
-        height: 630,
         alt: 'Medwise Medical Equipment Catalog Kenya',
       },
     ],

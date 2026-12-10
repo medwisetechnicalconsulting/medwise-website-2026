@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Image from 'next/image';
 import Link from 'next/link';
 import { 
   Wrench, 
@@ -24,7 +25,7 @@ export const metadata: Metadata = {
       'Analyzer, autoclave, patient monitor, dialysis and OT spare parts, stocked in Kenya with fitting by our engineers.',
     url: `${SITE_CONFIG.url}/products/spare-parts`,
     siteName: SITE_CONFIG.name,
-    images: [{ url: SITE_CONFIG.ogImage, width: 1200, height: 630 }],
+    images: [{ url: SITE_CONFIG.ogImage }],
   },
 };
 
@@ -158,10 +159,12 @@ export default function SparePartsPage() {
                 <div>
                   {/* Category Image Header */}
                   <div className="relative h-48 w-full bg-slate-100 border-b border-slate-100 overflow-hidden">
-                    <img 
-                      src={category.image} 
-                      alt={category.imageAlt} 
-                      className="w-full h-full object-cover"
+                    <Image
+                      src={category.image}
+                      alt={category.imageAlt}
+                      fill
+                      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 400px"
+                      className="object-cover"
                     />
                   </div>
 

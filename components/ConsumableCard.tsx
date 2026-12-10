@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import Image from 'next/image';
 import {
   MessageSquare,
   Check,
@@ -118,13 +119,16 @@ export default function ConsumableCard({ item, initialExpanded = false }: Consum
         {/* Consumable Visual Area */}
         <div className="relative mb-5 flex h-44 w-full items-center justify-center overflow-hidden rounded-2xl bg-muted/40 border border-border p-3">
           {item.image && !imgError ? (
-            <img
-              src={item.image}
-              alt={item.name}
-              onError={() => setImgError(true)}
-              className="h-full w-full object-contain transition-transform duration-300 group-hover:scale-105"
-              loading="lazy"
-            />
+            <div className="relative h-full w-full">
+              <Image
+                src={item.image}
+                alt={item.name}
+                onError={() => setImgError(true)}
+                fill
+                sizes="(max-width: 768px) 90vw, (max-width: 1200px) 45vw, 360px"
+                className="object-contain transition-transform duration-300 group-hover:scale-105"
+              />
+            </div>
           ) : (
             <div className="flex flex-col items-center justify-center text-center">
               <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white shadow-xs border border-border">

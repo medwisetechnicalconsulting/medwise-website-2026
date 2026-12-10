@@ -7,9 +7,11 @@ import Footer from '@/components/Footer';
 import FloatingWhatsApp from '@/components/FloatingWhatsApp';
 import { SITE_CONFIG, getMedicalBusinessSchema } from '@/lib/seo/schema';
 
+const GA_ID = 'G-0Y1TFWLNSE';
+
 const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ['latin'],
-  variable: '--font-sans',
+  variable: '--font-jakarta',
   weight: ['300', '400', '500', '600', '700', '800'],
   display: 'swap',
 });
@@ -58,8 +60,6 @@ export const metadata: Metadata = {
     images: [
       {
         url: SITE_CONFIG.ogImage,
-        width: 1200,
-        height: 630,
         alt: `${SITE_CONFIG.name}: Medical Device Advisory & Sourcing Kenya`,
       },
     ],
@@ -71,29 +71,14 @@ export const metadata: Metadata = {
     images: [SITE_CONFIG.ogImage],
   },
   icons: {
+    // favicon.ico comes from app/favicon.ico; the Android icons are in site.webmanifest.
     icon: [
-      { url: '/favicon.ico', sizes: 'any' },
       { url: '/favicon-48x48.png', sizes: '48x48', type: 'image/png' },
       { url: '/favicon-96x96.png', sizes: '96x96', type: 'image/png' },
       { url: '/favicon-192x192.png', sizes: '192x192', type: 'image/png' },
-      { url: '/favicon-32x32.png', sizes: '32x32', type: 'image/png' },
     ],
     apple: [
       { url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' },
-    ],
-    other: [
-      {
-        rel: 'icon',
-        url: '/android-chrome-192x192.png',
-        sizes: '192x192',
-        type: 'image/png',
-      },
-      {
-        rel: 'icon',
-        url: '/android-chrome-512x512.png',
-        sizes: '512x512',
-        type: 'image/png',
-      },
     ],
   },
   manifest: '/site.webmanifest',
@@ -122,37 +107,22 @@ export default function RootLayout({
 
   return (
     <html lang="en" className={`${plusJakartaSans.variable} scroll-smooth`}>
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
-          rel="stylesheet"
-        />
-        {/* Google tag (gtag.js) */}
-        <script async src="https://www.googletagmanager.com/gtag/js?id=G-0Y1TFWLNSE" />
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `
-              window.dataLayer = window.dataLayer || [];
-              function gtag(){dataLayer.push(arguments);}
-              gtag('js', new Date());
-
-              gtag('config', 'G-0Y1TFWLNSE');
-            `,
-          }}
-        />
-        <meta name="google-site-verification" content="XZS7nN8CIDsaRo6q_xxrC58EuWebIK3MCAkp8YZEnNs" />
-        <link rel="icon" href="/favicon-48x48.png" sizes="48x48" type="image/png" />
-        <link rel="icon" href="/favicon-96x96.png" sizes="96x96" type="image/png" />
-        <link rel="shortcut icon" href="/favicon.ico" />
+      {/* Fonts are self-hosted by next/font, and the verification tag and icons
+          come from `metadata` above, so nothing is added to <head> by hand. */}
+      <body className="min-h-screen bg-white font-sans text-[hsl(var(--foreground))] antialiased flex flex-col justify-between selection:bg-[hsl(var(--primary))] selection:text-white relative">
         {/* Structured Data (JSON-LD) for LocalBusiness / MedicalBusiness */}
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
-      </head>
-      <body className="min-h-screen bg-white font-sans text-[hsl(var(--foreground))] antialiased flex flex-col justify-between selection:bg-[hsl(var(--primary))] selection:text-white relative">
+        {/* Google Analytics, loaded after the page becomes interactive */}
+        <Script src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`} strategy="afterInteractive" />
+        <Script id="google-analytics" strategy="afterInteractive">
+          {`window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', '${GA_ID}');`}
+        </Script>
         <Navbar />
         <main className="flex-grow">{children}</main>
         <Footer />

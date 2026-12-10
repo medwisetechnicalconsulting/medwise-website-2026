@@ -313,7 +313,6 @@ export const PRODUCTS_CATALOG: Product[] = [
     price: 900000,
     priceFormatted: 'KSh 900,000',
     tagline: 'High-speed 60 T/H 5-part analyzer with 25 diagnostic + 6 research parameters.',
-    image: '/images/products/dymind-df-55.webp',
     description:
       'The Dymind DF 55 is a precision 5-part hematology analyzer built with flow cytometry (FCM) and tri-angle laser scatter. Capable of analyzing 60 samples per hour with 20 μL aspiration, it offers 25 diagnostic parameters plus 6 advanced research parameters (including NRBC & immature cells), backed by 100,000-record storage.',
     badge: '25+6 Parameters (NRBC)',

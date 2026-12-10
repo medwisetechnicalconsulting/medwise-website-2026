@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ArrowLeft, CheckCircle2, MessageSquare, Phone, ShieldCheck, Truck } from 'lucide-react';
@@ -125,8 +126,16 @@ export default async function ProductPage({ params }: PageProps) {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12 items-start">
           <div className="relative flex items-center justify-center rounded-2xl border border-[hsl(var(--border))] bg-[hsl(var(--muted))] p-6 aspect-square">
             {product.image ? (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img src={product.image} alt={product.name} className="h-full w-full object-contain" />
+              <div className="relative h-full w-full">
+                <Image
+                  src={product.image}
+                  alt={product.name}
+                  fill
+                  priority
+                  sizes="(max-width: 768px) 90vw, 520px"
+                  className="object-contain"
+                />
+              </div>
             ) : (
               <span className="text-sm font-bold uppercase tracking-wider text-[hsl(var(--muted-foreground))]">
                 {product.model}

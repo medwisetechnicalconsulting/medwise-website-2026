@@ -19,8 +19,6 @@ export const metadata: Metadata = {
     images: [
       {
         url: SITE_CONFIG.ogImage,
-        width: 1200,
-        height: 630,
         alt: `${SITE_CONFIG.name}: Biomedical Engineering Team & Mission`,
       },
     ],

@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Image from 'next/image';
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { ArrowLeft, CheckCircle2, MessageSquare } from 'lucide-react';
@@ -17,7 +18,7 @@ export function getDepartmentMetadata(slug: string): Metadata {
       description: department.description,
       url: `${SITE_CONFIG.url}${path}`,
       siteName: SITE_CONFIG.name,
-      images: [{ url: SITE_CONFIG.ogImage, width: 1200, height: 630 }],
+      images: [{ url: SITE_CONFIG.ogImage }],
     },
   };
 }
@@ -76,8 +77,15 @@ export default function DepartmentCatalogPage({ slug }: { slug: string }) {
             >
               <div className="space-y-3">
                 <div className="relative flex h-48 items-center justify-center overflow-hidden rounded-xl border border-[hsl(var(--border))] bg-[hsl(var(--muted))] p-4">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={product.image} alt={product.name} loading="lazy" className="h-full w-full object-contain" />
+                  <div className="relative h-full w-full">
+                    <Image
+                      src={product.image}
+                      alt={product.name}
+                      fill
+                      sizes="(max-width: 768px) 90vw, (max-width: 1200px) 45vw, 360px"
+                      className="object-contain"
+                    />
+                  </div>
                   {product.badge && <div className="absolute top-2.5 left-2.5 chip-label shadow-xs">{product.badge}</div>}
                 </div>
                 <h2 className="text-base font-bold leading-snug text-[hsl(var(--foreground))]">{product.name}</h2>

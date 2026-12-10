@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import Image from 'next/image';
 import {
   MessageSquare,
   Info,
@@ -90,13 +91,16 @@ export default function OtherProductCard({ product, onOpenSpecs }: OtherProductC
         {/* Product Visual Area */}
         <div className="relative mb-4 flex h-48 sm:h-52 w-full items-center justify-center overflow-hidden rounded-2xl bg-white border border-border p-3">
           {product.image && !imgError ? (
-            <img
-              src={product.image}
-              alt={product.name}
-              onError={() => setImgError(true)}
-              className="h-full w-full object-contain transition-transform duration-300 group-hover:scale-105"
-              loading="lazy"
-            />
+            <div className="relative h-full w-full">
+              <Image
+                src={product.image}
+                alt={product.name}
+                onError={() => setImgError(true)}
+                fill
+                sizes="(max-width: 768px) 90vw, (max-width: 1200px) 45vw, 360px"
+                className="object-contain transition-transform duration-300 group-hover:scale-105"
+              />
+            </div>
           ) : (
             <div className="flex flex-col items-center justify-center text-center p-4">
               <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white shadow-xs border border-border">
