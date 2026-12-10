@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
+import { formatDate } from '@/lib/utils';
 import { getAllPosts, getPostBySlug } from '@/lib/mdx';
 import { getArticleSchema, getBreadcrumbSchema, SITE_CONFIG } from '@/lib/seo/schema';
 import { MDXRemote } from 'next-mdx-remote/rsc';
@@ -277,7 +278,7 @@ export default async function BlogPostDetailPage({ params }: PageProps) {
             </span>
             <div className="flex items-center gap-1.5 text-slate-500 font-mono text-[11px]">
               <Calendar className="h-3.5 w-3.5 text-slate-400" />
-              <span>Published {post.date}</span>
+              <span>Published <time dateTime={post.date}>{formatDate(post.date)}</time></span>
             </div>
             <span>•</span>
             <div className="flex items-center gap-1.5 text-slate-500 font-mono text-[11px]">

@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { formatDate } from '@/lib/utils';
 import { getAllPosts } from '@/lib/mdx';
 import { Calendar, Clock, ArrowRight, BookOpen } from 'lucide-react';
 import { getBreadcrumbSchema, SITE_CONFIG } from '@/lib/seo/schema';
@@ -125,7 +126,7 @@ export default function BlogIndexPage() {
                   <div className="pt-4 border-t border-border flex items-center justify-between text-xs font-semibold mt-auto">
                     <div className="flex items-center gap-1.5 text-slate-500 font-mono text-[11px]">
                       <Calendar className="h-3.5 w-3.5 text-slate-400" />
-                      <span>{post.date}</span>
+                      <time dateTime={post.date}>{formatDate(post.date)}</time>
                     </div>
                     <Link
                       href={`/blog/${post.slug}`}

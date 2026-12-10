@@ -4,7 +4,9 @@ import { ArrowRight } from 'lucide-react';
 import AnimatedBlogCards from './AnimatedBlogCards';
 
 export default function BlogPreviewSection() {
-  const posts = getAllPosts().slice(0, 3);
+  // Featured posts (front matter "featured: true") first, then the newest.
+  const all = getAllPosts();
+  const posts = [...all.filter((p) => p.featured), ...all.filter((p) => !p.featured)].slice(0, 3);
 
   if (posts.length === 0) {
     return null;

@@ -14,6 +14,8 @@ export interface BlogPostMeta {
   author?: string;
   category?: string;
   image?: string;
+  /** Set "featured: true" in front matter to show the post on the home page. */
+  featured?: boolean;
   readTimeMinutes?: number;
 }
 
@@ -50,6 +52,7 @@ export function getAllPosts(): BlogPostMeta[] {
         category: data.category || 'Medical Equipment',
         image: data.image || '/images/blog-default.jpg',
         readTimeMinutes,
+        featured: data.featured === true,
       };
     });
 
