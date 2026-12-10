@@ -46,7 +46,7 @@ export const metadata: Metadata = {
     url: `${SITE_CONFIG.url}/products/consumables`,
     title: 'Laboratory Consumables & Rapid Diagnostic Kits Kenya | Medwise',
     description:
-      'Standardized vacutainer tubes, staining kits, rapid diagnostic test cassettes, microscope slides, and laboratory PPE with fast delivery across Kenyan counties.',
+      'Standardized vacutainer tubes, staining kits, rapid diagnostic test cassettes, microscope slides, and laboratory PPE, delivered to facilities across Kenya.',
     siteName: SITE_CONFIG.name,
     images: [
       {
@@ -86,9 +86,9 @@ const consumablesFaqs = [
       'Yes. Medwise partners with hospitals, maternity clinics, and outpatient diagnostic centers for scheduled bi-weekly or monthly restocking of high-turnover consumables such as EDTA tubes, yellow tips, microscope slides, urine containers, and examination gloves, preventing unexpected stock-outs.',
   },
   {
-    question: 'How fast is delivery to facilities outside Nairobi and Kisumu?',
+    question: 'Do you deliver to facilities outside Nairobi and Kisumu?',
     answer:
-      'Orders dispatched from our Kisumu HQ and Nairobi Field Hub arrive within 24 hours to major towns across Kenya (Eldoret, Nakuru, Mombasa, Kakamega, Machakos, Kisii, Kericho) and 24 to 48 hours for remote health centers, with temperature-controlled cold boxes used for refrigerated serology reagents.',
+      'Yes. We deliver from Kisumu and Nairobi to facilities across Kenya. Delivery time depends on your location and the items ordered, and we confirm it when we send your quotation.',
   },
 ];
 

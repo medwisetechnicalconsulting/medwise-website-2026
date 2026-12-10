@@ -157,7 +157,6 @@ export default function Footer() {
             <div className="space-y-1.5 font-normal text-sm text-slate-600">
               <p>Mon&ndash;Fri: 8:00am &ndash; 5:00pm</p>
               <p>Saturday: 9:00am &ndash; 1:00pm</p>
-              <p className="text-[hsl(var(--muted-foreground))] text-xs">Sunday: Emergency Dispatch Only</p>
               <p className="text-[hsl(var(--primary))] font-bold text-xs pt-2">
                 ⚡ Emergency line: {SITE_CONFIG.telephone}
               </p>
