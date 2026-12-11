@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
 import Hero from '@/components/Hero';
-import TrustBar from '@/components/TrustBar';
 import ServicesSection from '@/components/ServicesSection';
 import HowWeHelp from '@/components/HowWeHelp';
 import ProblemSection from '@/components/ProblemSection';
@@ -45,7 +44,6 @@ export default function HomePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }}
       />
       <Hero />
-      <TrustBar />
       <ServicesSection />
       {/* Real project photos: the strongest proof, so they come early. */}
       <GallerySection />

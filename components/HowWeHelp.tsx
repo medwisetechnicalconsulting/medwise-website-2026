@@ -1,96 +1,52 @@
-'use client';
-
-import Image from 'next/image';
+const STEPS = [
+  {
+    title: 'Facility and workload audit',
+    description:
+      'Our biomedical engineers look at daily patient volume, room size, power stability and water supply before anything is specified.',
+  },
+  {
+    title: 'Multi-brand comparison',
+    description:
+      'We compare specifications, reagent supply and 3-year running costs across manufacturers, so the choice fits your budget and workload.',
+  },
+  {
+    title: 'Delivery and installation',
+    description:
+      'We deliver, position and connect the equipment, check the power supply, and calibrate it with a traceable certificate.',
+  },
+  {
+    title: 'Training and maintenance',
+    description:
+      'Hands-on training for laboratory technologists and nurses, followed by scheduled preventive maintenance.',
+  },
+];
 
 export default function HowWeHelp() {
-  const steps = [
-    {
-      number: '01',
-      title: 'Facility & Clinical Audit',
-      description: 'Our biomedical engineers evaluate daily patient volume, room dimensions, power stability, and water filtration requirements.',
-      image: '/images/gallery/polani-4.jpeg',
-      alt: 'Polani Medical Centre, a facility we assessed and equipped',
-    },
-    {
-      number: '02',
-      title: 'Multi-Brand Comparison',
-      description: 'We objectively compare machinery specifications, reagent contracts, and 3-year operating costs across leading manufacturers.',
-      image: '/images/gallery/unam-3.jpeg',
-      alt: 'Laboratory equipped with a hematology analyzer, centrifuge and fridge',
-    },
-    {
-      number: '03',
-      title: 'Delivery & Installation',
-      description: 'We deliver, position and connect the equipment, check the power supply, and calibrate it.',
-      image: '/images/gallery/narok-1.jpeg',
-      alt: 'Chemistry analyzer and computer set up during installation in Narok',
-    },
-    {
-      number: '04',
-      title: 'Staff Training & SLA',
-      description: 'Certified hands-on operator training for laboratory technologists and nurses, backed by structured preventive maintenance.',
-      image: '/images/services/installation-user-training.jpg',
-      alt: 'Laboratory staff training on newly installed equipment',
-    },
-  ];
-
   return (
-    <section className="bg-[hsl(var(--muted))] py-20 sm:py-24 px-4 sm:px-8 md:px-[72px]">
-      <div className="max-w-[1200px] mx-auto">
-        
-        {/* Label + H2 */}
-        <div className="text-center mb-14 sm:mb-16">
-          <h2 className="font-extrabold text-[clamp(2rem,3.2vw,2.8rem)] tracking-[-0.025em] text-[hsl(var(--foreground))]">
+    <section className="bg-white py-16 sm:py-20 lg:py-24">
+      <div className="container-site">
+        <div className="max-w-2xl">
+          <h2 className="font-bold tracking-tight leading-tight text-3xl sm:text-4xl">
             How a project runs
           </h2>
+          <p className="mt-4 text-base sm:text-lg leading-relaxed text-[hsl(var(--muted-foreground))]">
+            The same four steps whether you are equipping a new clinic or replacing one analyzer.
+          </p>
         </div>
 
-        {/* 4 Step Cards Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          {steps.map((step) => (
-            <div
-              key={step.number}
-              className="bg-white rounded-2xl overflow-hidden border border-[hsl(var(--border))] flex flex-col justify-between hover:shadow-[0_12px_32px_rgba(0,0,0,0.06)] transition-all duration-200"
-            >
-              <div>
-                {/* Photo Area */}
-                <div className="relative h-36 w-full overflow-hidden bg-slate-100 border-b border-[hsl(var(--border))]">
-                  <Image
-                    src={step.image}
-                    alt={step.alt}
-                    fill
-                    sizes="(max-width: 768px) 100vw, 25vw"
-                    className="object-cover object-center"
-                  />
-                </div>
-
-                {/* Content */}
-                <div className="p-5">
-                  <div className="flex items-center gap-3">
-                    <span className="w-8 h-8 rounded-full bg-[hsl(var(--primary))] text-white font-bold text-xs flex items-center justify-center shrink-0">
-                      {step.number}
-                    </span>
-                    <h3 className="font-bold text-sm text-[hsl(var(--foreground))]">
-                      {step.title}
-                    </h3>
-                  </div>
-
-                  <p className="font-light text-sm text-[hsl(var(--muted-foreground))] mt-3 leading-relaxed">
-                    {step.description}
-                  </p>
-                </div>
-              </div>
-
-              {/* Card Footer Step Indicator */}
-              <div className="px-5 pb-4 pt-0">
-                <span className="text-[11px] font-semibold text-[hsl(var(--primary))] block">
-                  Phase {step.number} of 04 &middot; Verified SOP
-                </span>
-              </div>
-            </div>
+        <ol className="mt-10 sm:mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-10">
+          {STEPS.map((step, i) => (
+            <li key={step.title} className="border-t-2 border-[hsl(var(--primary))] pt-5">
+              <span className="block text-sm font-semibold text-[hsl(var(--primary))]">
+                Step {i + 1}
+              </span>
+              <h3 className="mt-2 font-semibold text-lg leading-snug">{step.title}</h3>
+              <p className="mt-2 text-[0.9375rem] leading-relaxed text-[hsl(var(--muted-foreground))]">
+                {step.description}
+              </p>
+            </li>
           ))}
-        </div>
-
+        </ol>
       </div>
     </section>
   );

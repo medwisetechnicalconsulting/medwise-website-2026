@@ -1,48 +1,36 @@
-'use client';
-
 import Link from 'next/link';
 import { Phone } from 'lucide-react';
 import { SITE_CONFIG } from '@/lib/seo/schema';
 
 export default function FinalCtaSection() {
   return (
-    <section className="bg-[hsl(var(--primary))] py-20 sm:py-24 px-4 sm:px-8 md:px-[72px] text-white">
-      <div className="max-w-3xl mx-auto text-center">
-        
-        <h2 className="font-extrabold text-[clamp(2.2rem,4vw,3.8rem)] tracking-[-0.03em] text-white leading-tight">
-          Equip your healthcare facility <br />
-          with confidence.
-        </h2>
+    <section className="bg-[hsl(var(--foreground))] text-white py-16 sm:py-20">
+      <div className="container-site grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center">
+        <div className="lg:col-span-7">
+          <h2 className="font-bold tracking-tight leading-tight text-3xl sm:text-4xl text-white">
+            Planning a new clinic, lab or ward?
+          </h2>
+          <p className="mt-4 text-base sm:text-lg leading-relaxed text-white/80 max-w-xl">
+            Tell us what you are setting up and we will send a quotation with equipment matched to your
+            workload and budget, not to one brand.
+          </p>
+          <p className="mt-6 text-sm text-white/70">
+            4-hour average emergency response · Certified calibration · 10-year support commitment
+          </p>
+        </div>
 
-        <p className="font-light text-base text-white/75 mt-5 max-w-lg mx-auto leading-relaxed">
-          Request an independent technical consultation or medical equipment quotation in under 2 minutes. We recommend equipment on fit and running cost, not brand.
-        </p>
-
-        {/* CTA Row */}
-        <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mt-10">
-          <Link
-            href="/contact"
-            className="btn-pill-ghost h-12 px-10 font-semibold text-sm w-full sm:w-auto"
-          >
-            <span>Request a Free Quote</span>
+        <div className="lg:col-span-5 flex flex-col sm:flex-row lg:flex-col xl:flex-row gap-3 lg:justify-end">
+          <Link href="/contact" className="btn-pill-ghost">
+            Request a free quote
           </Link>
-
           <a
             href={`tel:${SITE_CONFIG.telephone}`}
-            className="bg-transparent border border-white/40 hover:border-white text-white font-semibold text-sm rounded-full h-12 px-9 transition-colors inline-flex items-center justify-center gap-2 shrink-0 w-full sm:w-auto"
+            className="btn-outline-light"
           >
-            <Phone className="w-4 h-4 text-white" />
-            <span>{SITE_CONFIG.telephone}</span>
+            <Phone className="w-4 h-4" aria-hidden="true" />
+            {SITE_CONFIG.telephone}
           </a>
         </div>
-
-        {/* Trust Line */}
-        <div className="flex justify-center gap-6 sm:gap-8 flex-wrap mt-9 font-light text-sm text-white/60">
-          <span>✓ 4-hour average emergency response</span>
-          <span>✓ Certified calibration</span>
-          <span>✓ 10-year support commitment</span>
-        </div>
-
       </div>
     </section>
   );

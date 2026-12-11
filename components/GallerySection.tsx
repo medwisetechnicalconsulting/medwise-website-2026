@@ -2,16 +2,7 @@
 
 import { useState, useEffect, useRef, useCallback } from 'react';
 import Image from 'next/image';
-import { 
-  Wrench, 
-  MapPin, 
-  Calendar, 
-  X, 
-  ChevronLeft, 
-  ChevronRight, 
-  Layers, 
-  ArrowRight,
-} from 'lucide-react';
+import { X, ChevronLeft, ChevronRight, ArrowRight } from 'lucide-react';
 import { SITE_CONFIG } from '@/lib/seo/schema';
 
 export interface GalleryPhoto {
@@ -38,7 +29,6 @@ export default function GallerySection() {
   const [activeCategory, setActiveCategory] = useState<string>('all');
   const [selectedFacility, setSelectedFacility] = useState<FacilityProject | null>(null);
   const [activePhotoIndex, setActivePhotoIndex] = useState<number>(0);
-  const [isAutoPlaying, setIsAutoPlaying] = useState<boolean>(true);
 
   // Touch tracking for swipe gestures
   const touchStartX = useRef<number | null>(null);
@@ -257,19 +247,19 @@ export default function GallerySection() {
     },
   ];
 
+
   const categories = [
-    { id: 'all', label: `All Facilities (${facilityProjects.length})` },
+    { id: 'all', label: 'All projects' },
     { id: 'installation', label: 'Installation' },
-    { id: 'maintenance', label: 'Maintenance & Service' },
-    { id: 'calibration', label: 'Calibration & QC' },
+    { id: 'maintenance', label: 'Maintenance' },
+    { id: 'calibration', label: 'Calibration and QC' },
     { id: 'training', label: 'Training' },
   ];
 
   const filteredFacilities = activeCategory === 'all'
     ? facilityProjects
-    : facilityProjects.filter(p => p.category.includes(activeCategory));
+    : facilityProjects.filter((p) => p.category.includes(activeCategory));
 
-  // Next / Previous Photo Handlers
   const handleNextPhoto = useCallback(() => {
     if (!selectedFacility) return;
     setActivePhotoIndex((prev) => (prev + 1) % selectedFacility.photos.length);
@@ -280,64 +270,50 @@ export default function GallerySection() {
     setActivePhotoIndex((prev) => (prev - 1 + selectedFacility.photos.length) % selectedFacility.photos.length);
   }, [selectedFacility]);
 
-  // Open Modal Handler
   const openFacilityModal = (facility: FacilityProject, startIndex = 0) => {
     setSelectedFacility(facility);
     setActivePhotoIndex(startIndex);
-    setIsAutoPlaying(true);
   };
 
-  // Close Modal Handler
   const closeFacilityModal = () => {
     setSelectedFacility(null);
     setActivePhotoIndex(0);
   };
 
-  // Automatic slideshow timer
+  // Keyboard navigation, and no page scroll behind the open viewer
   useEffect(() => {
-    if (!selectedFacility || !isAutoPlaying) return;
-    const timer = setInterval(() => {
-      handleNextPhoto();
-    }, 4000);
-    return () => clearInterval(timer);
-  }, [selectedFacility, isAutoPlaying, handleNextPhoto]);
-
-  // Keyboard navigation
-  useEffect(() => {
+    if (!selectedFacility) return;
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (!selectedFacility) return;
       if (e.key === 'Escape') closeFacilityModal();
       if (e.key === 'ArrowRight') handleNextPhoto();
       if (e.key === 'ArrowLeft') handlePrevPhoto();
     };
     window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+      document.body.style.overflow = prevOverflow;
+    };
   }, [selectedFacility, handleNextPhoto, handlePrevPhoto]);
 
-  // Touch Swipe Handlers for mobile
+  // Swipe on touch screens
   const handleTouchStart = (e: React.TouchEvent) => {
     touchStartX.current = e.touches[0].clientX;
   };
-
   const handleTouchMove = (e: React.TouchEvent) => {
     touchEndX.current = e.touches[0].clientX;
   };
-
   const handleTouchEnd = () => {
     if (!touchStartX.current || !touchEndX.current || !selectedFacility) return;
     const diff = touchStartX.current - touchEndX.current;
-    if (diff > 45) {
-      // Swiped Left -> Next Photo
-      handleNextPhoto();
-    } else if (diff < -45) {
-      // Swiped Right -> Previous Photo
-      handlePrevPhoto();
-    }
+    if (diff > 45) handleNextPhoto();
+    else if (diff < -45) handlePrevPhoto();
     touchStartX.current = null;
     touchEndX.current = null;
   };
 
-  // Structured Schema for Google SEO
+  // Structured data for the project photos
   const gallerySchema = {
     '@context': 'https://schema.org',
     '@type': 'ItemList',
@@ -357,295 +333,196 @@ export default function GallerySection() {
     ),
   };
 
+  const active = selectedFacility?.photos[activePhotoIndex];
+
   return (
-    <section id="gallery" className="py-20 sm:py-24 bg-white border-y border-[hsl(var(--border))] px-4 sm:px-8 md:px-[72px]">
+    <section id="gallery" className="bg-white py-16 sm:py-20 lg:py-24">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(gallerySchema) }}
       />
 
-      <div className="max-w-[1200px] mx-auto">
-        
-        {/* Section Header */}
-        <div className="text-center max-w-2xl mx-auto mb-10">
-          <h2 className="font-extrabold text-[clamp(2rem,3vw,2.8rem)] tracking-[-0.025em] text-[hsl(var(--foreground))]">
-            Recent work
-          </h2>
-          <p className="font-light text-base text-[hsl(var(--muted-foreground))] mt-2 leading-relaxed">
-            Installations, servicing and training at hospitals and clinics in Kenya. Tap a facility to see the photos from site.
+      <div className="container-site">
+        <div className="max-w-2xl">
+          <h2 className="font-bold tracking-tight leading-tight text-3xl sm:text-4xl">Recent work</h2>
+          <p className="mt-4 text-base sm:text-lg leading-relaxed text-[hsl(var(--muted-foreground))]">
+            Installations, servicing and training at hospitals and clinics in Kenya. Open a project to
+            see the photos from site.
           </p>
         </div>
 
-        {/* Category Filter Pills */}
-        <div className="flex flex-wrap items-center justify-center gap-2 mb-10">
-          {categories.map((cat) => (
-            <button
-              key={cat.id}
-              onClick={() => setActiveCategory(cat.id)}
-              className={`rounded-full px-5 py-2 font-medium text-xs transition-all cursor-pointer ${
-                activeCategory === cat.id
-                  ? 'bg-[hsl(var(--primary))] text-white shadow-xs'
-                  : 'bg-white text-[hsl(var(--muted-foreground))] border border-[hsl(var(--border))] hover:border-[hsl(var(--foreground))] hover:text-[hsl(var(--foreground))]'
-              }`}
-            >
-              {cat.label}
-            </button>
-          ))}
+        {/* Filter: scrolls sideways on small phones instead of wrapping */}
+        <div className="mt-8 -mx-5 px-5 sm:mx-0 sm:px-0 overflow-x-auto">
+          <div role="group" aria-label="Filter projects" className="flex w-max gap-2">
+            {categories.map((cat) => (
+              <button
+                key={cat.id}
+                type="button"
+                onClick={() => setActiveCategory(cat.id)}
+                aria-pressed={activeCategory === cat.id}
+                className={`min-h-[40px] rounded-md border px-4 text-sm font-medium cursor-pointer transition-colors ${
+                  activeCategory === cat.id
+                    ? 'border-[hsl(var(--foreground))] bg-[hsl(var(--foreground))] text-white'
+                    : 'border-[hsl(var(--border))] bg-white text-[hsl(var(--foreground))] hover:border-[hsl(var(--foreground))]'
+                }`}
+              >
+                {cat.label}
+              </button>
+            ))}
+          </div>
         </div>
 
-        {/* Facility Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {filteredFacilities.map((facility) => (
-            <div
+            <button
               key={facility.id}
+              type="button"
               onClick={() => openFacilityModal(facility, 0)}
-              className="flex flex-col justify-between rounded-3xl border border-[hsl(var(--border))] bg-white overflow-hidden shadow-2xs hover:shadow-[0_20px_50px_rgba(0,0,0,0.08)] hover:-translate-y-1 transition-all duration-300 cursor-pointer group"
+              className="service-card group flex flex-col text-left rounded-lg border border-[hsl(var(--border))] bg-white overflow-hidden cursor-pointer"
             >
-              {/* Cover Photo Container */}
-              <div className="relative aspect-[16/10] w-full bg-slate-900 overflow-hidden border-b border-[hsl(var(--border))]">
+              <div className="relative aspect-[4/3] w-full bg-slate-100">
                 <Image
                   src={facility.photos[0].image}
                   alt={facility.photos[0].alt}
                   fill
-                  sizes="(max-width: 768px) 100vw, 50vw"
-                  className="object-cover group-hover:scale-105 transition-transform duration-500"
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                  className="object-cover"
                 />
-                
-                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent pointer-events-none" />
-
-                {/* Top Chips: Facility & Photo Count */}
-                <div className="absolute top-4 left-4 right-4 flex items-center justify-between gap-2">
-                  <span className="chip-label bg-white/95 text-[hsl(var(--foreground))] shadow-xs font-bold text-xs">
-                    {facility.facility}
-                  </span>
-
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-black/70 backdrop-blur-md px-3 py-1 text-xs font-semibold text-white shadow-xs border border-white/20">
-                    <Layers className="w-3.5 h-3.5 text-[hsl(var(--primary-light))]" />
-                    <span>{facility.photos.length} Photos</span>
-                  </span>
-                </div>
-
-                {/* Bottom Overlay: Location & Date */}
-                <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between text-xs text-white">
-                  <div className="flex items-center gap-1.5 font-medium drop-shadow-xs">
-                    <MapPin className="w-3.5 h-3.5 text-red-400 shrink-0" />
-                    <span>{facility.location}</span>
-                  </div>
-                  <div className="flex items-center gap-1 font-mono text-[11px] text-white/90 drop-shadow-xs">
-                    <Calendar className="w-3.5 h-3.5 text-[hsl(var(--primary-light))]" />
-                    <span>{facility.dateRange}</span>
-                  </div>
-                </div>
-
-                {/* Slide Indicators on Card */}
-                <div className="absolute bottom-1.5 left-1/2 -translate-x-1/2 flex items-center gap-1.5">
-                  {facility.photos.map((_, idx) => (
-                    <span
-                      key={idx}
-                      className={`h-1.5 rounded-full transition-all ${
-                        idx === 0 ? 'w-5 bg-white' : 'w-1.5 bg-white/50'
-                      }`}
-                    />
-                  ))}
-                </div>
+                <span className="absolute bottom-3 right-3 rounded bg-black/75 px-2 py-1 text-xs font-medium text-white">
+                  {facility.photos.length} photos
+                </span>
               </div>
-
-              {/* Content Card Body */}
-              <div className="p-6 sm:p-7 flex-grow flex flex-col justify-between">
-                <div>
-                  {/* Service Badge */}
-                  <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[hsl(var(--primary))] bg-[hsl(var(--primary-light))] px-3 py-1 rounded-full mb-3">
-                    <Wrench className="w-3.5 h-3.5 shrink-0" />
-                    <span>{facility.service}</span>
-                  </div>
-
-                  {/* Equipment Heading */}
-                  <h3 className="font-extrabold text-lg sm:text-xl text-[hsl(var(--foreground))] group-hover:text-[hsl(var(--primary))] transition-colors leading-snug">
-                    {facility.equipment}
-                  </h3>
-
-                  {/* Summary Description */}
-                  <p className="font-light text-xs sm:text-sm text-[hsl(var(--muted-foreground))] leading-relaxed mt-2.5">
-                    {facility.description}
-                  </p>
-                </div>
-
-                {/* Bottom Action Footer */}
-                <div className="pt-5 border-t border-[hsl(var(--border))] flex items-center justify-between text-xs font-semibold mt-6">
-                  <div className="flex items-center gap-1.5 text-[hsl(var(--muted-foreground))] font-normal">
-                    <MapPin className="w-3.5 h-3.5 text-red-500 shrink-0" />
-                    <span>{facility.location}</span>
-                  </div>
-
-                  <span className="text-[hsl(var(--primary))] inline-flex items-center gap-1 group-hover:translate-x-1 transition-transform font-bold">
-                    <span>View {facility.photos.length} Photos</span>
-                    <ArrowRight className="w-4 h-4" />
+              <div className="flex flex-1 flex-col p-5 sm:p-6">
+                <span className="text-sm font-semibold text-[hsl(var(--primary))]">{facility.service}</span>
+                <h3 className="mt-2 font-semibold text-lg leading-snug group-hover:text-[hsl(var(--primary))]">
+                  {facility.equipment}
+                </h3>
+                <p className="mt-2 text-[0.9375rem] leading-relaxed text-[hsl(var(--muted-foreground))] line-clamp-3">
+                  {facility.description}
+                </p>
+                <p className="mt-auto pt-5 flex items-center justify-between gap-3 text-sm">
+                  <span className="text-[hsl(var(--muted-foreground))]">
+                    {facility.facility}, {facility.location}
                   </span>
-                </div>
+                  <ArrowRight className="w-4 h-4 shrink-0 text-[hsl(var(--primary))]" aria-hidden="true" />
+                </p>
               </div>
-            </div>
+            </button>
           ))}
         </div>
-
       </div>
 
-      {/* Interactive Facility Modal with Auto-Scroll, Touch Swipe & Thumbnails */}
-      {selectedFacility && (
+      {/* Photo viewer */}
+      {selectedFacility && active && (
         <div
           onClick={closeFacilityModal}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-3 sm:p-6 backdrop-blur-md animate-in fade-in duration-200"
+          className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/80 sm:p-6"
         >
           <div
+            role="dialog"
+            aria-modal="true"
+            aria-label={`${selectedFacility.facility} project photos`}
             onClick={(e) => e.stopPropagation()}
-            className="relative max-w-4xl w-full max-h-[92vh] overflow-hidden rounded-3xl bg-white shadow-2xl border border-[hsl(var(--border))] flex flex-col"
+            className="relative flex w-full max-w-4xl max-h-[100dvh] sm:max-h-[92vh] flex-col overflow-hidden bg-white sm:rounded-lg"
           >
-            {/* Modal Header Bar */}
-            <div className="flex items-center justify-between px-5 sm:px-7 py-4 border-b border-[hsl(var(--border))] bg-slate-50/90 shrink-0">
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-full bg-[hsl(var(--primary-light))] text-[hsl(var(--primary))] flex items-center justify-center shrink-0">
-                  <MapPin className="w-5 h-5 text-[hsl(var(--primary))]" />
-                </div>
-                <div>
-                  <h3 className="font-extrabold text-base sm:text-lg text-[hsl(var(--foreground))] leading-tight">
-                    {selectedFacility.facility}
-                  </h3>
-                  <p className="text-xs text-[hsl(var(--muted-foreground))] mt-0.5">
-                    {selectedFacility.location} &middot; {selectedFacility.equipment}
-                  </p>
-                </div>
+            <div className="flex items-start justify-between gap-4 border-b border-[hsl(var(--border))] px-5 py-4 sm:px-6 shrink-0">
+              <div className="min-w-0">
+                <h3 className="font-semibold text-base sm:text-lg leading-snug">{selectedFacility.facility}</h3>
+                <p className="mt-0.5 text-sm text-[hsl(var(--muted-foreground))]">
+                  {selectedFacility.location} · {selectedFacility.dateRange}
+                </p>
               </div>
-
               <button
+                type="button"
                 onClick={closeFacilityModal}
-                aria-label="Close modal"
-                className="w-9 h-9 rounded-full bg-white border border-[hsl(var(--border))] flex items-center justify-center text-slate-600 hover:text-[hsl(var(--foreground))] hover:bg-slate-100 transition-colors cursor-pointer shadow-xs"
+                aria-label="Close"
+                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-[hsl(var(--border))] hover:border-[hsl(var(--foreground))] cursor-pointer"
               >
-                <X className="w-4 h-4" />
+                <X className="w-5 h-5" />
               </button>
             </div>
 
-            {/* Modal Scrollable Body */}
-            <div className="overflow-y-auto flex-grow flex flex-col">
-              
-              {/* Main Photo Slide with Touch Swipe & Next/Prev Controls */}
-              <div 
-                className="relative aspect-[16/10] sm:aspect-[16/9] w-full bg-slate-950 select-none shrink-0"
+            <div className="flex flex-col overflow-y-auto">
+              <div
+                className="relative aspect-[4/3] sm:aspect-[16/9] w-full shrink-0 bg-slate-950 select-none"
                 onTouchStart={handleTouchStart}
                 onTouchMove={handleTouchMove}
                 onTouchEnd={handleTouchEnd}
-                onMouseEnter={() => setIsAutoPlaying(false)}
-                onMouseLeave={() => setIsAutoPlaying(true)}
               >
                 <Image
-                  src={selectedFacility.photos[activePhotoIndex].image}
-                  alt={selectedFacility.photos[activePhotoIndex].alt}
+                  src={active.image}
+                  alt={active.alt}
                   fill
-                  priority
+                  sizes="(max-width: 900px) 100vw, 900px"
                   className="object-contain"
                 />
-
-                {/* Left Arrow Button */}
-                <button
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    handlePrevPhoto();
-                  }}
-                  aria-label="Previous photo"
-                  className="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/60 hover:bg-black/85 text-white flex items-center justify-center backdrop-blur-xs transition-colors cursor-pointer border border-white/20 shadow-lg"
-                >
-                  <ChevronLeft className="w-5 h-5" />
-                </button>
-
-                {/* Right Arrow Button */}
-                <button
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    handleNextPhoto();
-                  }}
-                  aria-label="Next photo"
-                  className="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/60 hover:bg-black/85 text-white flex items-center justify-center backdrop-blur-xs transition-colors cursor-pointer border border-white/20 shadow-lg"
-                >
-                  <ChevronRight className="w-5 h-5" />
-                </button>
-
-                {/* Slide Status: Photo Counter */}
-                <div className="absolute bottom-3 left-4 flex items-center text-xs text-white pointer-events-none">
-                  <span className="rounded-full bg-black/70 backdrop-blur-md px-3 py-1 font-mono text-[11px] border border-white/20">
-                    Photo {activePhotoIndex + 1} of {selectedFacility.photos.length}
-                  </span>
-                </div>
+                {selectedFacility.photos.length > 1 && (
+                  <>
+                    <button
+                      type="button"
+                      onClick={handlePrevPhoto}
+                      aria-label="Previous photo"
+                      className="absolute left-2 sm:left-3 top-1/2 -translate-y-1/2 flex h-11 w-11 items-center justify-center rounded-md bg-black/60 text-white hover:bg-black/80 cursor-pointer"
+                    >
+                      <ChevronLeft className="w-5 h-5" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={handleNextPhoto}
+                      aria-label="Next photo"
+                      className="absolute right-2 sm:right-3 top-1/2 -translate-y-1/2 flex h-11 w-11 items-center justify-center rounded-md bg-black/60 text-white hover:bg-black/80 cursor-pointer"
+                    >
+                      <ChevronRight className="w-5 h-5" />
+                    </button>
+                  </>
+                )}
+                <span className="absolute bottom-3 left-3 rounded bg-black/75 px-2 py-1 text-xs text-white">
+                  {activePhotoIndex + 1} / {selectedFacility.photos.length}
+                </span>
               </div>
 
-              {/* Thumbnail Strip (Click to Jump to Any Photo) */}
-              <div className="bg-slate-100 p-3 sm:p-4 border-y border-[hsl(var(--border))] flex items-center gap-3 overflow-x-auto overscroll-x-contain touch-pan-x shrink-0">
+              <div className="flex gap-2 overflow-x-auto border-b border-[hsl(var(--border))] bg-[hsl(var(--muted))] p-3 shrink-0">
                 {selectedFacility.photos.map((photo, idx) => (
                   <button
                     key={photo.id}
-                    onClick={() => {
-                      setActivePhotoIndex(idx);
-                    }}
-                    className={`relative w-20 sm:w-24 aspect-[4/3] rounded-xl overflow-hidden shrink-0 border-2 transition-all cursor-pointer ${
-                      activePhotoIndex === idx
-                        ? 'border-[hsl(var(--primary))] shadow-md scale-105'
-                        : 'border-transparent opacity-60 hover:opacity-100'
+                    type="button"
+                    onClick={() => setActivePhotoIndex(idx)}
+                    aria-label={`Show photo ${idx + 1}`}
+                    aria-current={activePhotoIndex === idx}
+                    className={`relative aspect-[4/3] w-20 sm:w-24 shrink-0 overflow-hidden rounded-md border-2 cursor-pointer ${
+                      activePhotoIndex === idx ? 'border-[hsl(var(--primary))]' : 'border-transparent opacity-70 hover:opacity-100'
                     }`}
                   >
-                    <Image
-                      src={photo.image}
-                      alt={photo.alt}
-                      fill
-                      className="object-cover"
-                    />
-                    <span className="absolute bottom-0.5 right-0.5 bg-black/75 text-white font-mono text-[9px] px-1 rounded">
-                      {idx + 1}
-                    </span>
+                    <Image src={photo.image} alt="" fill sizes="96px" className="object-cover" />
                   </button>
                 ))}
               </div>
 
-              {/* Active Photo Caption & Technical Project Brief */}
-              <div className="p-5 sm:p-7 space-y-4">
+              <div className="space-y-4 p-5 sm:p-6">
                 <div>
-                  <span className="inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-wider text-[hsl(var(--primary))] mb-1.5">
-                    <Wrench className="w-3.5 h-3.5" />
-                    <span>Photo {activePhotoIndex + 1}: {selectedFacility.service}</span>
-                  </span>
-                  <h4 className="font-extrabold text-base sm:text-lg text-[hsl(var(--foreground))]">
-                    {selectedFacility.photos[activePhotoIndex].title}
-                  </h4>
-                  <p className="font-light text-xs sm:text-sm text-[hsl(var(--muted-foreground))] leading-relaxed mt-2">
-                    {selectedFacility.photos[activePhotoIndex].caption}
+                  <h4 className="font-semibold text-base sm:text-lg">{active.title}</h4>
+                  <p className="mt-2 text-[0.9375rem] leading-relaxed text-[hsl(var(--muted-foreground))]">
+                    {active.caption}
                   </p>
                 </div>
-
-                {/* Facility Scope & WhatsApp Inquiry Row */}
-                <div className="pt-4 border-t border-[hsl(var(--border))] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                  <div className="text-xs text-[hsl(var(--muted-foreground))] space-y-0.5">
-                    <div>
-                      <strong className="text-[hsl(var(--foreground))] font-semibold">Facility:</strong>{' '}
-                      {selectedFacility.facility} ({selectedFacility.location})
-                    </div>
-                    <div>
-                      <strong className="text-[hsl(var(--foreground))] font-semibold">System:</strong>{' '}
-                      {selectedFacility.equipment}
-                    </div>
-                  </div>
-
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-t border-[hsl(var(--border))] pt-4">
+                  <p className="text-sm text-[hsl(var(--muted-foreground))]">
+                    <span className="font-semibold text-[hsl(var(--foreground))]">Equipment:</span>{' '}
+                    {selectedFacility.equipment}
+                  </p>
                   <a
                     href={`https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${encodeURIComponent(
-                      `Hello Medwise, I saw your fieldwork project at ${selectedFacility.facility} with the ${selectedFacility.equipment}. I would like to inquire about similar services for our healthcare facility.`
+                      `Hello Medwise, I saw your project at ${selectedFacility.facility} with the ${selectedFacility.equipment}. I would like to ask about similar services for our facility.`
                     )}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="btn-pill-primary h-11 px-7 text-xs font-semibold inline-flex items-center justify-center gap-2 shrink-0 shadow-xs"
+                    className="btn-pill-primary"
                   >
-                    <span>Inquire About This Service &rarr;</span>
+                    Ask about this service
                   </a>
                 </div>
               </div>
-
             </div>
-
           </div>
         </div>
       )}

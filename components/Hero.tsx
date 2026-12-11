@@ -1,114 +1,71 @@
-'use client';
-
 import Link from 'next/link';
 import Image from 'next/image';
-import { motion } from 'framer-motion';
-import { CheckCircle } from 'lucide-react';
+
+// Confirmed figures only (see the claims list in the project notes).
+const STATS = [
+  { value: '150+', label: 'facilities equipped' },
+  { value: '10+ years', label: 'in clinical engineering' },
+  { value: '4 hours', label: 'average emergency response' },
+];
 
 export default function Hero() {
   return (
-    <section className="bg-white py-14 sm:py-20 min-h-[85vh] flex items-center px-4 sm:px-8 md:px-[72px] overflow-hidden">
-      <div className="max-w-[1200px] mx-auto w-full grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-        
-        {/* LEFT COLUMN */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, ease: 'easeOut' }}
-          className="flex flex-col justify-center"
-        >
+    <section className="bg-white border-b border-[hsl(var(--border))]">
+      <div className="container-site grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center py-12 sm:py-16 lg:py-20">
+        <div className="lg:col-span-6">
+          <p className="eyebrow">Independent biomedical engineers in Kisumu and Nairobi</p>
 
-          {/* H1 Headline */}
-          <h1 className="font-extrabold text-[clamp(2.8rem,5.2vw,5.4rem)] tracking-[-0.04em] leading-[0.96] text-[hsl(var(--foreground))]">
-            Medical <br />
-            Equipment <br />
-            <span className="text-[hsl(var(--primary))]">Done Right.</span>
+          <h1 className="mt-4 font-bold tracking-tight leading-[1.08] text-[2.25rem] sm:text-5xl lg:text-[3.5rem]">
+            Medical equipment for Kenyan hospitals and clinics
           </h1>
 
-          {/* Subline */}
-          <p className="font-light text-base text-[hsl(var(--muted-foreground))] leading-[1.75] mt-7 max-w-[430px]">
-            Independent biomedical engineers for Kenyan hospitals and clinics. Same-day field dispatch, certified calibration, and 10-year support on the equipment we supply.
+          <p className="mt-6 text-lg leading-relaxed text-[hsl(var(--muted-foreground))] max-w-[34rem]">
+            We help you choose the right equipment for your workload, then install, calibrate and
+            maintain it, with traceable calibration certificates and 10-year support on what we supply.
           </p>
 
-          {/* Trust Chips Row */}
-          <div className="flex flex-wrap gap-2 mt-8">
-            <div className="inline-flex items-center gap-1.5 bg-[hsl(var(--muted))] border border-[hsl(var(--border))] rounded-full px-3.5 py-1.5">
-              <CheckCircle className="w-3.5 h-3.5 text-[hsl(var(--success))]" />
-              <span className="font-medium text-[0.72rem] text-[hsl(var(--foreground))]">Licensed Biomedical Engineers</span>
-            </div>
-            <div className="inline-flex items-center gap-1.5 bg-[hsl(var(--muted))] border border-[hsl(var(--border))] rounded-full px-3.5 py-1.5">
-              <CheckCircle className="w-3.5 h-3.5 text-[hsl(var(--success))]" />
-              <span className="font-medium text-[0.72rem] text-[hsl(var(--foreground))]">Certified Calibration</span>
-            </div>
-            <div className="inline-flex items-center gap-1.5 bg-[hsl(var(--muted))] border border-[hsl(var(--border))] rounded-full px-3.5 py-1.5">
-              <CheckCircle className="w-3.5 h-3.5 text-[hsl(var(--success))]" />
-              <span className="font-medium text-[0.72rem] text-[hsl(var(--foreground))]">Brand-Neutral Advisory</span>
-            </div>
-          </div>
-
-          {/* CTA Row */}
-          <div className="flex flex-wrap gap-3.5 items-center mt-10">
-            <Link
-              href="/contact"
-              className="btn-pill-primary h-12 px-9 font-semibold text-sm"
-            >
-              <span>Get a Free Quote</span>
+          <div className="mt-8 flex flex-col sm:flex-row gap-3">
+            <Link href="/contact" className="btn-pill-primary">
+              Get a free quote
             </Link>
-
-            <Link
-              href="/services"
-              className="btn-pill-secondary h-12 px-8 font-semibold text-sm"
-            >
-              <span>View Services</span>
+            <Link href="/services" className="btn-pill-secondary">
+              See our services
             </Link>
           </div>
-        </motion.div>
 
-        {/* RIGHT COLUMN — Stadium Photo with Floating Stat Cards */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.96 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.7, ease: 'easeOut', delay: 0.2 }}
-          className="relative lg:pl-6 overflow-visible py-6"
-        >
-          {/* Stadium Photo Container */}
-          <div className="stadium-shape relative w-full h-[420px] sm:h-[500px] lg:h-[560px] bg-slate-100 shadow-[0_20px_50px_rgba(0,0,0,0.06)] border border-[hsl(var(--border))]">
+          <dl className="mt-10 pt-8 border-t border-[hsl(var(--border))] grid grid-cols-3 gap-4 sm:gap-8 max-w-[34rem]">
+            {STATS.map((s) => (
+              <div key={s.label}>
+                <dt className="sr-only">{s.label}</dt>
+                <dd>
+                  <span className="block text-xl sm:text-3xl font-bold tracking-tight text-[hsl(var(--foreground))]">
+                    {s.value}
+                  </span>
+                  <span className="mt-1 block text-sm leading-snug text-[hsl(var(--muted-foreground))]">
+                    {s.label}
+                  </span>
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+
+        <figure className="lg:col-span-6">
+          <div className="relative aspect-[4/3] lg:aspect-[5/6] w-full overflow-hidden rounded-lg bg-slate-100">
             <Image
               src="/images/gallery/narok-2.jpeg"
               alt="Laboratory staff training on a newly installed chemistry analyzer at a hospital in Narok"
               fill
               priority
-              quality={90}
+              quality={85}
+              sizes="(max-width: 1024px) 100vw, 50vw"
               className="object-cover object-[30%_center]"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-transparent pointer-events-none" />
           </div>
-
-          {/* Floating Card — Bottom-Left (stat-card) */}
-          <div className="stat-card bottom-8 left-[-10px] sm:left-[-24px] lg:left-[-32px] max-w-[240px] z-10 hidden sm:block">
-            <span className="font-semibold text-[0.62rem] tracking-[0.18em] uppercase text-[hsl(var(--muted-foreground))] block">
-              PRECISION CALIBRATION
-            </span>
-            <span className="font-bold text-base text-[hsl(var(--foreground))] mt-1 block">
-              Certified Calibration
-            </span>
-            <span className="font-light text-xs text-[hsl(var(--muted-foreground))] mt-0.5 block leading-tight">
-              With a traceable calibration certificate
-            </span>
-          </div>
-
-          {/* Floating Card — Top-Right (stat-card-blue) */}
-          <div className="stat-card-blue top-8 right-[-10px] sm:right-[-20px] lg:right-[-24px] z-10 hidden sm:block text-white">
-            <div className="flex items-baseline gap-1">
-              <span className="font-extrabold text-2xl tracking-[-0.03em]">4hr</span>
-              <span className="font-light text-sm text-white/60">avg</span>
-            </div>
-            <span className="font-light text-xs text-white/80 mt-0.5 block">
-              Emergency Dispatch
-            </span>
-          </div>
-        </motion.div>
-
+          <figcaption className="mt-3 text-sm text-[hsl(var(--muted-foreground))]">
+            Operator training after a chemistry analyzer installation in Narok.
+          </figcaption>
+        </figure>
       </div>
     </section>
   );
