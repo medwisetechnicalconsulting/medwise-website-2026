@@ -100,7 +100,7 @@ export default function DepartmentCatalogPage({ slug }: { slug: string }) {
                   </dl>
                 )}
                 <p className="mt-3 text-sm text-[hsl(var(--muted-foreground))]">
-                  {product.warranty} · {product.deliveryTime}
+                  Installation and training by our engineers · {product.deliveryTime}
                 </p>
                 <div className="mt-auto pt-5">
                   <a

@@ -13,7 +13,7 @@ export interface TheaterIcuProduct {
   keySpecs: { label: string; value: string }[];
   price: number | null;
   priceFormatted: string;
-  warranty: string;
+  warranty?: string;
   deliveryTime: string;
 }
 

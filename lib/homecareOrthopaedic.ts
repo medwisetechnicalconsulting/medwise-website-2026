@@ -13,7 +13,7 @@ export interface OtherDepartmentProduct {
   highlights: string[];
   keySpecs: { label: string; value: string }[];
   priceRange?: string;
-  warranty: string;
+  warranty?: string;
   deliveryTime: string;
 }
 
@@ -59,10 +59,9 @@ export const OTHER_PRODUCTS_CATALOG: OtherDepartmentProduct[] = [
       { label: 'Lightcure Curing Power', value: 'Broadband LED 420nm–480nm, up to 2,000 mW/cm², 1-second rapid curing mode' },
       { label: 'Sterilization Standard', value: 'Class B 3-time pre-vacuum and post-drying cycle (121°C & 134°C cycles)' },
       { label: 'Water Reservoir', value: 'Dual independent 1.5L purified water bottles + distilled water supply line' },
-      { label: 'Warranty & Support', value: '1 Year comprehensive warranty + onsite biomedical engineer installation in Kenya' },
+      { label: 'Installation', value: 'Onsite installation by Medwise biomedical engineers' },
     ],
     priceRange: 'Custom Clinic & Hospital Quotations in KSh',
-    warranty: '1 Year Comprehensive Warranty + Calibration',
     deliveryTime: 'Delivery time confirmed with your quotation',
   },
 
@@ -109,7 +108,6 @@ export const OTHER_PRODUCTS_CATALOG: OtherDepartmentProduct[] = [
       { label: 'Electrical Safety', value: 'Class I, Type CF defibrillator-proof patient isolation complying with IEC 60601-1' },
     ],
     priceRange: 'Custom Clinic & Hospital Quotations in KSh',
-    warranty: '1 Year Full Warranty + Electrical Safety Certification',
     deliveryTime: 'Delivery time confirmed with your quotation',
   },
 
@@ -156,7 +154,6 @@ export const OTHER_PRODUCTS_CATALOG: OtherDepartmentProduct[] = [
       { label: 'Clinical Protocols', value: 'Conforms to Kenya Ministry of Health & WHO Essential Newborn Care (ENC) guidelines' },
     ],
     priceRange: 'Custom Clinic & Hospital Quotations in KSh',
-    warranty: '1 Year Biomedical Warranty + Onsite Staff Training',
     deliveryTime: 'Delivery time confirmed with your quotation',
   },
 
@@ -203,7 +200,6 @@ export const OTHER_PRODUCTS_CATALOG: OtherDepartmentProduct[] = [
       { label: 'Emergency Support', value: 'Includes preventive maintenance agreement & biomedical emergency dispatch' },
     ],
     priceRange: 'Custom Clinic & Hospital Quotations in KSh',
-    warranty: '1 Year Full Warranty + Certified Calibration',
     deliveryTime: 'Delivery time confirmed with your quotation',
   },
 ];

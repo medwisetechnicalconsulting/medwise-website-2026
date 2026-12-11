@@ -156,14 +156,8 @@ export default async function ProductPage({ params }: PageProps) {
                 <p className="mt-1 text-3xl font-bold tracking-tight">{product.priceFormatted}</p>
               </div>
 
-              {(product.warranty || product.delivery) && (
+              {product.delivery && (
                 <dl className="mt-5 space-y-3 text-[0.9375rem]">
-                  {product.warranty && (
-                    <div>
-                      <dt className="font-semibold">Warranty</dt>
-                      <dd className="text-[hsl(var(--muted-foreground))]">{product.warranty}</dd>
-                    </div>
-                  )}
                   {product.delivery && (
                     <div>
                       <dt className="font-semibold">Delivery</dt>

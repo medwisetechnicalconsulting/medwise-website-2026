@@ -47,7 +47,7 @@ export const CONSUMABLES_CATEGORIES: {
     id: 'collection-phlebotomy',
     name: 'Blood Collection & Specimen Tubes',
     shortName: 'Collection & Tubes',
-    description: 'ISO standardized vacuum blood collection tubes (EDTA, Clot Activator), tourniquets, needles, and urine cups.',
+    description: 'Vacuum blood collection tubes (EDTA, Clot Activator), tourniquets, needles, and urine cups.',
     iconName: 'Droplet',
   },
   {
@@ -310,7 +310,7 @@ export const CONSUMABLES_CATALOG: ConsumableItem[] = [
       'Detects all major HBV subtypes (ad and ay)',
       'Results in 15 minutes with distinct control and test lines',
       'Compatible with fingerstick whole blood, venous blood, and serum/plasma',
-      'Certified for clinical diagnostic screening and health worker occupational monitoring',
+      'Suitable for clinical diagnostic screening and health worker occupational monitoring',
     ],
     specs: [
       { label: 'Sensitivity Threshold', value: '1.0 ng/mL' },
@@ -329,8 +329,8 @@ export const CONSUMABLES_CATALOG: ConsumableItem[] = [
     image: '/images/products/consumables/malaria-pf-rdt-kit.webp',
     tagline: 'Antigen-based HRP-2 rapid cassette for Plasmodium falciparum malaria.',
     description:
-      'WHO-prequalified rapid lateral flow chromatographic immunoassay for the qualitative detection of Plasmodium falciparum Histidine-Rich Protein II (HRP-2) in human whole blood. Designed for immediate point-of-care malaria diagnosis in endemic counties across Western Kenya, Nyanza, and Coastal regions.',
-    badge: 'WHO Prequalified Standard',
+      'Rapid lateral flow chromatographic immunoassay for the qualitative detection of Plasmodium falciparum Histidine-Rich Protein II (HRP-2) in human whole blood. Designed for immediate point-of-care malaria diagnosis in endemic counties across Western Kenya, Nyanza, and Coastal regions.',
+    badge: 'HRP-2 Antigen Detection',
     storage: 'Store at 2°C – 30°C (Tropical Stability)',
     highlights: [
       'Detects Plasmodium falciparum HRP-2 antigen with high diagnostic sensitivity (> 99%)',
@@ -529,11 +529,11 @@ export const CONSUMABLES_CATALOG: ConsumableItem[] = [
       'Uniform spray-dried K2/K3 EDTA additive ensures rapid dissolution and clot prevention',
       'Shatterproof medical PET (Polyethylene Terephthalate) tube material',
       'Safety rubber stopper with plastic shield prevents aerosol generation on cap removal',
-      'ISO 6710 and CLSI color-coded purple / lavender closure',
+      'Color-coded purple / lavender closure',
     ],
     specs: [
       { label: 'Additive', value: 'K2 EDTA (Dipotassium) / K3 EDTA (Tripotassium)' },
-      { label: 'Closure Color', value: 'Purple / Lavender (ISO 6710)' },
+      { label: 'Closure Color', value: 'Purple / Lavender' },
       { label: 'Draw Volumes', value: '2.0 mL, 3.0 mL, 4.0 mL' },
       { label: 'Tube Size', value: '13 × 75 mm' },
       { label: 'Inversion Rate', value: '8 to 10 gentle inversions immediately after phlebotomy' },
@@ -554,12 +554,12 @@ export const CONSUMABLES_CATALOG: ConsumableItem[] = [
       'Draw volumes: 4.0 mL, 5.0 mL, and 10.0 mL',
       'Accelerated clotting time: Full clot retraction achieved in 20–30 minutes',
       'Clear serum separation with minimal hemolysis',
-      'ISO red color-coded safety cap with leak-proof butyl rubber seal',
+      'Red color-coded safety cap with leak-proof butyl rubber seal',
       'Compatible with all automated clinical chemistry and ELISA centrifuges',
     ],
     specs: [
       { label: 'Additive', value: 'Silica Clot Activator (Micronized)' },
-      { label: 'Closure Color', value: 'Red (ISO 6710)' },
+      { label: 'Closure Color', value: 'Red' },
       { label: 'Draw Volumes', value: '4.0 mL, 5.0 mL, 10.0 mL' },
       { label: 'Centrifugation', value: '1300–2000 × g for 10 minutes' },
       { label: 'Primary Use', value: 'Clinical chemistry, LFTs, UECs, lipid profile, viral serology' },
@@ -572,7 +572,7 @@ export const CONSUMABLES_CATALOG: ConsumableItem[] = [
     subcategory: 'Vacuum Blood Tubes',
     packaging: 'Trays of 100 Tubes (Purple, Red, Yellow SST, Blue Top)',
     image: '/images/products/consumables/vacutainer-tubes.webp',
-    tagline: 'Complete range of ISO standardized vacuum blood collection tubes for Kenya labs.',
+    tagline: 'Complete range of vacuum blood collection tubes for Kenya labs.',
     description:
       'Comprehensive inventory of sterile medical vacuum blood collection tubes covering all diagnostic departments: Purple Top (EDTA for CBC), Red Top (Clot Activator for serum), Yellow Top (SST Gel & Clot Activator for chemistry), and Light Blue Top (Sodium Citrate 3.2% for coagulation PT/INR).',
     badge: 'Full Clinic Range',
@@ -586,7 +586,6 @@ export const CONSUMABLES_CATALOG: ConsumableItem[] = [
     specs: [
       { label: 'Range', value: 'Purple (EDTA), Red (Plain), Yellow (Gel SST), Blue (Citrate)' },
       { label: 'Packaging', value: '100 tubes/foam rack; 1,200 tubes/carton' },
-      { label: 'Certification', value: 'ISO 13485, CE Medical Device' },
       { label: 'Sterility', value: 'Gamma radiation sterilized' },
       { label: 'Shelf Life', value: '18 to 24 months' },
     ],
@@ -1057,8 +1056,8 @@ export const CONSUMABLES_CATALOG: ConsumableItem[] = [
     image: '/images/products/consumables/biohazard-sharps-container-5l.webp',
     tagline: 'Puncture-resistant high-density safety container for contaminated needles and lancets.',
     description:
-      'Rigid, puncture-resistant biohazard sharps disposal container compliant with WHO, NEMA, and Ministry of Health (MoH) healthcare waste management standards. Designed with a tamper-proof rotating safety lid, needle unwinder notch, and a permanent locking mechanism once filled to maximum line.',
-    badge: 'Puncture-Resistant WHO/MoH',
+      'Rigid, puncture-resistant biohazard sharps disposal container. Designed with a tamper-proof rotating safety lid, needle unwinder notch, and a permanent locking mechanism once filled to maximum line.',
+    badge: 'Puncture-Resistant',
     highlights: [
       'Capacity: 5 Liters with prominent bold biohazard symbol and maximum fill level indicator',
       'Rigid puncture-proof, impact-resistant polypropylene prevents needle stick injuries',
@@ -1071,7 +1070,6 @@ export const CONSUMABLES_CATALOG: ConsumableItem[] = [
       { label: 'Material', value: 'High-density puncture-proof polypropylene (PP)' },
       { label: 'Color', value: 'Safety Biohazard Yellow with bold warning graphics' },
       { label: 'Lid Feature', value: 'Needle notch remover + dual temporary & permanent lock' },
-      { label: 'Standard', value: 'WHO/PQS/E10/SB01.1; MoH Kenya Compliant' },
     ],
   },
   {
@@ -1084,9 +1082,9 @@ export const CONSUMABLES_CATALOG: ConsumableItem[] = [
     tagline: 'Color-coded foot-pedal waste segregation bins for infectious, sharp & general hospital waste.',
     description:
       'Standardized hospital waste segregation pedal bin set comprising three color-coded heavy-duty plastic bins: Yellow (Infectious biohazard clinical waste), Red (Highly infectious / anatomic / anatomical waste), and Black (Non-infectious general municipal waste). Built with hands-free foot pedals to enforce infection prevention control (IPC).',
-    badge: 'MoH / NEMA IPC Compliant',
+    badge: 'Three-Color Segregation',
     highlights: [
-      'Standard 3-color set compliant with Kenya Ministry of Health & NEMA healthcare waste guidelines',
+      'Standard 3-color set for healthcare waste segregation',
       'Hands-free foot pedal operation prevents cross-contamination of healthcare worker hands',
       'Tight-fitting odor-seal lids contain airborne pathogens and suppress foul odor',
       'Smooth, non-porous interior allows easy chemical washing and bleach disinfection',

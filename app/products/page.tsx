@@ -10,7 +10,7 @@ import { PRODUCTS_CATALOG, getProductPath } from '@/lib/products';
 export const metadata: Metadata = {
   title: 'Medical & Lab Equipment Prices in Kenya (KSh)',
   description:
-    'Explore brand-neutral medical equipment and clinical laboratory machines in Kenya. Compare prices in KSh for 3-part & 5-part hematology (Mindray BC 10, Zybio Z3, BC 5000), automated biochemistry, POCT immunoassay, microscopes, and consumables with WhatsApp ordering, warranty, and calibration.',
+    'Explore brand-neutral medical equipment and clinical laboratory machines in Kenya. Compare prices in KSh for 3-part & 5-part hematology (Mindray BC 10, Zybio Z3, BC 5000), automated biochemistry, POCT immunoassay, microscopes, and consumables with WhatsApp ordering, installation and calibration.',
   keywords: [
     'Mindray BC 10 price in Kenya',
     'Zybio Z3 price Kenya',
@@ -41,7 +41,7 @@ export const metadata: Metadata = {
     url: `${SITE_CONFIG.url}/products`,
     title: 'Medical & Laboratory Equipment for Sale in Kenya: Prices in KSh | Medwise',
     description:
-      'Verified hematology analyzers, biochemistry platforms, immunoassay POCT, Olympus microscopes, and consumables with full specs, KSh pricing, warranty, and WhatsApp buying guidance.',
+      'Verified hematology analyzers, biochemistry platforms, immunoassay POCT, Olympus microscopes, and consumables with full specs, KSh pricing, installation and WhatsApp buying guidance.',
     siteName: SITE_CONFIG.name,
     images: [
       {
@@ -63,7 +63,7 @@ const productsFaqs = [
   {
     question: 'How much does a 3-part hematology analyzer cost in Kenya?',
     answer:
-      'In Kenya, automated 3-part differential hematology analyzers typically range between KSh 380,000 and KSh 500,000 depending on the model and speed. For example, the Bioelab EC 30 is priced at KSh 380,000, the Zybio Z3 and Dymind DH36 are KSh 450,000, and the Mindray BC 10 is KSh 500,000. All units sourced through Medwise include a 1-year warranty, onsite installation, and precision calibration.',
+      'In Kenya, automated 3-part differential hematology analyzers typically range between KSh 380,000 and KSh 500,000 depending on the model and speed. For example, the Bioelab EC 30 is priced at KSh 380,000, the Zybio Z3 and Dymind DH36 are KSh 450,000, and the Mindray BC 10 is KSh 500,000. Every delivery includes site inspection, commissioning and training by our engineers.',
   },
   {
     question: 'What is the price of a 5-part hematology analyzer in Kenya?',
@@ -76,9 +76,9 @@ const productsFaqs = [
       'Semi-automated biochemistry photometers such as the Icubio iChem-535 and Dymind DP-C16 start at KSh 170,000. Microfluidic dry chemistry analyzers like the Seamaty SD 1 cost KSh 450,000 with zero liquid reagent waste. Fully automated clinical chemistry platforms range from KSh 1,000,000 (Bioelab AS-160) to KSh 1,200,000 (Zybio EXC 200 and Mindray BS 240).',
   },
   {
-    question: 'How does the "Buy via WhatsApp" feature work?',
+    question: 'How do I order through WhatsApp?',
     answer:
-      'Every product card has a "Buy via WhatsApp" button. Clicking this button immediately launches a WhatsApp chat with Medwise Technical Consulting (+254 117 233 522), automatically prefilling the exact model and direct link so our biomedical team can promptly advise you on current pricing, stock availability, payment terms, and delivery to your county.',
+      'Every product has a WhatsApp button. It opens a chat with Medwise Technical Consulting (+254 117 233 522) with the model and product link already filled in, so our biomedical team can quote the price, payment terms and delivery to your county.',
   },
   {
     question: 'Do you provide delivery, installation, and calibration across Kenya?',

@@ -62,19 +62,9 @@ const consumablesFaqs = [
       'Use the WhatsApp button on any item, or send your supply list to our team on +254 117 233 522. We supply single boxes, hospital cartons and mixed clinic packages, and confirm the delivery time with your quotation.',
   },
   {
-    question: 'Are your blood collection tubes and diagnostic test kits standardized to Kenya regulatory requirements?',
-    answer:
-      'Yes. All vacuum blood collection tubes comply with international ISO 6710 and CLSI standards. Rapid diagnostic test kits (including Malaria Pf RDTs, HBsAg, and Syphilis RPR) are CE-marked, WHO-prequalified, and compliant with Kenya Pharmacy and Poisons Board (PPB) guidelines.',
-  },
-  {
     question: 'What are the recommended storage temperatures for staining solutions and rapid kits?',
     answer:
       'Febrile agglutination antigens (Widal, Brucella), blood grouping antisera (Anti-A, B, D), and Coomb’s reagents must be stored refrigerated at 2°C to 8°C (do not freeze). Most lateral flow rapid test cassettes (Malaria RDT, HCG, HBsAg, H. Pylori) and staining kits are stabilized for tropical room temperature storage between 15°C and 30°C in their sealed desiccant pouches.',
-  },
-  {
-    question: 'Do you offer scheduled recurring monthly lab restocking for healthcare facilities?',
-    answer:
-      'Yes. Medwise partners with hospitals, maternity clinics, and outpatient diagnostic centers for scheduled bi-weekly or monthly restocking of high-turnover consumables such as EDTA tubes, yellow tips, microscope slides, urine containers, and examination gloves, preventing unexpected stock-outs.',
   },
   {
     question: 'Do you deliver to facilities outside Nairobi and Kisumu?',
