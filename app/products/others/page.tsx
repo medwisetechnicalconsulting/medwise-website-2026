@@ -2,7 +2,8 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import { Search, X, ChevronRight, ArrowRight } from 'lucide-react';
+import { Search, X } from 'lucide-react';
+import PageHeader from '@/components/PageHeader';
 import { getLiveDepartments } from '@/lib/departments';
 
 interface DepartmentCard {
@@ -88,113 +89,88 @@ export default function OthersProductsPage() {
   );
 
   return (
-    <main className="min-h-screen bg-slate-50 py-12 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-7xl mx-auto space-y-8">
-        {/* Header Section */}
-        <div className="text-center space-y-4 max-w-3xl mx-auto">
-          <div className="inline-flex items-center gap-2 bg-emerald-100 text-emerald-800 text-xs font-bold px-3 py-1 rounded-full">
-            <span>Specialized Clinical Suites</span>
-            <span>•</span>
-            <span>4 Key Departments</span>
+    <>
+      <PageHeader
+        crumbs={[{ name: 'Home', href: '/' }, { name: 'Products', href: '/products' }, { name: 'Department equipment' }]}
+        title="Department equipment packages"
+        intro="Equipment for dental units, operating theatres, maternity and newborn units, ICU and wards in Kenya, with budget ranges in KSh. Installation and certified calibration are included."
+      />
+
+      <section className="bg-white py-10 sm:py-14">
+        <div className="container-site">
+          <div className="relative w-full md:max-w-md">
+            <label htmlFor="dept-search" className="sr-only">Search departments or equipment</label>
+            <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[hsl(var(--muted-foreground))]" aria-hidden="true" />
+            <input
+              id="dept-search"
+              type="search"
+              placeholder="Search departments or equipment"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              className="w-full min-h-[44px] rounded-md border border-[hsl(var(--border))] bg-white py-2.5 pl-10 pr-10 text-base placeholder:text-[hsl(var(--muted-foreground))] focus:border-[hsl(var(--primary))] focus:outline-none focus:ring-2 focus:ring-[hsl(var(--primary)/0.15)]"
+            />
+            {searchQuery && (
+              <button
+                type="button"
+                onClick={() => setSearchQuery('')}
+                aria-label="Clear search"
+                className="absolute right-1 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center text-[hsl(var(--muted-foreground))] cursor-pointer"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            )}
           </div>
-          <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
-            Specialized Department Setup Packages
-          </h1>
-          <p className="text-sm sm:text-base text-slate-600">
-            Complete equipment suites for specialized hospital departments in Kenya. Installation and certified calibration included.
-          </p>
-        </div>
 
-        {/* Search Bar */}
-        <div className="max-w-md mx-auto relative">
-          <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
-          <input
-            type="text"
-            placeholder="Search department or equipment..."
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full pl-10 pr-9 py-2.5 bg-white border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 shadow-sm"
-          />
-          {searchQuery && (
-            <button
-              onClick={() => setSearchQuery('')}
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600"
-            >
-              <X className="w-4 h-4" />
-            </button>
-          )}
-        </div>
+          <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6">
+            {filtered.map((dept) => (
+              <article id={dept.id} key={dept.id} className="flex flex-col rounded-lg border border-[hsl(var(--border))] bg-white p-6 scroll-mt-28">
+                <p className="text-sm text-[hsl(var(--muted-foreground))]">{dept.department}</p>
+                <h2 className="mt-1.5 font-bold tracking-tight text-xl sm:text-2xl">{dept.name}</h2>
+                <p className="mt-3 text-[0.9375rem] leading-relaxed text-[hsl(var(--muted-foreground))]">{dept.description}</p>
 
-        {/* Department Grid Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {filtered.map((dept) => (
-            <div
-              id={dept.id}
-              key={dept.id}
-              className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm hover:shadow-md transition-all flex flex-col justify-between"
-            >
-              <div>
-                <div className="flex items-center justify-between mb-3">
-                  <span className="text-xs font-bold text-emerald-800 bg-emerald-50 px-3 py-1 rounded-full border border-emerald-100">
-                    {dept.department}
-                  </span>
-                  <span className="text-[11px] font-mono font-semibold text-emerald-700">
-                    {dept.estimatedPrice}
-                  </span>
-                </div>
-
-                <h2 className="text-xl font-bold text-slate-900 mb-2">
-                  {dept.name}
-                </h2>
-
-                <p className="text-xs text-slate-600 mb-4 leading-relaxed">
-                  {dept.description}
-                </p>
-
-                <div className="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-2">
-                  Key Standard Equipment Included:
-                </div>
-                <ul className="text-xs text-slate-700 space-y-1.5 mb-6">
-                  {dept.constituents.map((item, idx) => (
-                    <li key={idx} className="flex items-center gap-2">
-                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 shrink-0" />
+                <h3 className="mt-5 text-sm font-semibold">Typical equipment</h3>
+                <ul className="mt-2 grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-1.5 text-[0.9375rem]">
+                  {dept.constituents.map((item) => (
+                    <li key={item} className="flex items-start gap-2.5">
+                      <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[hsl(var(--primary))]" aria-hidden="true" />
                       <span>{item}</span>
                     </li>
                   ))}
                 </ul>
-              </div>
 
-              <div className="pt-4 border-t border-slate-100 flex items-center justify-between mt-auto">
-                <div>
-                  <span className="text-[10px] text-slate-400 uppercase font-bold block">
-                    Est. Setup Budget
-                  </span>
-                  <span className="text-xs font-mono font-bold text-slate-800">
-                    {dept.estimatedPrice}
-                  </span>
+                <div className="mt-auto pt-6">
+                  <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-t border-[hsl(var(--border))] pt-5">
+                    <div>
+                      <p className="text-sm text-[hsl(var(--muted-foreground))]">Typical setup budget</p>
+                      <p className="mt-0.5 text-lg font-bold tracking-tight">{dept.estimatedPrice}</p>
+                    </div>
+                    <div className="flex flex-wrap items-center gap-3">
+                      {liveSlugs.has(dept.slug) && (
+                        <Link href={`/products/${dept.slug}`} className="btn-pill-secondary">
+                          View products
+                        </Link>
+                      )}
+                      <Link href="/contact" className="btn-pill-primary">
+                        Request a quote
+                      </Link>
+                    </div>
+                  </div>
                 </div>
+              </article>
+            ))}
+          </div>
 
-                {liveSlugs.has(dept.slug) && (
-                  <Link
-                    href={`/products/${dept.slug}`}
-                    className="text-xs font-bold text-emerald-700 hover:underline"
-                  >
-                    View products
-                  </Link>
-                )}
-
-                <Link
-                  href="/contact"
-                  className="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-4 py-2.5 rounded-xl transition-all shadow-sm hover:shadow inline-flex items-center gap-1"
-                >
-                  <span>Request Quote</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </Link>
-              </div>
-            </div>
-          ))}
+          {filtered.length === 0 && (
+            <p className="mt-8 text-[0.9375rem] text-[hsl(var(--muted-foreground))]">
+              Nothing matched &ldquo;{searchQuery}&rdquo;.{' '}
+              <Link href="/contact" className="font-semibold text-[hsl(var(--primary))] underline underline-offset-4">
+                Ask us about it
+              </Link>
+              .
+            </p>
+          )}
         </div>
-      </div>
-    </main>
+      </section>
+    </>
   );
 }

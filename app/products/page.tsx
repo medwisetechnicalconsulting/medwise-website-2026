@@ -1,14 +1,8 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import {
-  ShieldCheck,
-  Truck,
-  CheckCircle2,
-  Phone,
-  MessageSquare,
-  HelpCircle,
-  Wrench,
-} from 'lucide-react';
+import FaqList from '@/components/FaqList';
+import PageHeader from '@/components/PageHeader';
+import FinalCtaSection from '@/components/FinalCtaSection';
 import ProductsCatalogClient from '@/components/ProductsCatalogClient';
 import { SITE_CONFIG, getBreadcrumbSchema, getCatalogListSchema, getFaqSchema } from '@/lib/seo/schema';
 import { PRODUCTS_CATALOG, getProductPath } from '@/lib/products';
@@ -128,7 +122,7 @@ export default function ProductsPage() {
   const faqLd = getFaqSchema(productsFaqs);
 
   return (
-    <div className="bg-white min-h-screen text-[hsl(var(--foreground))]">
+    <>
       {/* Structured SEO Schemas */}
       <script
         type="application/ld+json"
@@ -143,161 +137,40 @@ export default function ProductsPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }}
       />
 
-      {/* Hero Header Section - Pure White & Centered */}
-      <section className="bg-white py-14 sm:py-20 px-4 sm:px-8 md:px-[72px] border-b border-[hsl(var(--border))]">
-        <div className="max-w-[1200px] mx-auto">
-          {/* Breadcrumb Pill */}
-          <nav aria-label="Breadcrumb" className="mb-6 flex items-center gap-2 text-xs text-[hsl(var(--muted-foreground))]">
-            <Link href="/" className="hover:text-[hsl(var(--foreground))] transition-colors">
-              Home
-            </Link>
-            <span>/</span>
-            <Link href="/products" className="hover:text-[hsl(var(--foreground))] transition-colors">
-              Products
-            </Link>
-            <span>/</span>
-            <span className="text-[hsl(var(--foreground))] font-semibold">Equipments</span>
-          </nav>
+      <PageHeader
+        crumbs={[{ name: 'Home', href: '/' }, { name: 'Products', href: '/products' }, { name: 'Laboratory equipment' }]}
+        title="Medical and laboratory equipment prices in Kenya"
+        intro="Hematology, biochemistry and immunoassay analyzers, microscopes and other laboratory equipment, with prices in KSh. Every delivery includes site inspection, commissioning and training by our engineers."
+      >
+        <p className="mt-5 text-[0.9375rem] text-[hsl(var(--muted-foreground))]">
+          Need reagents, tubes or test kits?{' '}
+          <Link href="/products/consumables" className="font-semibold text-[hsl(var(--primary))] underline underline-offset-4">
+            See consumables and reagents
+          </Link>
+        </p>
+      </PageHeader>
 
-          <div className="max-w-3xl">
-            <span className="font-semibold text-xs tracking-[0.2em] uppercase text-[hsl(var(--primary))] block mb-3">
-              INDEPENDENT MEDICAL DEVICE SOURCING &amp; CALIBRATION
-            </span>
-
-            <h1 className="font-extrabold text-[clamp(2.4rem,4.5vw,4.2rem)] tracking-[-0.04em] leading-[1.05] text-[hsl(var(--foreground))]">
-              Medical &amp; Laboratory <br />
-              <span className="text-[hsl(var(--primary))]">Equipment Catalog.</span>
-            </h1>
-
-            <p className="font-light text-base sm:text-lg text-[hsl(var(--muted-foreground))] leading-relaxed mt-5 max-w-2xl">
-              Compare verified clinical laboratory machines with independent technical specifications. Every analyzer includes manufacturer warranty, calibration, and professional biomedical installation by Medwise engineers.
-            </p>
-
-            <div className="pt-4 flex flex-wrap items-center gap-2 text-xs">
-              <span className="text-[hsl(var(--muted-foreground))]">Need reagents, tubes, or test kits?</span>
-              <Link
-                href="/products/consumables"
-                className="font-semibold text-amber-900 bg-amber-50 hover:bg-amber-100 border border-amber-200 px-3.5 py-1 rounded-full transition-colors inline-flex items-center gap-1"
-              >
-                <span>Visit Consumables &amp; Reagents (38+ items) &rarr;</span>
-              </Link>
-            </div>
-          </div>
-
-          {/* Value Propositions Trust Chips */}
-          <div className="mt-8 flex flex-wrap gap-2.5 pt-6 border-t border-[hsl(var(--border))] text-xs">
-            <div className="inline-flex items-center gap-2 rounded-full bg-[hsl(var(--muted))] border border-[hsl(var(--border))] px-4 py-2 font-medium">
-              <ShieldCheck className="w-4 h-4 text-[hsl(var(--success))]" />
-              <span>1-Year Warranty &amp; Onsite Calibration</span>
-            </div>
-
-            <div className="inline-flex items-center gap-2 rounded-full bg-[hsl(var(--muted))] border border-[hsl(var(--border))] px-4 py-2 font-medium">
-              <Truck className="w-4 h-4 text-[hsl(var(--primary))]" />
-              <span>Dispatch Across All 47 Counties</span>
-            </div>
-
-            <div className="inline-flex items-center gap-2 rounded-full bg-[hsl(var(--muted))] border border-[hsl(var(--border))] px-4 py-2 font-medium">
-              <MessageSquare className="w-4 h-4 text-emerald-600" />
-              <span>Instant WhatsApp Engineer Advisory</span>
-            </div>
-          </div>
+      <section aria-label="Equipment catalogue" className="bg-white py-10 sm:py-14">
+        <div className="container-site">
+          <ProductsCatalogClient />
         </div>
       </section>
 
-      {/* Main Interactive Catalog Section */}
-      <section aria-label="Machinery Catalog" className="max-w-[1200px] mx-auto py-12 px-4 sm:px-8 md:px-[72px]">
-        <ProductsCatalogClient />
-      </section>
-
-      {/* Equipment FAQ Section - Muted Background */}
-      <section className="border-t border-[hsl(var(--border))] bg-[hsl(var(--muted))] py-20 px-4 sm:px-8 md:px-[72px]">
-        <div className="max-w-3xl mx-auto space-y-10">
-          <div className="text-center space-y-2">
-            <span className="font-semibold text-xs tracking-[0.2em] uppercase text-[hsl(var(--primary))] block mb-2">
-              EQUIPMENT FAQS
-            </span>
-            <h2 className="font-extrabold text-[clamp(2rem,3vw,2.6rem)] tracking-[-0.025em] text-[hsl(var(--foreground))]">
-              Frequently asked questions on medical machinery.
-            </h2>
-            <p className="font-light text-sm text-[hsl(var(--muted-foreground))]">
-              Transparent answers regarding machinery pricing in KSh, differential technologies, warranties, and delivery across Kenyan counties.
+      <section className="bg-[hsl(var(--muted))] py-16 sm:py-20">
+        <div className="container-site grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14">
+          <div className="lg:col-span-4">
+            <h2 className="font-bold tracking-tight leading-tight text-3xl sm:text-4xl">Equipment questions</h2>
+            <p className="mt-4 text-base sm:text-lg leading-relaxed text-[hsl(var(--muted-foreground))]">
+              Prices in KSh, analyzer types, warranties and delivery across Kenya.
             </p>
           </div>
-
-          <div className="space-y-4">
-            {productsFaqs.map((faq, index) => (
-              <article
-                key={index}
-                className="rounded-2xl border border-[hsl(var(--border))] bg-white p-6 shadow-2xs hover:shadow-[0_12px_32px_rgba(0,0,0,0.06)] transition-all"
-              >
-                <h3 className="font-bold text-base text-[hsl(var(--foreground))] flex items-start gap-3">
-                  <span className="w-6 h-6 rounded-full bg-[hsl(var(--primary-light))] text-[hsl(var(--primary))] text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
-                    Q
-                  </span>
-                  <span>{faq.question}</span>
-                </h3>
-                <p className="font-light text-sm text-[hsl(var(--muted-foreground))] leading-relaxed pl-9 mt-2">
-                  {faq.answer}
-                </p>
-              </article>
-            ))}
+          <div className="lg:col-span-8">
+            <FaqList faqs={productsFaqs} />
           </div>
         </div>
       </section>
 
-      {/* Advisory & Consulting Callout - Vibrant Blue Banner */}
-      <section className="bg-white py-16 px-4 sm:px-8 md:px-[72px]">
-        <div className="max-w-[1200px] mx-auto rounded-3xl bg-[hsl(var(--primary))] p-8 sm:p-12 text-white shadow-xl">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            <div className="lg:col-span-8 space-y-3">
-              <span className="chip-label bg-white/20 text-white shadow-2xs">
-                PRE-PURCHASE WORKLOAD AUDIT
-              </span>
-              <h2 className="font-extrabold text-2xl sm:text-3xl md:text-4xl text-white tracking-[-0.025em]">
-                Unsure which analyzer fits your daily patient volume?
-              </h2>
-              <p className="font-light text-sm sm:text-base text-white/80 leading-relaxed max-w-2xl">
-                Purchasing an incompatible laboratory machine can lead to high operating costs, reagent wastage, and frequent downtime. Medwise Technical Consulting conducts independent facility workload audits to ensure you invest in equipment appropriate for your clinical tier.
-              </p>
-
-              <div className="pt-3 flex items-center gap-4 text-xs font-light text-white/70 flex-wrap">
-                <span className="flex items-center gap-1.5">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-300 shrink-0" />
-                  Independent Brand-Neutral Advice
-                </span>
-                <span className="flex items-center gap-1.5">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-300 shrink-0" />
-                  Cost-Per-Test (CPT) Financial Analysis
-                </span>
-                <span className="flex items-center gap-1.5">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-300 shrink-0" />
-                  Local Spare Parts Verification
-                </span>
-              </div>
-            </div>
-
-            <div className="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col gap-3 justify-center">
-              <a
-                href={`https://wa.me/${SITE_CONFIG.whatsappNumber}?text=Hello%20Medwise%20Technical%20Consulting,%20I%20would%20like%20expert%20equipment%20consulting%20to%20help%20my%20clinic%20choose%20the%20right%20analyzers.`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-pill-ghost h-12 text-sm font-semibold justify-center shadow-md"
-              >
-                <MessageSquare className="w-4 h-4 fill-[hsl(var(--primary))] shrink-0" />
-                <span>Chat with Senior Engineer</span>
-              </a>
-
-              <a
-                href={`tel:${SITE_CONFIG.telephone}`}
-                className="bg-transparent border border-white/40 hover:border-white text-white font-semibold text-sm rounded-full h-12 px-6 transition-colors inline-flex items-center justify-center gap-2 shrink-0"
-              >
-                <Phone className="w-4 h-4 text-white shrink-0" />
-                <span>Call {SITE_CONFIG.telephone}</span>
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
-    </div>
+      <FinalCtaSection />
+    </>
   );
 }
