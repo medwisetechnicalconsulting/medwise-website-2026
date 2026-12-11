@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
-import { ShieldCheck, Award, Wrench, Users, HeartHandshake } from 'lucide-react';
+import Image from 'next/image';
 import { getBreadcrumbSchema, SITE_CONFIG } from '@/lib/seo/schema';
-import CtaBanner from '@/components/CtaBanner';
+import PageHeader from '@/components/PageHeader';
+import FinalCtaSection from '@/components/FinalCtaSection';
 
 export const metadata: Metadata = {
   title: 'About Us: Biomedical Engineers in Kisumu & Nairobi',
@@ -31,6 +32,40 @@ export const metadata: Metadata = {
   },
 };
 
+const PRINCIPLES = [
+  {
+    title: 'Advice that is not tied to a brand',
+    text: 'We compare machines across manufacturers so you buy the right laboratory and diagnostic equipment at an honest market price, without single-brand sales pressure.',
+  },
+  {
+    title: 'Engineers in the field',
+    text: 'We commission equipment on site, follow manufacturer maintenance schedules, and calibrate the optics and fluidics of clinical analyzers.',
+  },
+  {
+    title: 'Support for the life of the equipment',
+    text: 'Maintenance agreements, reagent guidance and operator training keep equipment running and avoid costly idle time.',
+  },
+];
+
+const REASONS = [
+  {
+    title: 'Qualified biomedical engineers',
+    text: 'Our engineers have field experience servicing hematology, biochemistry and ultrasound equipment, so our advice is based on how machines actually perform in Kenyan labs.',
+  },
+  {
+    title: 'Neutral equipment evaluation',
+    text: 'We look at your patient volume, power stability and reagent access, and recommend equipment that fits your budget and capacity.',
+  },
+  {
+    title: 'Preventive maintenance first',
+    text: 'Planned servicing and calibration reduce breakdowns, extend equipment life and prevent delays in patient results.',
+  },
+  {
+    title: 'You talk to an engineer',
+    text: 'When you call or WhatsApp Medwise, you speak with biomedical technicians who understand sample preparation, fluidic blockages and error codes.',
+  },
+];
+
 export default function AboutPage() {
   const breadcrumbLd = getBreadcrumbSchema([
     { name: 'Home', url: '/' },
@@ -44,166 +79,100 @@ export default function AboutPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }}
       />
 
-      {/* About Hero Header - Clean Editorial White Design */}
-      <section className="bg-white text-foreground py-14 lg:py-20 border-b border-border">
-        <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
-          {/* Breadcrumbs Navigation */}
-          <nav aria-label="Breadcrumb" className="mb-6 flex items-center gap-2 text-xs text-slate-500 font-medium">
-            <a href="/" className="hover:text-primary transition-colors">
-              Home
-            </a>
-            <span className="text-slate-300">/</span>
-            <span className="text-foreground font-semibold">About Us</span>
-          </nav>
+      <PageHeader
+        crumbs={[{ name: 'Home', href: '/' }, { name: 'About us' }]}
+        title="Biomedical engineers supporting Kenyan healthcare"
+        intro="Medwise Technical Consulting helps clinics, county hospitals and private laboratories choose, install, calibrate and maintain medical equipment. We work from Kisumu and Nairobi and travel across Kenya."
+      />
 
-          <div className="max-w-3xl space-y-4">
-            <div className="chip-label inline-flex items-center gap-2">
-              <ShieldCheck className="h-3.5 w-3.5 text-primary" />
-              <span>Biomedical Engineering Led • Kisumu HQ &amp; Nairobi Field Hub</span>
-            </div>
-
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-foreground leading-[1.15]">
-              Technical Knowledge and Field Support for Kenyan Healthcare
-            </h1>
-
-            <p className="text-base sm:text-lg text-slate-600 leading-relaxed font-normal">
-              At Medwise Technical Consulting, our biomedical engineering team provides technical advisory and field services to help clinics, county hospitals, and private diagnostic laboratories evaluate, install, calibrate, and maintain medical equipment.
+      <section className="bg-white py-16 sm:py-20 lg:py-24">
+        <div className="container-site grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+          <div className="lg:col-span-6">
+            <h2 className="font-bold tracking-tight leading-tight text-3xl sm:text-4xl">What we stand for</h2>
+            <p className="mt-4 text-base sm:text-lg leading-relaxed text-[hsl(var(--muted-foreground))]">
+              Our engineers handle pre-purchase assessments, commissioning, preventive maintenance and
+              calibration, so your analyzers give dependable results.
             </p>
+            <dl className="mt-8 divide-y divide-[hsl(var(--border))] border-y border-[hsl(var(--border))]">
+              {PRINCIPLES.map((p) => (
+                <div key={p.title} className="py-6">
+                  <dt className="font-semibold text-lg">{p.title}</dt>
+                  <dd className="mt-2 text-[0.9375rem] leading-relaxed text-[hsl(var(--muted-foreground))]">{p.text}</dd>
+                </div>
+              ))}
+            </dl>
           </div>
+          <figure className="lg:col-span-6">
+            <div className="relative aspect-[4/3] overflow-hidden rounded-lg bg-slate-100">
+              <Image
+                src="/images/gallery/narok-4.jpeg"
+                alt="Medwise engineer training laboratory staff on a chemistry analyzer in Narok"
+                fill
+                sizes="(max-width: 1024px) 100vw, 50vw"
+                className="object-cover"
+              />
+            </div>
+            <figcaption className="mt-3 text-sm text-[hsl(var(--muted-foreground))]">
+              Training laboratory staff after an installation in Narok.
+            </figcaption>
+          </figure>
         </div>
       </section>
 
-      {/* Core Mission & Pillars */}
-      <section className="py-16 sm:py-24 bg-white">
-        <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8 space-y-12">
-          
-          <div className="text-center max-w-2xl mx-auto space-y-3">
-            <div className="chip-label inline-flex items-center">
-              Our Core Mission
-            </div>
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-foreground tracking-tight">
-              Supporting Diagnostic Labs &amp; Hospitals Across Kenya
+      <section className="bg-[hsl(var(--muted))] py-16 sm:py-20 lg:py-24">
+        <div className="container-site">
+          <div className="max-w-2xl">
+            <h2 className="font-bold tracking-tight leading-tight text-3xl sm:text-4xl">
+              Why facilities work with Medwise
             </h2>
-            <p className="text-sm sm:text-base text-slate-600 leading-relaxed font-normal">
-              Our engineering team handles pre-purchase technical assessments, equipment commissioning, preventative maintenance, and calibration so your clinical analyzers deliver dependable results every test cycle.
+            <p className="mt-4 text-base sm:text-lg leading-relaxed text-[hsl(var(--muted-foreground))]">
+              150+ facilities equipped and more than 10 years of field experience in Kenyan hospitals and clinics.
             </p>
           </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
-            <div className="rounded-3xl bg-muted/30 p-8 sm:p-10 border border-border space-y-4 shadow-xs hover:bg-white hover:border-primary/30 hover:shadow-md transition-all duration-200">
-              <div className="flex h-12 w-12 items-center justify-center rounded-full bg-primary-light text-primary font-bold text-sm">
-                01
+          <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-10">
+            {REASONS.map((r) => (
+              <div key={r.title} className="border-t-2 border-[hsl(var(--primary))] pt-5">
+                <h3 className="font-semibold text-lg">{r.title}</h3>
+                <p className="mt-2 text-[0.9375rem] leading-relaxed text-[hsl(var(--muted-foreground))]">{r.text}</p>
               </div>
-              <h3 className="text-xl font-bold text-foreground">Objective Advisory</h3>
-              <p className="text-sm text-slate-600 leading-relaxed font-normal">
-                We provide comparative technical guidance so healthcare facilities procure the right laboratory and diagnostic machines at honest market prices without single-brand sales pressure.
-              </p>
-            </div>
-
-            <div className="rounded-3xl bg-muted/30 p-8 sm:p-10 border border-border space-y-4 shadow-xs hover:bg-white hover:border-primary/30 hover:shadow-md transition-all duration-200">
-              <div className="flex h-12 w-12 items-center justify-center rounded-full bg-primary-light text-primary font-bold text-sm">
-                02
-              </div>
-              <h3 className="text-xl font-bold text-foreground">Reliable Field Support</h3>
-              <p className="text-sm text-slate-600 leading-relaxed font-normal">
-                Handling physical commissioning, manufacturer-spec preventive maintenance schedules, and precise optics and fluidics calibration for clinical analyzers.
-              </p>
-            </div>
-
-            <div className="rounded-3xl bg-muted/30 p-8 sm:p-10 border border-border space-y-4 shadow-xs hover:bg-white hover:border-primary/30 hover:shadow-md transition-all duration-200">
-              <div className="flex h-12 w-12 items-center justify-center rounded-full bg-primary-light text-primary font-bold text-sm">
-                03
-              </div>
-              <h3 className="text-xl font-bold text-foreground">Lifecycle Management</h3>
-              <p className="text-sm text-slate-600 leading-relaxed font-normal">
-                Structuring maintenance service level agreements (SLAs), open-reagent guidance, and operator training to keep equipment operational and avoid costly idle time.
-              </p>
-            </div>
+            ))}
           </div>
-
         </div>
       </section>
 
-      {/* Why Healthcare Facilities Choose Medwise */}
-      <section className="py-16 sm:py-24 bg-muted/30 border-t border-border">
-        <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8 space-y-12">
-          
-          <div className="text-center max-w-2xl mx-auto space-y-3">
-            <div className="chip-label inline-flex items-center">
-              Our Track Record
-            </div>
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-foreground tracking-tight">
-              Why Healthcare Facilities Partner With Medwise
-            </h2>
-            <p className="text-sm sm:text-base text-slate-600 font-normal">
-              Built on biomedical engineering qualifications and practical field experience in Kenyan facilities.
+      <section className="bg-white py-16 sm:py-20">
+        <div className="container-site grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div>
+            <h2 className="font-bold tracking-tight leading-tight text-2xl sm:text-3xl">Where to find us</h2>
+            <p className="mt-4 text-base sm:text-lg leading-relaxed text-[hsl(var(--muted-foreground))]">
+              Our head office is on Kisumu Kakamega Road, Kisumu, and we have a team in Nairobi. We serve
+              healthcare facilities, county hospitals and private laboratories across Kenya.
             </p>
           </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
-            <div className="rounded-3xl bg-white p-7 sm:p-9 border border-border shadow-xs flex items-start gap-5 hover:shadow-md transition-all duration-200">
-              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-primary-light text-primary shrink-0">
-                <Award className="h-6 w-6 text-primary" />
-              </div>
-              <div className="space-y-2">
-                <h3 className="text-base sm:text-lg font-bold text-foreground">Qualified Biomedical Engineers</h3>
-                <p className="text-sm text-slate-600 leading-relaxed font-normal">
-                  Our technical specialists possess practical field experience servicing hematology, biochemistry, and ultrasound equipment, ensuring objective advice based on actual performance in Kenyan lab environments.
-                </p>
-              </div>
+          <dl className="grid grid-cols-1 sm:grid-cols-2 gap-6 md:pt-2">
+            <div>
+              <dt className="text-sm font-semibold text-[hsl(var(--primary))]">Head office</dt>
+              <dd className="mt-1">Kisumu Kakamega Road, Kisumu</dd>
             </div>
-
-            <div className="rounded-3xl bg-white p-7 sm:p-9 border border-border shadow-xs flex items-start gap-5 hover:shadow-md transition-all duration-200">
-              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-primary-light text-primary shrink-0">
-                <HeartHandshake className="h-6 w-6 text-primary" />
-              </div>
-              <div className="space-y-2">
-                <h3 className="text-base sm:text-lg font-bold text-foreground">Neutral Equipment Evaluation</h3>
-                <p className="text-sm text-slate-600 leading-relaxed font-normal">
-                  We evaluate your patient throughput, electrical supply stability, and reagent access to recommend medical devices that match your actual budget and operating capacity.
-                </p>
-              </div>
+            <div>
+              <dt className="text-sm font-semibold text-[hsl(var(--primary))]">Nairobi</dt>
+              <dd className="mt-1">Nairobi Metropolitan field team</dd>
             </div>
-
-            <div className="rounded-3xl bg-white p-7 sm:p-9 border border-border shadow-xs flex items-start gap-5 hover:shadow-md transition-all duration-200">
-              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-primary-light text-primary shrink-0">
-                <Wrench className="h-6 w-6 text-primary" />
-              </div>
-              <div className="space-y-2">
-                <h3 className="text-base sm:text-lg font-bold text-foreground">Preventive Maintenance Focus</h3>
-                <p className="text-sm text-slate-600 leading-relaxed font-normal">
-                  Regular planned servicing and optical/sensor calibration reduce emergency breakdown risks, preserving equipment life and preventing diagnostic delays for patients.
-                </p>
-              </div>
+            <div>
+              <dt className="text-sm font-semibold text-[hsl(var(--primary))]">Phone</dt>
+              <dd className="mt-1">
+                <a href={`tel:${SITE_CONFIG.telephone}`} className="inline-block py-2.5 hover:text-[hsl(var(--primary))]">{SITE_CONFIG.telephone}</a>
+              </dd>
             </div>
-
-            <div className="rounded-3xl bg-white p-7 sm:p-9 border border-border shadow-xs flex items-start gap-5 hover:shadow-md transition-all duration-200">
-              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-primary-light text-primary shrink-0">
-                <Users className="h-6 w-6 text-primary" />
-              </div>
-              <div className="space-y-2">
-                <h3 className="text-base sm:text-lg font-bold text-foreground">Direct Engineering Access</h3>
-                <p className="text-sm text-slate-600 leading-relaxed font-normal">
-                  When you call or WhatsApp Medwise, you speak directly with practicing biomedical technicians who understand sample preparation, fluidic blockages, and error codes.
-                </p>
-              </div>
+            <div>
+              <dt className="text-sm font-semibold text-[hsl(var(--primary))]">Hours</dt>
+              <dd className="mt-1">Mon to Fri 8:00 to 17:00, Sat 9:00 to 13:00</dd>
             </div>
-          </div>
-
-          {/* Real Company Office Details */}
-          <div className="rounded-3xl border border-primary/20 bg-primary-light/40 p-8 sm:p-10 text-center space-y-3 shadow-xs">
-            <span className="text-xs text-primary font-bold uppercase tracking-widest block">
-              Medwise Technical Consulting • Kisumu HQ &amp; Nairobi Regional Hub
-            </span>
-            <p className="text-sm text-slate-700 max-w-xl mx-auto leading-relaxed font-normal">
-              Our engineering team operates from <strong className="font-semibold text-foreground">Kisumu Kakamega Road, Kisumu</strong> and <strong className="font-semibold text-foreground">Nairobi, Kenya</strong>, serving healthcare facilities, county hospitals, and private laboratories nationwide.
-            </p>
-          </div>
-
+          </dl>
         </div>
       </section>
 
-      <CtaBanner />
+      <FinalCtaSection />
     </>
   );
 }
