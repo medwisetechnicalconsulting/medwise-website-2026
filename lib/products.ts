@@ -114,7 +114,6 @@ export const PRODUCTS_CATALOG: Product[] = [
       { label: 'Reagent System', value: 'Low reagent consumption (Diluent, Lyse, Probe Cleanser)' },
       { label: 'Weight & Dimensions', value: 'Approx. 18 kg | Compact benchtop footprint' },
     ],
-    warranty: '1 Year Comprehensive Warranty + Medwise Installation & Staff Training',
     delivery: 'Delivered across Kenya with installation and training; delivery time confirmed with your quotation',
   },
   {
@@ -151,7 +150,6 @@ export const PRODUCTS_CATALOG: Product[] = [
       { label: 'Connectivity', value: 'Bi-directional LIS (HL7), USB, RJ45 LAN' },
       { label: 'Weight', value: '< 20 kg' },
     ],
-    warranty: '1 Year Warranty + Medwise Technical Support & QC Verification',
     delivery: 'Delivered across Kenya with installation and training; delivery time confirmed with your quotation',
   },
   {
@@ -187,7 +185,6 @@ export const PRODUCTS_CATALOG: Product[] = [
       { label: 'Connectivity', value: '4 USB ports, 1 LAN port, bi-directional LIS integration' },
       { label: 'Dimensions & Weight', value: 'Compact benchtop | 19 kg' },
     ],
-    warranty: '1 Year Official Warranty + Medwise Installation & Staff Training',
     delivery: 'Delivered across Kenya with installation and training; delivery time confirmed with your quotation',
   },
   {
@@ -224,7 +221,6 @@ export const PRODUCTS_CATALOG: Product[] = [
       { label: 'Printer', value: 'Built-in thermal printer + external printer support' },
       { label: 'Reagent System', value: '1 Diluent + 1 Lyse (Economic running cost per test)' },
     ],
-    warranty: '1 Year Warranty + Medwise Preventive Calibration Support',
     delivery: 'Delivered across Kenya with installation and training; delivery time confirmed with your quotation',
   },
 
@@ -264,7 +260,6 @@ export const PRODUCTS_CATALOG: Product[] = [
       { label: 'Connectivity', value: 'LAN port (HL7 protocol for LIS/HIS), USB ports' },
       { label: 'Reagent Management', value: 'On-board RFID reagent tracking with 3 routine reagents' },
     ],
-    warranty: '1 Year Full Warranty + Medwise Professional Calibration',
     delivery: 'Delivered across Kenya with installation and training; delivery time confirmed with your quotation',
   },
   {
@@ -300,7 +295,6 @@ export const PRODUCTS_CATALOG: Product[] = [
       { label: 'Storage', value: 'Up to 50,000 patient records with complete scattergrams' },
       { label: 'Connectivity', value: 'Bi-directional LIS (HL7), USB, RJ45 LAN' },
     ],
-    warranty: '1 Year Warranty + Medwise Preventive Maintenance & Training',
     delivery: 'Delivered across Kenya with installation and training; delivery time confirmed with your quotation',
   },
   {
@@ -336,7 +330,6 @@ export const PRODUCTS_CATALOG: Product[] = [
       { label: 'Connectivity', value: '4 USB ports, 1 LAN port, bi-directional LIS (HL7)' },
       { label: 'Dimensions & Weight', value: '364mm (W) × 498mm (H) × 431mm (D) | 28 kg' },
     ],
-    warranty: '1 Year Warranty + Medwise Quality Control & Verification Setup',
     delivery: 'Delivered across Kenya with installation and training; delivery time confirmed with your quotation',
   },
 
@@ -376,7 +369,6 @@ export const PRODUCTS_CATALOG: Product[] = [
       { label: 'Memory', value: '10,000 sample test records' },
       { label: 'Printer', value: 'Built-in high-speed thermal printer' },
     ],
-    warranty: '1 Year Warranty + Medwise Micropipetting & QC Protocol Training',
     delivery: 'Delivered across Kenya with installation and training; delivery time confirmed with your quotation',
   },
   {
@@ -411,7 +403,6 @@ export const PRODUCTS_CATALOG: Product[] = [
       { label: 'Connectivity', value: '4 USB ports, 1 LAN port, bi-directional LIS & Dymind-Cloud' },
       { label: 'Dimensions & Weight', value: '336 mm × 182 mm × 318 mm | Weight ≤ 6 kg' },
     ],
-    warranty: '1 Year Warranty + Medwise Technical Setup & Reagent Guidance',
     delivery: 'Delivered across Kenya with installation and training; delivery time confirmed with your quotation',
   },
 
@@ -452,7 +443,6 @@ export const PRODUCTS_CATALOG: Product[] = [
       { label: 'Connectivity', value: 'USB, LAN, LIS/HIS integration, built-in thermal printer' },
       { label: 'Dimensions & Weight', value: '25 cm × 20 cm × 30 cm | 4.6 kg' },
     ],
-    warranty: '1 Year Warranty + Medwise Disc Feasibility & Clinical Orientation',
     delivery: 'Delivered across Kenya with installation and training; delivery time confirmed with your quotation',
   },
 
@@ -493,7 +483,6 @@ export const PRODUCTS_CATALOG: Product[] = [
       { label: 'Water Consumption', value: '≤ 5 Liters / hour' },
       { label: 'Operating System', value: 'Windows 10 with bi-directional LIS integration' },
     ],
-    warranty: '1 Year Warranty + Medwise Installation, Deionized Water Rig Setup & Staff Training',
     delivery: 'Delivered across Kenya with installation and training; delivery time confirmed with your quotation',
   },
   {
@@ -529,7 +518,6 @@ export const PRODUCTS_CATALOG: Product[] = [
       { label: 'Probe Wash', value: 'Automatic interior and exterior probe washing, carryover < 0.1%' },
       { label: 'Software', value: 'User-friendly interface with LIS connectivity and real-time QC charts' },
     ],
-    warranty: '1 Year Warranty + Medwise Preventive Calibration & Technical Service',
     delivery: 'Delivered across Kenya with installation and training; delivery time confirmed with your quotation',
   },
   {
@@ -564,7 +552,6 @@ export const PRODUCTS_CATALOG: Product[] = [
       { label: 'Dimensions & Weight', value: '690 mm (L) × 580 mm (D) × 595 mm (H) | ~79 kg' },
       { label: 'Software & LIS', value: 'Advanced Windows software, bi-directional LIS integration (HL7)' },
     ],
-    warranty: '1 Year Full Warranty + Medwise Calibration, RO System Advisory & Training',
     delivery: 'Delivered across Kenya with installation and training; delivery time confirmed with your quotation',
   },
 
@@ -603,7 +590,6 @@ export const PRODUCTS_CATALOG: Product[] = [
       { label: 'Dimensions & Weight', value: '270 mm × 238 mm × 146 mm | 2.8 kg' },
       { label: 'Connectivity', value: 'LIS/HIS connection, USB, built-in thermal printer' },
     ],
-    warranty: '1 Year Warranty + Medwise Operator Training & Cassette Supply Advisory',
     delivery: 'Delivered across Kenya with installation and training; delivery time confirmed with your quotation',
   },
   {
@@ -638,7 +624,6 @@ export const PRODUCTS_CATALOG: Product[] = [
       { label: 'Printer & Output', value: 'Built-in high-speed thermal printer, USB, RS-232, LIS integration' },
       { label: 'Weight & Size', value: '256 mm × 220 mm × 130 mm | 2.1 kg' },
     ],
-    warranty: '1 Year Warranty + Medwise Technical Support',
     delivery: 'Delivered across Kenya with installation and training; delivery time confirmed with your quotation',
   },
   {
@@ -674,7 +659,6 @@ export const PRODUCTS_CATALOG: Product[] = [
       { label: 'Connectivity', value: 'Ethernet (LIS/HIS), COM port, 2 × USB ports, Wi-Fi support' },
       { label: 'Dimensions & Weight', value: '299 mm (W) × 276 mm (D) × 152 mm (H) | 4.0 kg' },
     ],
-    warranty: '1 Year Warranty + Medwise Installation & Staff Orientation',
     delivery: 'Delivered across Kenya with installation and training; delivery time confirmed with your quotation',
   },
 
@@ -713,7 +697,6 @@ export const PRODUCTS_CATALOG: Product[] = [
       { label: 'Illumination', value: 'Variable brightness LED or 6V 20W halogen lamp (220V mains)' },
       { label: 'Frame & Build', value: 'Heavy cast-metal rigid stand with anti-fungus treated optics' },
     ],
-    warranty: '1 Year Warranty + Medwise Optical Alignment & Lens Care Advisory',
     delivery: 'Delivered across Kenya with installation and training; delivery time confirmed with your quotation',
   },
   {
@@ -749,7 +732,6 @@ export const PRODUCTS_CATALOG: Product[] = [
       { label: 'Illumination', value: '6V 20W halogen lamp or LED light source with variable intensity' },
       { label: 'Optics Protection', value: 'Anti-fungus treatment on all optical components for humid tropical climates' },
     ],
-    warranty: '1 Year Warranty + Medwise Precision Calibration & Alignment Certificate',
     delivery: 'Delivered across Kenya with installation and training; delivery time confirmed with your quotation',
   },
   {
@@ -785,7 +767,6 @@ export const PRODUCTS_CATALOG: Product[] = [
       { label: 'Security & Safety', value: 'Kensington lock compatible slot; integrated power cord storage' },
       { label: 'Weight', value: 'Approximately 5.9 kg' },
     ],
-    warranty: '1 Year Warranty + Medwise Technical Support & Certificate of Calibration',
     delivery: 'Delivered across Kenya with installation and training; delivery time confirmed with your quotation',
   },
 
@@ -824,7 +805,6 @@ export const PRODUCTS_CATALOG: Product[] = [
       { label: 'Shelves', value: '2 adjustable stainless steel grid shelves' },
       { label: 'Power Supply', value: 'AC 220V ± 10%, 50/60 Hz' },
     ],
-    warranty: '1 Year Warranty + Medwise Temperature Calibration Certification',
     delivery: 'Delivered across Kenya with installation and training; delivery time confirmed with your quotation',
   },
   {
@@ -859,7 +839,6 @@ export const PRODUCTS_CATALOG: Product[] = [
       { label: 'Noise Level', value: '≤ 55 dB at maximum RPM' },
       { label: 'Power Supply', value: '220V 50Hz' },
     ],
-    warranty: '1 Year Warranty + Medwise Tachometer Speed Calibration Certificate',
     delivery: 'Delivered across Kenya with installation and training; delivery time confirmed with your quotation',
   },
   {
@@ -893,7 +872,6 @@ export const PRODUCTS_CATALOG: Product[] = [
       { label: 'Motor', value: 'High-torque DC brushless motor for silent, vibration-free operation' },
       { label: 'Dimensions & Weight', value: '450 mm × 260 mm × 120 mm | 4.5 kg' },
     ],
-    warranty: '1 Year Warranty + Medwise Technical Support',
     delivery: 'Delivered across Kenya with installation and training; delivery time confirmed with your quotation',
   },
   {
@@ -925,7 +903,6 @@ export const PRODUCTS_CATALOG: Product[] = [
       { label: 'Applications', value: 'VDRL / RPR Syphilis test, ABO blood grouping, Widal test, Rheumatoid factor, Latex agglutination' },
       { label: 'Weight & Power', value: 'Approx. 4.0 kg | AC 220V 50Hz' },
     ],
-    warranty: '1 Year Warranty + Medwise Advisory',
     delivery: 'Delivered across Kenya with installation and training; delivery time confirmed with your quotation',
   },
   {
@@ -959,7 +936,6 @@ export const PRODUCTS_CATALOG: Product[] = [
       { label: 'Door Seal', value: 'High-temperature resistant silicone gasket with double glass viewing window' },
       { label: 'Power', value: 'AC 220V 50Hz' },
     ],
-    warranty: '1 Year Warranty + Medwise Heat Uniformity Calibration',
     delivery: 'Delivered across Kenya with installation and training; delivery time confirmed with your quotation',
   },
   {
@@ -994,7 +970,6 @@ export const PRODUCTS_CATALOG: Product[] = [
       { label: 'Refrigerant', value: 'CFC-free R600a / R134a environmentally safe refrigerant' },
       { label: 'Shelving', value: 'Adjustable plastic-coated wire shelves with inventory label holders' },
     ],
-    warranty: '1 Year Warranty + Medwise Cold Chain Temperature Mapping Certification',
     delivery: 'Delivered across Kenya with installation and training; delivery time confirmed with your quotation',
   },
   {
@@ -1006,11 +981,11 @@ export const PRODUCTS_CATALOG: Product[] = [
     subcategory: 'Laboratory Equipment',
     price: null,
     priceFormatted: 'Price on Request / Inquire',
-    tagline: 'ISO 8655 compliant ergonomic variable pipettes with autoclavable tip cones.',
+    tagline: 'Ergonomic variable pipettes with autoclavable tip cones.',
     image: '/images/products/micropipettes.webp',
     description:
       'High-precision variable volume single-channel micropipettes available in standard clinical laboratory ranges: 10–100 μL and 100–1000 μL. Featuring an ultra-lightweight ergonomic design, low plunger force to prevent hand fatigue (RSI), clear digital volume counter, and autoclavable tip ejector cone.',
-    badge: 'ISO 8655 Calibrated',
+    badge: 'Variable Volume',
     highlights: [
       'Available ranges: 10–100 μL and 100–1000 μL',
       'Clear digital volume indicator display with locking mechanism',
@@ -1020,14 +995,11 @@ export const PRODUCTS_CATALOG: Product[] = [
     ],
     specs: [
       { label: 'Volume Ranges', value: '10 – 100 μL (0.1 μL increments) | 100 – 1000 μL (1 μL increments)' },
-      { label: 'Standard Compliance', value: 'Factory calibrated in accordance with ISO 8655 / DIN 12650' },
       { label: 'Plunger Mechanism', value: 'Dual-action light plunger stroke with dedicated tip ejection button' },
       { label: 'Volume Adjustment', value: 'Rotary push-button with audible click lock' },
       { label: 'Autoclavability', value: 'Lower manifold and tip cone fully autoclavable at 121°C for 20 minutes' },
       { label: 'Chemical Resistance', value: 'Engineered polymers resistant to clinical laboratory solvents and acids' },
-      { label: 'Calibration Certificate', value: 'Individual gravimetric calibration certificate included' },
     ],
-    warranty: '1 Year Warranty + Medwise Gravimetric Verification & Calibration Check',
     delivery: 'Delivered across Kenya with installation and training; delivery time confirmed with your quotation',
   },
 ];
@@ -1051,7 +1023,7 @@ export function getProductWhatsAppUrl(
     `• Category: ${product.subcategory}`,
     `• Product Link: ${productUrl}`,
     ``,
-    `Please provide current pricing, stock availability, delivery details to my facility, and purchasing guidance. Thank you!`,
+    `Please provide current pricing, delivery details to my facility, and purchasing guidance. Thank you!`,
   ].join('\n');
 
   return `https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${encodeURIComponent(message)}`;
