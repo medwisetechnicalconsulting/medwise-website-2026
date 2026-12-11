@@ -1,13 +1,10 @@
 'use client';
 
-import Image from 'next/image';
 import { CheckCircle } from 'lucide-react';
 
 export default function ProblemSection() {
   const problems = [
     {
-      image: '/images/pitfalls/wasted-budget.png',
-      alt: 'Healthcare facility administrator reviewing high medical equipment invoices in Kenya',
       title: 'Budget Spent on Incompatible Equipment',
       category: 'SELECTION MISMATCH',
       description:
@@ -15,8 +12,6 @@ export default function ProblemSection() {
       prevention: 'Medwise audits your daily test volume, space, and power stability before specifying any model.',
     },
     {
-      image: '/images/pitfalls/hidden-costs.png',
-      alt: 'Medical laboratory analyzer showing unexpected error warning and high maintenance expenses',
       title: 'Unexpected Reagent & Maintenance Bills',
       category: 'COST OF OWNERSHIP',
       description:
@@ -24,8 +19,6 @@ export default function ProblemSection() {
       prevention: 'We calculate realistic 3-year Total Cost of Ownership (TCO) across competing open/closed platforms.',
     },
     {
-      image: '/images/pitfalls/idle-machinery.png',
-      alt: 'Laboratory technician in clinical room looking at idle diagnostic machinery without operator training',
       title: 'Idle Machinery Without Operator Training',
       category: 'OPERATIONAL DOWNTIME',
       description:
@@ -56,24 +49,11 @@ export default function ProblemSection() {
               className="flex flex-col justify-between rounded-2xl bg-white border border-[hsl(var(--border))] overflow-hidden shadow-2xs hover:shadow-[0_16px_48px_rgba(0,0,0,0.08)] hover:-translate-y-1 transition-all duration-200"
             >
               <div>
-                {/* Photo Container */}
-                <div className="relative aspect-[16/10] w-full bg-slate-100 border-b border-[hsl(var(--border))] overflow-hidden">
-                  <Image
-                    src={prob.image}
-                    alt={prob.alt}
-                    fill
-                    sizes="(max-width: 768px) 100vw, 33vw"
-                    className="object-cover object-center"
-                  />
-                  <div className="absolute top-3 left-3">
-                    <span className="chip-label bg-white/95 text-amber-900 shadow-xs">
-                      {prob.category}
-                    </span>
-                  </div>
-                </div>
-
                 {/* Card Content */}
                 <div className="p-6">
+                  <span className="chip-label bg-amber-50 text-amber-900 inline-block mb-4">
+                    {prob.category}
+                  </span>
                   <span className="font-mono text-xs font-semibold text-[hsl(var(--muted-foreground))] block mb-1">
                     Pitfall 0{index + 1}
                   </span>

@@ -29,7 +29,7 @@ export const HOME_FAQS: FaqItem[] = [
   {
     question: 'How quickly can your engineers dispatch to our facility?',
     answer:
-      'For scheduled inspections, calibration, and sourcing consults, we coordinate site visits across Kenya within 24–48 hours. For critical equipment breakdowns affecting clinical operations, our field engineers dispatch rapidly from our Kisumu HQ and Nairobi Field Hub with a 4-hour average response target.',
+      'Scheduled inspections, calibration and sourcing visits are booked at a time agreed with your facility. For critical equipment breakdowns affecting clinical operations, our field engineers dispatch rapidly from our Kisumu HQ and Nairobi Field Hub with a 4-hour average response target.',
   },
   {
     question: 'Can you supply laboratory consumables and reagents as well?',

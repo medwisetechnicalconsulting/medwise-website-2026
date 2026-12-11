@@ -63,7 +63,7 @@ export const OTHER_PRODUCTS_CATALOG: OtherDepartmentProduct[] = [
     ],
     priceRange: 'Custom Clinic & Hospital Quotations in KSh',
     warranty: '1 Year Comprehensive Warranty + Calibration',
-    deliveryTime: '24–48 Hours Dispatch Across All 47 Counties in Kenya',
+    deliveryTime: 'Delivery time confirmed with your quotation',
   },
 
   // 2. Operating Theatre
@@ -110,7 +110,7 @@ export const OTHER_PRODUCTS_CATALOG: OtherDepartmentProduct[] = [
     ],
     priceRange: 'Custom Clinic & Hospital Quotations in KSh',
     warranty: '1 Year Full Warranty + Electrical Safety Certification',
-    deliveryTime: 'Immediate Dispatch from Kisumu HQ & Nairobi Field Hub',
+    deliveryTime: 'Delivery time confirmed with your quotation',
   },
 
   // 3. Maternity & Newborn Unit
@@ -157,7 +157,7 @@ export const OTHER_PRODUCTS_CATALOG: OtherDepartmentProduct[] = [
     ],
     priceRange: 'Custom Clinic & Hospital Quotations in KSh',
     warranty: '1 Year Biomedical Warranty + Onsite Staff Training',
-    deliveryTime: '24–48 Hours Dispatch Across All 47 Counties in Kenya',
+    deliveryTime: 'Delivery time confirmed with your quotation',
   },
 
   // 4. Intensive Care Unit (ICU)
@@ -204,7 +204,7 @@ export const OTHER_PRODUCTS_CATALOG: OtherDepartmentProduct[] = [
     ],
     priceRange: 'Custom Clinic & Hospital Quotations in KSh',
     warranty: '1 Year Full Warranty + Certified Calibration',
-    deliveryTime: 'Immediate Dispatch from Kisumu HQ & Nairobi Field Hub',
+    deliveryTime: 'Delivery time confirmed with your quotation',
   },
 ];
 

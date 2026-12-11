@@ -112,8 +112,8 @@ export const SERVICES_DATA: Record<string, ServiceItem> = {
     seoTitle: 'Medical Equipment Sourcing & Supply in Kenya',
     metaDescription: 'Transparent medical equipment sourcing, vendor negotiation, and procurement coordination for hospitals and laboratories across Kenya.',
     shortDescription: 'Once the appropriate equipment has been identified, Medwise assists with sourcing, supplier negotiations, procurement, delivery and coordination of installation and after-sales support.',
-    image: '/images/services/sourcing-medical-equipment.jpg',
-    imageAlt: 'Medical equipment sourcing, procurement, and supply delivery in Kenya',
+    image: '/images/gallery/polani-2.jpeg',
+    imageAlt: 'Hematology analyzer and microscopes supplied to Polani Medical Centre',
     iconName: 'PackageCheck',
     intro: 'After establishing exact technical requirements, Medwise Technical Consulting assists facilities with transparent equipment sourcing and procurement. We buy through direct channels to provide reliable diagnostic machinery and clinical equipment with manufacturer warranties.',
     sections: [
@@ -145,8 +145,8 @@ export const SERVICES_DATA: Record<string, ServiceItem> = {
     seoTitle: 'Medical Equipment Preventive Maintenance & Service Contracts Kenya',
     metaDescription: 'Planned preventive maintenance (PPM), SLA contracts, and MedwiseESMS digitized tracking for hospital and laboratory equipment in Kenya.',
     shortDescription: 'We help healthcare facilities keep critical equipment reliable through planned preventive maintenance, documented service schedules, equipment histories and responsive technical support.',
-    image: '/images/services/preventive-maintenance.jpg',
-    imageAlt: 'Planned preventive maintenance servicing on clinical laboratory equipment in Kenya',
+    image: '/images/gallery/lukanji-3.jpeg',
+    imageAlt: 'Hematology analyzer opened for servicing at a laboratory in Kenya',
     iconName: 'ShieldCheck',
     intro: 'Unplanned equipment downtime damages clinical workflows and facility revenue. Medwise Technical Consulting provides structured Planned Preventive Maintenance (PPM) programs and custom Service Level Agreements (SLAs) to catch wear before catastrophic component failure occurs.',
     sections: [

@@ -73,32 +73,32 @@ export default function Footer() {
             </span>
             <ul className="space-y-3 font-normal text-sm text-slate-600">
               <li>
-                <Link href="/services#consulting" className="hover:text-[hsl(var(--primary))] transition-colors">
+                <Link href="/services/pre-purchase-consulting" className="hover:text-[hsl(var(--primary))] transition-colors">
                   Pre-Purchase Consulting
                 </Link>
               </li>
               <li>
-                <Link href="/services#sourcing" className="hover:text-[hsl(var(--primary))] transition-colors">
+                <Link href="/services/sourcing-medical-equipment" className="hover:text-[hsl(var(--primary))] transition-colors">
                   Equipment Sourcing &amp; Supply
                 </Link>
               </li>
               <li>
-                <Link href="/services#installation" className="hover:text-[hsl(var(--primary))] transition-colors">
+                <Link href="/services/installation-user-training" className="hover:text-[hsl(var(--primary))] transition-colors">
                   Installation &amp; Calibration
                 </Link>
               </li>
               <li>
-                <Link href="/services#training" className="hover:text-[hsl(var(--primary))] transition-colors">
+                <Link href="/services/installation-user-training" className="hover:text-[hsl(var(--primary))] transition-colors">
                   Staff Operational Training
                 </Link>
               </li>
               <li>
-                <Link href="/services#maintenance" className="hover:text-[hsl(var(--primary))] transition-colors">
+                <Link href="/services/preventive-maintenance-service-contracts" className="hover:text-[hsl(var(--primary))] transition-colors">
                   Preventive Maintenance &amp; SLA
                 </Link>
               </li>
               <li>
-                <Link href="/services#emergency" className="hover:text-[hsl(var(--primary))] transition-colors">
+                <Link href="/services/medical-equipment-repair" className="hover:text-[hsl(var(--primary))] transition-colors">
                   Breakdown &amp; PCB Repair
                 </Link>
               </li>
@@ -157,7 +157,6 @@ export default function Footer() {
             <div className="space-y-1.5 font-normal text-sm text-slate-600">
               <p>Mon&ndash;Fri: 8:00am &ndash; 5:00pm</p>
               <p>Saturday: 9:00am &ndash; 1:00pm</p>
-              <p className="text-[hsl(var(--muted-foreground))] text-xs">Sunday: Emergency Dispatch Only</p>
               <p className="text-[hsl(var(--primary))] font-bold text-xs pt-2">
                 ⚡ Emergency line: {SITE_CONFIG.telephone}
               </p>

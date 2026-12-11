@@ -115,7 +115,7 @@ export const PRODUCTS_CATALOG: Product[] = [
       { label: 'Weight & Dimensions', value: 'Approx. 18 kg | Compact benchtop footprint' },
     ],
     warranty: '1 Year Comprehensive Warranty + Medwise Installation & Staff Training',
-    delivery: 'Available for immediate dispatch across Kenya (Kisumu, Nairobi, Eldoret, Mombasa)',
+    delivery: 'Delivered across Kenya with installation and training; delivery time confirmed with your quotation',
   },
   {
     id: 'zybio-z3',
@@ -152,7 +152,7 @@ export const PRODUCTS_CATALOG: Product[] = [
       { label: 'Weight', value: '< 20 kg' },
     ],
     warranty: '1 Year Warranty + Medwise Technical Support & QC Verification',
-    delivery: 'Nationwide dispatch with engineer-led installation across Kenya',
+    delivery: 'Delivered across Kenya with installation and training; delivery time confirmed with your quotation',
   },
   {
     id: 'dymind-dh36',
@@ -188,7 +188,7 @@ export const PRODUCTS_CATALOG: Product[] = [
       { label: 'Dimensions & Weight', value: 'Compact benchtop | 19 kg' },
     ],
     warranty: '1 Year Official Warranty + Medwise Installation & Staff Training',
-    delivery: 'Fast nationwide Kenya delivery with complete starter kit setup',
+    delivery: 'Delivered across Kenya with installation and training; delivery time confirmed with your quotation',
   },
   {
     id: 'bioelab-ec-30',
@@ -225,7 +225,7 @@ export const PRODUCTS_CATALOG: Product[] = [
       { label: 'Reagent System', value: '1 Diluent + 1 Lyse (Economic running cost per test)' },
     ],
     warranty: '1 Year Warranty + Medwise Preventive Calibration Support',
-    delivery: 'Delivered nationwide across Kenya with on-site calibration',
+    delivery: 'Delivered across Kenya with installation and training; delivery time confirmed with your quotation',
   },
 
   // ==========================================
@@ -265,7 +265,7 @@ export const PRODUCTS_CATALOG: Product[] = [
       { label: 'Reagent Management', value: 'On-board RFID reagent tracking with 3 routine reagents' },
     ],
     warranty: '1 Year Full Warranty + Medwise Professional Calibration',
-    delivery: 'Nationwide Kenyan delivery with hands-on biomedical engineer installation',
+    delivery: 'Delivered across Kenya with installation and training; delivery time confirmed with your quotation',
   },
   {
     id: 'zybio-z50',
@@ -301,7 +301,7 @@ export const PRODUCTS_CATALOG: Product[] = [
       { label: 'Connectivity', value: 'Bi-directional LIS (HL7), USB, RJ45 LAN' },
     ],
     warranty: '1 Year Warranty + Medwise Preventive Maintenance & Training',
-    delivery: 'Supplied and commissioned across Kenya (Nairobi, Kisumu, Nakuru, Eldoret)',
+    delivery: 'Delivered across Kenya with installation and training; delivery time confirmed with your quotation',
   },
   {
     id: 'dymind-df-55',
@@ -336,7 +336,7 @@ export const PRODUCTS_CATALOG: Product[] = [
       { label: 'Dimensions & Weight', value: '364mm (W) × 498mm (H) × 431mm (D) | 28 kg' },
     ],
     warranty: '1 Year Warranty + Medwise Quality Control & Verification Setup',
-    delivery: 'Countrywide Kenyan logistics, calibration, and hands-on staff orientation',
+    delivery: 'Delivered across Kenya with installation and training; delivery time confirmed with your quotation',
   },
 
   // ==========================================
@@ -376,7 +376,7 @@ export const PRODUCTS_CATALOG: Product[] = [
       { label: 'Printer', value: 'Built-in high-speed thermal printer' },
     ],
     warranty: '1 Year Warranty + Medwise Micropipetting & QC Protocol Training',
-    delivery: 'Nationwide dispatch with starter calibration buffer assistance',
+    delivery: 'Delivered across Kenya with installation and training; delivery time confirmed with your quotation',
   },
   {
     id: 'dymind-dp-c16',
@@ -411,7 +411,7 @@ export const PRODUCTS_CATALOG: Product[] = [
       { label: 'Dimensions & Weight', value: '336 mm × 182 mm × 318 mm | Weight ≤ 6 kg' },
     ],
     warranty: '1 Year Warranty + Medwise Technical Setup & Reagent Guidance',
-    delivery: 'Supplied directly across Kenya with full operational training',
+    delivery: 'Delivered across Kenya with installation and training; delivery time confirmed with your quotation',
   },
 
   // ==========================================
@@ -452,7 +452,7 @@ export const PRODUCTS_CATALOG: Product[] = [
       { label: 'Dimensions & Weight', value: '25 cm × 20 cm × 30 cm | 4.6 kg' },
     ],
     warranty: '1 Year Warranty + Medwise Disc Feasibility & Clinical Orientation',
-    delivery: 'Nationwide dispatch with starter reagent disc packages available',
+    delivery: 'Delivered across Kenya with installation and training; delivery time confirmed with your quotation',
   },
 
   // ==========================================
@@ -493,7 +493,7 @@ export const PRODUCTS_CATALOG: Product[] = [
       { label: 'Operating System', value: 'Windows 10 with bi-directional LIS integration' },
     ],
     warranty: '1 Year Warranty + Medwise Installation, Deionized Water Rig Setup & Staff Training',
-    delivery: 'Nationwide Kenyan delivery and professional hospital commissioning',
+    delivery: 'Delivered across Kenya with installation and training; delivery time confirmed with your quotation',
   },
   {
     id: 'bioelab-as-160',
@@ -529,7 +529,7 @@ export const PRODUCTS_CATALOG: Product[] = [
       { label: 'Software', value: 'User-friendly interface with LIS connectivity and real-time QC charts' },
     ],
     warranty: '1 Year Warranty + Medwise Preventive Calibration & Technical Service',
-    delivery: 'Delivered and installed nationwide across healthcare facilities in Kenya',
+    delivery: 'Delivered across Kenya with installation and training; delivery time confirmed with your quotation',
   },
   {
     id: 'mindray-bs-240',
@@ -564,7 +564,7 @@ export const PRODUCTS_CATALOG: Product[] = [
       { label: 'Software & LIS', value: 'Advanced Windows software, bi-directional LIS integration (HL7)' },
     ],
     warranty: '1 Year Full Warranty + Medwise Calibration, RO System Advisory & Training',
-    delivery: 'Nationwide Kenya delivery and clinical commissioning by certified engineers',
+    delivery: 'Delivered across Kenya with installation and training; delivery time confirmed with your quotation',
   },
 
   // ==========================================
@@ -603,7 +603,7 @@ export const PRODUCTS_CATALOG: Product[] = [
       { label: 'Connectivity', value: 'LIS/HIS connection, USB, built-in thermal printer' },
     ],
     warranty: '1 Year Warranty + Medwise Operator Training & Cassette Supply Advisory',
-    delivery: 'Immediate dispatch nationwide across Kenya',
+    delivery: 'Delivered across Kenya with installation and training; delivery time confirmed with your quotation',
   },
   {
     id: 'anbio-fia-analyzer',
@@ -638,7 +638,7 @@ export const PRODUCTS_CATALOG: Product[] = [
       { label: 'Weight & Size', value: '256 mm × 220 mm × 130 mm | 2.1 kg' },
     ],
     warranty: '1 Year Warranty + Medwise Technical Support',
-    delivery: 'Available for immediate dispatch across Kenya',
+    delivery: 'Delivered across Kenya with installation and training; delivery time confirmed with your quotation',
   },
   {
     id: 'getein-1160',
@@ -674,7 +674,7 @@ export const PRODUCTS_CATALOG: Product[] = [
       { label: 'Dimensions & Weight', value: '299 mm (W) × 276 mm (D) × 152 mm (H) | 4.0 kg' },
     ],
     warranty: '1 Year Warranty + Medwise Installation & Staff Orientation',
-    delivery: 'Nationwide dispatch with technical onboarding across Kenya',
+    delivery: 'Delivered across Kenya with installation and training; delivery time confirmed with your quotation',
   },
 
   // ==========================================
@@ -713,7 +713,7 @@ export const PRODUCTS_CATALOG: Product[] = [
       { label: 'Frame & Build', value: 'Heavy cast-metal rigid stand with anti-fungus treated optics' },
     ],
     warranty: '1 Year Warranty + Medwise Optical Alignment & Lens Care Advisory',
-    delivery: 'In stock for immediate delivery in Kisumu, Nairobi, and countrywide',
+    delivery: 'Delivered across Kenya with installation and training; delivery time confirmed with your quotation',
   },
   {
     id: 'olympus-cx-21',
@@ -749,7 +749,7 @@ export const PRODUCTS_CATALOG: Product[] = [
       { label: 'Optics Protection', value: 'Anti-fungus treatment on all optical components for humid tropical climates' },
     ],
     warranty: '1 Year Warranty + Medwise Precision Calibration & Alignment Certificate',
-    delivery: 'Supplied across Kenya with complete dust cover and immersion oil kit',
+    delivery: 'Delivered across Kenya with installation and training; delivery time confirmed with your quotation',
   },
   {
     id: 'olympus-cx-23',
@@ -785,7 +785,7 @@ export const PRODUCTS_CATALOG: Product[] = [
       { label: 'Weight', value: 'Approximately 5.9 kg' },
     ],
     warranty: '1 Year Warranty + Medwise Technical Support & Certificate of Calibration',
-    delivery: 'Available for immediate dispatch across Kisumu, Nairobi, and all counties',
+    delivery: 'Delivered across Kenya with installation and training; delivery time confirmed with your quotation',
   },
 
   // ==========================================
@@ -824,7 +824,7 @@ export const PRODUCTS_CATALOG: Product[] = [
       { label: 'Power Supply', value: 'AC 220V ± 10%, 50/60 Hz' },
     ],
     warranty: '1 Year Warranty + Medwise Temperature Calibration Certification',
-    delivery: 'Nationwide delivery with engineer verification across Kenya',
+    delivery: 'Delivered across Kenya with installation and training; delivery time confirmed with your quotation',
   },
   {
     id: 'clinical-centrifuges',
@@ -859,7 +859,7 @@ export const PRODUCTS_CATALOG: Product[] = [
       { label: 'Power Supply', value: '220V 50Hz' },
     ],
     warranty: '1 Year Warranty + Medwise Tachometer Speed Calibration Certificate',
-    delivery: 'Fast dispatch from Kisumu HQ and Nairobi Field Hub',
+    delivery: 'Delivered across Kenya with installation and training; delivery time confirmed with your quotation',
   },
   {
     id: 'roller-mixer',
@@ -893,7 +893,7 @@ export const PRODUCTS_CATALOG: Product[] = [
       { label: 'Dimensions & Weight', value: '450 mm × 260 mm × 120 mm | 4.5 kg' },
     ],
     warranty: '1 Year Warranty + Medwise Technical Support',
-    delivery: 'Immediate dispatch nationwide across Kenya',
+    delivery: 'Delivered across Kenya with installation and training; delivery time confirmed with your quotation',
   },
   {
     id: 'vdrl-shaker',
@@ -925,7 +925,7 @@ export const PRODUCTS_CATALOG: Product[] = [
       { label: 'Weight & Power', value: 'Approx. 4.0 kg | AC 220V 50Hz' },
     ],
     warranty: '1 Year Warranty + Medwise Advisory',
-    delivery: 'In stock for countrywide dispatch in Kenya',
+    delivery: 'Delivered across Kenya with installation and training; delivery time confirmed with your quotation',
   },
   {
     id: 'hot-air-oven',
@@ -959,7 +959,7 @@ export const PRODUCTS_CATALOG: Product[] = [
       { label: 'Power', value: 'AC 220V 50Hz' },
     ],
     warranty: '1 Year Warranty + Medwise Heat Uniformity Calibration',
-    delivery: 'Nationwide dispatch and hospital installation across Kenya',
+    delivery: 'Delivered across Kenya with installation and training; delivery time confirmed with your quotation',
   },
   {
     id: 'laboratory-fridge',
@@ -994,7 +994,7 @@ export const PRODUCTS_CATALOG: Product[] = [
       { label: 'Shelving', value: 'Adjustable plastic-coated wire shelves with inventory label holders' },
     ],
     warranty: '1 Year Warranty + Medwise Cold Chain Temperature Mapping Certification',
-    delivery: 'Delivered and safely positioned anywhere in Kenya',
+    delivery: 'Delivered across Kenya with installation and training; delivery time confirmed with your quotation',
   },
   {
     id: 'micropipettes',
@@ -1027,7 +1027,7 @@ export const PRODUCTS_CATALOG: Product[] = [
       { label: 'Calibration Certificate', value: 'Individual gravimetric calibration certificate included' },
     ],
     warranty: '1 Year Warranty + Medwise Gravimetric Verification & Calibration Check',
-    delivery: 'In stock for immediate dispatch nationwide in Kenya',
+    delivery: 'Delivered across Kenya with installation and training; delivery time confirmed with your quotation',
   },
 ];
 

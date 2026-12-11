@@ -74,12 +74,12 @@ export default function Hero() {
           {/* Stadium Photo Container */}
           <div className="stadium-shape relative w-full h-[420px] sm:h-[500px] lg:h-[560px] bg-slate-100 shadow-[0_20px_50px_rgba(0,0,0,0.06)] border border-[hsl(var(--border))]">
             <Image
-              src="/images/services/pre-purchase-consulting.png"
-              alt="Medwise biomedical engineer performing clinical equipment advisory in Kenya"
+              src="/images/gallery/narok-2.jpeg"
+              alt="Laboratory staff training on a newly installed chemistry analyzer at a hospital in Narok"
               fill
               priority
               quality={90}
-              className="object-cover object-center"
+              className="object-cover object-[30%_center]"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-transparent pointer-events-none" />
           </div>
