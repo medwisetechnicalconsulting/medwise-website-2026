@@ -2,7 +2,8 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { ArrowLeft, CheckCircle2, MessageSquare, Phone, ShieldCheck, Truck } from 'lucide-react';
+import { Phone } from 'lucide-react';
+import ProductCard from '@/components/ProductCard';
 import {
   PRODUCTS_CATALOG,
   CATEGORIES_CONFIG,
@@ -104,168 +105,132 @@ export default async function ProductPage({ params }: PageProps) {
   ]);
 
   return (
-    <div className="bg-white min-h-screen pt-28 pb-20">
+    <>
       {/* Product markup is only valid with an offer, so priced-on-request items get breadcrumbs only. */}
       {product.price && (
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(productLd) }} />
       )}
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }} />
 
-      <div className="max-w-[1100px] mx-auto px-4 sm:px-8 space-y-12">
-        {/* Breadcrumb */}
-        <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 text-xs sm:text-sm text-[hsl(var(--muted-foreground))]">
-          <Link href="/products" className="inline-flex items-center gap-1.5 font-semibold text-[hsl(var(--primary))] hover:underline">
-            <ArrowLeft className="w-4 h-4" />
-            <span>All Products</span>
-          </Link>
-          <span>/</span>
-          <span>{categoryName}</span>
-        </nav>
+      <div className="bg-white pt-6 sm:pt-8 pb-16 sm:pb-20">
+        <div className="container-site">
+          <nav aria-label="Breadcrumb">
+            <ol className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-[hsl(var(--muted-foreground))]">
+              <li><Link href="/" className="hover:text-[hsl(var(--primary))] hover:underline underline-offset-4">Home</Link></li>
+              <li aria-hidden="true">/</li>
+              <li>
+                <Link href={`/products?category=${product.category}`} className="hover:text-[hsl(var(--primary))] hover:underline underline-offset-4">
+                  {categoryName}
+                </Link>
+              </li>
+              <li aria-hidden="true">/</li>
+              <li aria-current="page" className="text-[hsl(var(--foreground))]">{product.model}</li>
+            </ol>
+          </nav>
 
-        {/* Main: image + summary */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12 items-start">
-          <div className="relative flex items-center justify-center rounded-2xl border border-[hsl(var(--border))] bg-[hsl(var(--muted))] p-6 aspect-square">
-            {product.image ? (
-              <div className="relative h-full w-full">
+          <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-14 items-start">
+            <div className="relative flex aspect-square items-center justify-center rounded-lg border border-[hsl(var(--border))] bg-white p-8">
+              {product.image ? (
                 <Image
                   src={product.image}
                   alt={product.name}
                   fill
                   priority
-                  sizes="(max-width: 768px) 90vw, 520px"
-                  className="object-contain"
+                  sizes="(max-width: 768px) 90vw, 560px"
+                  className="object-contain p-8"
                 />
+              ) : (
+                <span className="text-sm font-semibold text-[hsl(var(--muted-foreground))]">{product.model}</span>
+              )}
+            </div>
+
+            <div>
+              <p className="text-[0.9375rem] text-[hsl(var(--muted-foreground))]">
+                {product.brand} · {product.subcategory}
+              </p>
+              <h1 className="mt-2 font-bold tracking-tight leading-tight text-3xl lg:text-4xl">{product.name}</h1>
+              <p className="mt-4 text-base sm:text-lg leading-relaxed text-[hsl(var(--muted-foreground))]">{product.tagline}</p>
+
+              <div className="mt-6 border-y border-[hsl(var(--border))] py-5">
+                <p className="text-sm text-[hsl(var(--muted-foreground))]">Price in Kenya</p>
+                <p className="mt-1 text-3xl font-bold tracking-tight">{product.priceFormatted}</p>
               </div>
-            ) : (
-              <span className="text-sm font-bold uppercase tracking-wider text-[hsl(var(--muted-foreground))]">
-                {product.model}
-              </span>
-            )}
-            {product.badge && <div className="absolute top-3 left-3 chip-label shadow-xs">{product.badge}</div>}
-          </div>
 
-          <div className="space-y-5">
-            <div className="flex flex-wrap items-center gap-2 text-xs font-semibold">
-              <span className="rounded-full bg-[hsl(var(--muted))] border border-[hsl(var(--border))] px-3 py-1">
-                {product.subcategory}
-              </span>
-              <span className="rounded-full border border-[hsl(var(--border))] px-3 py-1">{product.brand}</span>
-            </div>
+              {(product.warranty || product.delivery) && (
+                <dl className="mt-5 space-y-3 text-[0.9375rem]">
+                  {product.warranty && (
+                    <div>
+                      <dt className="font-semibold">Warranty</dt>
+                      <dd className="text-[hsl(var(--muted-foreground))]">{product.warranty}</dd>
+                    </div>
+                  )}
+                  {product.delivery && (
+                    <div>
+                      <dt className="font-semibold">Delivery</dt>
+                      <dd className="text-[hsl(var(--muted-foreground))]">{product.delivery}</dd>
+                    </div>
+                  )}
+                </dl>
+              )}
 
-            <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-[hsl(var(--foreground))] leading-tight">
-              {product.name}
-            </h1>
-            <p className="text-base text-[hsl(var(--muted-foreground))] leading-relaxed">{product.tagline}</p>
-
-            <div className="rounded-xl border border-[hsl(var(--border))] bg-slate-50 px-5 py-4">
-              <div className="text-xs font-semibold uppercase tracking-wider text-[hsl(var(--muted-foreground))]">
-                Price in Kenya
+              <div className="mt-7 flex flex-col sm:flex-row md:flex-col xl:flex-row gap-3">
+                <a href={whatsAppUrl} target="_blank" rel="noopener noreferrer" className="btn-whatsapp flex-1">
+                  Ask for a quote on WhatsApp
+                </a>
+                <a href={`tel:${SITE_CONFIG.telephone}`} className="btn-pill-secondary flex-1">
+                  <Phone className="h-4 w-4" aria-hidden="true" />
+                  Call {SITE_CONFIG.telephone}
+                </a>
               </div>
-              <div className="mt-1 text-2xl font-extrabold text-[hsl(var(--foreground))]">{product.priceFormatted}</div>
-              <div className="mt-1 text-xs text-[hsl(var(--muted-foreground))]">Model: {product.model}</div>
-            </div>
-
-            {(product.warranty || product.delivery) && (
-              <ul className="space-y-2 text-sm text-[hsl(var(--foreground))]">
-                {product.warranty && (
-                  <li className="flex items-start gap-2.5">
-                    <ShieldCheck className="w-4 h-4 mt-0.5 shrink-0 text-[hsl(var(--primary))]" />
-                    <span>{product.warranty}</span>
-                  </li>
-                )}
-                {product.delivery && (
-                  <li className="flex items-start gap-2.5">
-                    <Truck className="w-4 h-4 mt-0.5 shrink-0 text-[hsl(var(--primary))]" />
-                    <span>{product.delivery}</span>
-                  </li>
-                )}
-              </ul>
-            )}
-
-            <div className="flex flex-col sm:flex-row gap-3 pt-2">
-              <a
-                href={whatsAppUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-pill-primary flex-1 py-3 text-sm font-semibold bg-emerald-600 hover:bg-emerald-700"
-              >
-                <MessageSquare className="w-4 h-4 fill-white" />
-                <span>Ask for a quote on WhatsApp</span>
-              </a>
-              <a href={`tel:${SITE_CONFIG.telephone}`} className="btn-pill-secondary flex-1 py-3 text-sm font-semibold">
-                <Phone className="w-4 h-4" />
-                <span>Call {SITE_CONFIG.telephone}</span>
-              </a>
             </div>
           </div>
-        </div>
 
-        {/* Description + highlights */}
-        <section className="grid grid-cols-1 lg:grid-cols-3 gap-8 border-t border-[hsl(var(--border))] pt-10">
-          <div className="lg:col-span-2 space-y-4">
-            <h2 className="text-xl sm:text-2xl font-bold text-[hsl(var(--foreground))]">About the {product.model}</h2>
-            <p className="text-sm sm:text-base text-[hsl(var(--muted-foreground))] leading-relaxed">{product.description}</p>
-          </div>
-          {product.highlights.length > 0 && (
-            <div className="space-y-3">
-              <h2 className="text-lg font-bold text-[hsl(var(--foreground))]">Key features</h2>
-              <ul className="space-y-2.5">
-                {product.highlights.map((highlight) => (
-                  <li key={highlight} className="flex items-start gap-2.5 text-sm text-[hsl(var(--foreground))]">
-                    <CheckCircle2 className="w-4 h-4 mt-0.5 shrink-0 text-[hsl(var(--primary))]" />
-                    <span>{highlight}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
-        </section>
+          <div className="mt-14 sm:mt-16 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 border-t border-[hsl(var(--border))] pt-10 sm:pt-12">
+            <section className="lg:col-span-7">
+              <h2 className="font-bold tracking-tight text-2xl sm:text-[1.75rem]">About the {product.model}</h2>
+              <p className="mt-4 text-base sm:text-[1.0625rem] leading-relaxed text-[hsl(var(--muted-foreground))]">{product.description}</p>
+              {product.highlights.length > 0 && (
+                <>
+                  <h3 className="mt-8 font-semibold text-lg">Key features</h3>
+                  <ul className="mt-3 space-y-2.5">
+                    {product.highlights.map((h) => (
+                      <li key={h} className="flex items-start gap-3">
+                        <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[hsl(var(--primary))]" aria-hidden="true" />
+                        <span>{h}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              )}
+            </section>
 
-        {/* Specifications */}
-        {product.specs.length > 0 && (
-          <section className="space-y-4">
-            <h2 className="text-xl sm:text-2xl font-bold text-[hsl(var(--foreground))]">
-              {product.model} specifications
-            </h2>
-            <div className="overflow-hidden rounded-xl border border-[hsl(var(--border))]">
-              <table className="w-full text-left text-sm">
-                <tbody>
+            {product.specs.length > 0 && (
+              <section className="lg:col-span-5">
+                <h2 className="font-bold tracking-tight text-2xl sm:text-[1.75rem]">{product.model} specifications</h2>
+                <dl className="mt-4 divide-y divide-[hsl(var(--border))] border-y border-[hsl(var(--border))] text-[0.9375rem]">
                   {product.specs.map((spec) => (
-                    <tr key={spec.label} className="border-b border-[hsl(var(--border))] last:border-0">
-                      <th scope="row" className="w-2/5 bg-slate-50 px-4 py-3 font-semibold text-[hsl(var(--foreground))]">
-                        {spec.label}
-                      </th>
-                      <td className="px-4 py-3 text-[hsl(var(--muted-foreground))]">{spec.value}</td>
-                    </tr>
+                    <div key={spec.label} className="grid grid-cols-1 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-x-4 gap-y-1 py-3">
+                      <dt className="font-semibold">{spec.label}</dt>
+                      <dd className="text-[hsl(var(--muted-foreground))] break-words">{spec.value}</dd>
+                    </div>
                   ))}
-                </tbody>
-              </table>
-            </div>
-          </section>
-        )}
+                </dl>
+              </section>
+            )}
+          </div>
 
-        {/* Related products */}
-        {related.length > 0 && (
-          <section className="space-y-4 border-t border-[hsl(var(--border))] pt-10">
-            <h2 className="text-xl sm:text-2xl font-bold text-[hsl(var(--foreground))]">Other {categoryName.toLowerCase()}</h2>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-              {related.map((other) => (
-                <Link
-                  key={other.id}
-                  href={getProductPath(other.id)}
-                  className="group rounded-xl border border-[hsl(var(--border))] p-4 hover:shadow-md transition-shadow"
-                >
-                  <div className="text-xs font-semibold text-[hsl(var(--muted-foreground))]">{other.brand}</div>
-                  <div className="mt-1 font-bold text-[hsl(var(--foreground))] group-hover:text-[hsl(var(--primary))] leading-snug">
-                    {other.name}
-                  </div>
-                  <div className="mt-2 text-sm font-semibold text-[hsl(var(--foreground))]">{other.priceFormatted}</div>
-                </Link>
-              ))}
-            </div>
-          </section>
-        )}
+          {related.length > 0 && (
+            <section className="mt-16 border-t border-[hsl(var(--border))] pt-10 sm:pt-12">
+              <h2 className="font-bold tracking-tight text-2xl sm:text-[1.75rem]">Other {categoryName.toLowerCase()}</h2>
+              <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                {related.map((other) => (
+                  <ProductCard key={other.id} product={other} />
+                ))}
+              </div>
+            </section>
+          )}
+        </div>
       </div>
-    </div>
+    </>
   );
 }

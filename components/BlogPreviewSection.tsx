@@ -1,7 +1,6 @@
 import Link from 'next/link';
 import { getAllPosts } from '@/lib/mdx';
-import { ArrowRight } from 'lucide-react';
-import AnimatedBlogCards from './AnimatedBlogCards';
+import BlogCards from './BlogCards';
 
 export default function BlogPreviewSection() {
   // Featured posts (front matter "featured: true") first, then the newest.
@@ -13,31 +12,23 @@ export default function BlogPreviewSection() {
   }
 
   return (
-    <section className="py-20 sm:py-24 bg-white border-t border-[hsl(var(--border))] px-4 sm:px-8 md:px-[72px]">
-      <div className="max-w-[1200px] mx-auto">
-        
-        {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
-          <div>
-            <h2 className="font-extrabold text-[clamp(2rem,3vw,2.8rem)] tracking-[-0.025em] text-[hsl(var(--foreground))]">
+    <section className="bg-[hsl(var(--muted))] py-16 sm:py-20 lg:py-24">
+      <div className="container-site">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 sm:mb-12">
+          <div className="max-w-2xl">
+            <h2 className="font-bold tracking-tight leading-tight text-3xl sm:text-4xl">
               Guides from our engineers
             </h2>
-            <p className="font-light text-base text-[hsl(var(--muted-foreground))] mt-2 max-w-xl leading-relaxed">
+            <p className="mt-4 text-base sm:text-lg leading-relaxed text-[hsl(var(--muted-foreground))]">
               Buying guides, price lists and maintenance advice for clinics and labs in Kenya.
             </p>
           </div>
-
-          <Link
-            href="/blog"
-            className="btn-pill-secondary h-11 px-7 text-sm font-semibold shrink-0"
-          >
-            <span>All guides &rarr;</span>
+          <Link href="/blog" className="btn-pill-secondary self-start md:self-auto">
+            All guides
           </Link>
         </div>
 
-        {/* 3 Posts Grid */}
-        <AnimatedBlogCards posts={posts} />
-
+        <BlogCards posts={posts} />
       </div>
     </section>
   );

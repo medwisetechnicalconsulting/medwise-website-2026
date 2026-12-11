@@ -1,8 +1,7 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
-import Link from 'next/link';
 import { redirect } from 'next/navigation';
-import { ArrowLeft, CheckCircle2, MessageSquare } from 'lucide-react';
+import PageHeader from './PageHeader';
 import { getDepartment, getDepartmentHref } from '@/lib/departments';
 import { SITE_CONFIG, getBreadcrumbSchema, getCatalogListSchema } from '@/lib/seo/schema';
 
@@ -51,81 +50,73 @@ export default function DepartmentCatalogPage({ slug }: { slug: string }) {
   ]);
 
   return (
-    <div className="bg-white min-h-screen pt-28 pb-20">
+    <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(listLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }} />
 
-      <div className="max-w-[1200px] mx-auto px-4 sm:px-8 space-y-10">
-        <Link href="/products" className="inline-flex items-center gap-2 text-sm font-semibold text-[hsl(var(--primary))] hover:underline">
-          <ArrowLeft className="w-4 h-4" />
-          <span>All Products</span>
-        </Link>
+      <PageHeader
+        crumbs={[{ name: 'Home', href: '/' }, { name: 'Products', href: '/products' }, { name: department.name }]}
+        title={department.title}
+        intro={department.intro}
+      />
 
-        <header className="space-y-3 max-w-3xl">
-          <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[hsl(var(--foreground))]">
-            {department.title}
-          </h1>
-          <p className="text-base text-[hsl(var(--muted-foreground))] leading-relaxed">{department.intro}</p>
-        </header>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <section className="bg-white py-10 sm:py-14">
+        <div className="container-site grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {department.products.map((product) => (
             <article
               key={product.id}
               id={product.id}
-              className="flex flex-col justify-between rounded-2xl border border-[hsl(var(--border))] bg-white p-5 shadow-2xs scroll-mt-28"
+              className="flex flex-col rounded-lg border border-[hsl(var(--border))] bg-white scroll-mt-28"
             >
-              <div className="space-y-3">
-                <div className="relative flex h-48 items-center justify-center overflow-hidden rounded-xl border border-[hsl(var(--border))] bg-[hsl(var(--muted))] p-4">
-                  <div className="relative h-full w-full">
-                    <Image
-                      src={product.image}
-                      alt={product.name}
-                      fill
-                      sizes="(max-width: 768px) 90vw, (max-width: 1200px) 45vw, 360px"
-                      className="object-contain"
-                    />
-                  </div>
-                  {product.badge && <div className="absolute top-2.5 left-2.5 chip-label shadow-xs">{product.badge}</div>}
-                </div>
-                <h2 className="text-base font-bold leading-snug text-[hsl(var(--foreground))]">{product.name}</h2>
-                <p className="text-xs text-[hsl(var(--muted-foreground))] leading-relaxed">{product.tagline}</p>
-                <div className="text-lg font-extrabold text-[hsl(var(--foreground))]">{product.priceFormatted}</div>
-                <ul className="space-y-1.5 border-t border-[hsl(var(--border))] pt-3">
-                  {product.highlights.slice(0, 4).map((highlight) => (
-                    <li key={highlight} className="flex items-start gap-2 text-xs text-[hsl(var(--foreground))]">
-                      <CheckCircle2 className="w-3.5 h-3.5 mt-0.5 shrink-0 text-[hsl(var(--primary))]" />
-                      <span>{highlight}</span>
+              <div className="relative aspect-[4/3] border-b border-[hsl(var(--border))]">
+                <Image
+                  src={product.image}
+                  alt={product.name}
+                  fill
+                  sizes="(max-width: 640px) 90vw, (max-width: 1024px) 45vw, 360px"
+                  className="object-contain p-6"
+                />
+              </div>
+              <div className="flex flex-1 flex-col p-5">
+                <h2 className="font-semibold text-lg leading-snug">{product.name}</h2>
+                <p className="mt-2 text-[0.9375rem] leading-relaxed text-[hsl(var(--muted-foreground))]">{product.tagline}</p>
+                <p className="mt-4 text-xl font-bold tracking-tight">{product.priceFormatted}</p>
+                <ul className="mt-4 space-y-1.5 border-t border-[hsl(var(--border))] pt-4 text-sm">
+                  {product.highlights.slice(0, 4).map((h) => (
+                    <li key={h} className="flex items-start gap-2.5">
+                      <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[hsl(var(--primary))]" aria-hidden="true" />
+                      <span>{h}</span>
                     </li>
                   ))}
                 </ul>
                 {product.keySpecs.length > 0 && (
-                  <dl className="grid grid-cols-2 gap-x-3 gap-y-1 text-xs">
+                  <dl className="mt-4 divide-y divide-[hsl(var(--border))] border-t border-[hsl(var(--border))] text-sm">
                     {product.keySpecs.map((spec) => (
-                      <div key={spec.label} className="contents">
-                        <dt className="font-semibold text-[hsl(var(--foreground))]">{spec.label}</dt>
+                      <div key={spec.label} className="grid grid-cols-2 gap-3 py-2">
+                        <dt className="font-semibold">{spec.label}</dt>
                         <dd className="text-[hsl(var(--muted-foreground))]">{spec.value}</dd>
                       </div>
                     ))}
                   </dl>
                 )}
-                <p className="text-xs text-[hsl(var(--muted-foreground))]">
+                <p className="mt-3 text-sm text-[hsl(var(--muted-foreground))]">
                   {product.warranty} · {product.deliveryTime}
                 </p>
+                <div className="mt-auto pt-5">
+                  <a
+                    href={department.whatsAppUrl(product)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-whatsapp w-full"
+                  >
+                    Ask for a quote on WhatsApp
+                  </a>
+                </div>
               </div>
-              <a
-                href={department.whatsAppUrl(product)}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-pill-primary mt-4 w-full py-2.5 text-xs font-semibold bg-emerald-600 hover:bg-emerald-700"
-              >
-                <MessageSquare className="w-3.5 h-3.5 fill-white" />
-                <span>Ask for a quote on WhatsApp</span>
-              </a>
             </article>
           ))}
         </div>
-      </div>
-    </div>
+      </section>
+    </>
   );
 }

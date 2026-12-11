@@ -1,8 +1,4 @@
-'use client';
-
 import Image from 'next/image';
-import { Heart, Activity } from 'lucide-react';
-import { useState } from 'react';
 
 interface MedwiseLogoProps {
   variant?: 'light' | 'dark';
@@ -10,65 +6,37 @@ interface MedwiseLogoProps {
   showText?: boolean;
 }
 
+const SIZES = {
+  sm: { px: 36, img: 'h-9 w-9', name: 'text-base', sub: 'text-xs' },
+  md: { px: 48, img: 'h-10 w-10 lg:h-12 lg:w-12', name: 'text-[1.0625rem] lg:text-lg', sub: 'text-xs lg:text-[0.8125rem]' },
+  lg: { px: 64, img: 'h-16 w-16', name: 'text-xl', sub: 'text-sm' },
+};
+
+// The round logo mark plus the company name set in the site font,
+// so the name stays readable at header size.
 export default function MedwiseLogo({ variant = 'light', size = 'md', showText = true }: MedwiseLogoProps) {
-  const [imageError, setImageError] = useState(false);
-
-  const dimensionMap = {
-    sm: {
-      width: 140,
-      height: 40,
-      className: 'h-9 w-auto object-contain',
-      iconSize: 'h-8 w-8',
-    },
-    md: {
-      width: 260,
-      height: 75,
-      className: 'h-11 sm:h-12 md:h-16 lg:h-20 w-auto object-contain',
-      iconSize: 'h-12 w-12',
-    },
-    lg: {
-      width: 320,
-      height: 96,
-      className: 'h-14 sm:h-16 md:h-22 lg:h-26 w-auto object-contain',
-      iconSize: 'h-16 w-16',
-    },
-  };
-
-  const currentSize = dimensionMap[size];
-
+  const s = SIZES[size];
+  const dark = variant === 'dark';
   return (
-    <div className="flex items-center gap-3 group select-none">
-      {!imageError ? (
-        <div className="relative flex items-center">
-          <Image
-            src="/images/medwise-logo.png"
-            alt="Medwise Technical Consulting Logo"
-            width={currentSize.width}
-            height={currentSize.height}
-            priority
-            onError={() => setImageError(true)}
-            className={`${currentSize.className} group-hover:scale-105 transition-transform duration-200`}
-          />
-        </div>
-      ) : (
-        /* Fallback Medwise Official Heart & ECG Pulse Icon */
-        <div className="flex items-center gap-3">
-          <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-blue-50 border border-blue-200 text-blue-700 shadow-xs group-hover:scale-105 transition-transform relative">
-            <Heart className="h-7 w-7 text-red-600 fill-red-600 stroke-white stroke-2" />
-            <Activity className="h-4.5 w-4.5 text-white absolute inset-0 m-auto stroke-[2.5]" />
-          </div>
-          {showText && (
-            <div className="flex flex-col">
-              <span className={`text-xl md:text-2xl font-extrabold tracking-tight leading-tight ${variant === 'dark' ? 'text-white' : 'text-slate-900'}`}>
-                MEDWISE<span className="text-red-600">.</span>
-              </span>
-              <span className={`text-[10px] md:text-xs font-bold tracking-widest uppercase ${variant === 'dark' ? 'text-blue-200' : 'text-slate-500'}`}>
-                Technical Consulting
-              </span>
-            </div>
-          )}
-        </div>
+    <span className="flex items-center gap-2.5">
+      <Image
+        src="/images/medwise-logo.png"
+        alt={showText ? '' : 'Medwise Technical Consulting'}
+        width={s.px * 2}
+        height={s.px * 2}
+        priority
+        className={`${s.img} shrink-0 rounded-full object-contain`}
+      />
+      {showText && (
+        <span className="flex flex-col leading-none">
+          <span className={`${s.name} font-bold tracking-tight ${dark ? 'text-white' : 'text-[hsl(var(--foreground))]'}`}>
+            Medwise
+          </span>
+          <span className={`${s.sub} mt-1 font-medium ${dark ? 'text-white/70' : 'text-[hsl(var(--muted-foreground))]'}`}>
+            Technical Consulting
+          </span>
+        </span>
       )}
-    </div>
+    </span>
   );
 }

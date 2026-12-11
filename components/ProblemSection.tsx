@@ -1,87 +1,57 @@
-'use client';
-
-import { CheckCircle } from 'lucide-react';
+const MISTAKES = [
+  {
+    title: 'Buying equipment that does not fit the workload',
+    description:
+      'Facilities often overspend on branded devices with features they rarely use, or buy under-powered machines pushed by single-brand distributors without a workload assessment.',
+    fix: 'We audit your daily test volume, space and power stability before specifying any model.',
+  },
+  {
+    title: 'Unexpected reagent and maintenance bills',
+    description:
+      'Buying an analyzer without checking local reagent supply, closed-system consumables or the calibration schedule leads to long downtime and a higher cost per test.',
+    fix: 'We work out a realistic 3-year cost of ownership across competing open and closed platforms.',
+  },
+  {
+    title: 'Machines left idle because nobody was trained',
+    description:
+      'Diagnostic equipment often sits unused because it was delivered in a crate with no operator training, no SOPs and no local technician.',
+    fix: 'Every unit we commission includes staff training, SOP documentation and a calibration report.',
+  },
+];
 
 export default function ProblemSection() {
-  const problems = [
-    {
-      title: 'Budget Spent on Incompatible Equipment',
-      category: 'SELECTION MISMATCH',
-      description:
-        'Healthcare facilities often overspend on high-priced branded devices with complex features they rarely use, or purchase under-powered machinery push-sold by single-brand distributors without clinical workload assessment.',
-      prevention: 'Medwise audits your daily test volume, space, and power stability before specifying any model.',
-    },
-    {
-      title: 'Unexpected Reagent & Maintenance Bills',
-      category: 'COST OF OWNERSHIP',
-      description:
-        'Purchasing analyzers without verifying local reagent supply chains, proprietary closed-system consumables, or annual calibration schedules leads to long downtime and a higher cost per test.',
-      prevention: 'We calculate realistic 3-year Total Cost of Ownership (TCO) across competing open/closed platforms.',
-    },
-    {
-      title: 'Idle Machinery Without Operator Training',
-      category: 'OPERATIONAL DOWNTIME',
-      description:
-        'Valuable diagnostic machinery frequently sits unused in clinic storerooms because vendors deliver crates without hands-on clinical operator training, SOP setup, or prompt local technician support.',
-      prevention: 'Every unit we commission includes certified staff training, SOP documentation, and verified calibration reports.',
-    },
-  ];
-
   return (
-    <section className="py-20 sm:py-24 bg-[hsl(var(--muted))] border-b border-[hsl(var(--border))] px-4 sm:px-8 md:px-[72px]">
-      <div className="max-w-[1200px] mx-auto">
-        
-        {/* Section Header */}
-        <div className="max-w-2xl mb-12">
-          <h2 className="font-extrabold text-[clamp(2rem,3vw,2.8rem)] tracking-[-0.025em] text-[hsl(var(--foreground))]">
+    <section className="bg-[hsl(var(--muted))] py-16 sm:py-20 lg:py-24">
+      <div className="container-site grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14">
+        <div className="lg:col-span-4">
+          <h2 className="font-bold tracking-tight leading-tight text-3xl sm:text-4xl">
             Three mistakes we see often
           </h2>
-          <p className="font-light text-base text-[hsl(var(--muted-foreground))] mt-3 leading-relaxed">
-            Distributors usually recommend what they stock. We look at the workload your lab actually runs, whether parts are available locally, and what each test will cost you to run.
+          <p className="mt-4 text-base sm:text-lg leading-relaxed text-[hsl(var(--muted-foreground))]">
+            Distributors usually recommend what they stock. We look at the workload your lab actually
+            runs, whether parts are available locally, and what each test will cost you to run.
           </p>
         </div>
 
-        {/* 3 Problem Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {problems.map((prob, index) => (
-            <div
-              key={index}
-              className="flex flex-col justify-between rounded-2xl bg-white border border-[hsl(var(--border))] overflow-hidden shadow-2xs hover:shadow-[0_16px_48px_rgba(0,0,0,0.08)] hover:-translate-y-1 transition-all duration-200"
-            >
+        <ol className="lg:col-span-8 divide-y divide-[hsl(var(--border))] border-y border-[hsl(var(--border))]">
+          {MISTAKES.map((m, i) => (
+            <li key={m.title} className="py-7 sm:py-8 grid grid-cols-1 sm:grid-cols-[3rem_1fr] gap-x-4 gap-y-2">
+              <span className="text-2xl font-bold text-[hsl(var(--primary))] leading-none" aria-hidden="true">
+                {i + 1}
+              </span>
               <div>
-                {/* Card Content */}
-                <div className="p-6">
-                  <span className="chip-label bg-amber-50 text-amber-900 inline-block mb-4">
-                    {prob.category}
-                  </span>
-                  <span className="font-mono text-xs font-semibold text-[hsl(var(--muted-foreground))] block mb-1">
-                    Pitfall 0{index + 1}
-                  </span>
-
-                  <h3 className="font-bold text-base text-[hsl(var(--foreground))] mb-2 leading-snug">
-                    {prob.title}
-                  </h3>
-
-                  <p className="font-light text-sm text-[hsl(var(--muted-foreground))] leading-[1.65]">
-                    {prob.description}
-                  </p>
-                </div>
+                <h3 className="font-semibold text-lg sm:text-xl leading-snug">{m.title}</h3>
+                <p className="mt-2 text-[0.9375rem] leading-relaxed text-[hsl(var(--muted-foreground))]">
+                  {m.description}
+                </p>
+                <p className="mt-3 text-[0.9375rem] leading-relaxed">
+                  <span className="font-semibold">What we do instead: </span>
+                  {m.fix}
+                </p>
               </div>
-
-              {/* Medwise Protection Footer */}
-              <div className="p-5 bg-[hsl(var(--muted))] border-t border-[hsl(var(--border))] mt-auto">
-                <div className="flex items-start gap-2.5">
-                  <CheckCircle className="w-4 h-4 text-[hsl(var(--success))] shrink-0 mt-0.5" />
-                  <p className="font-light text-xs text-[hsl(var(--foreground))] leading-relaxed">
-                    <strong className="font-semibold text-[hsl(var(--foreground))]">Medwise Protection: </strong>
-                    {prob.prevention}
-                  </p>
-                </div>
-              </div>
-            </div>
+            </li>
           ))}
-        </div>
-
+        </ol>
       </div>
     </section>
   );

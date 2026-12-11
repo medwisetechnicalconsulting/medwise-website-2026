@@ -1,67 +1,55 @@
-'use client';
-
 import Image from 'next/image';
 
 const AREAS = [
-  'Kisumu (HQ)',
+  'Kisumu (head office)',
   'Nairobi Metropolitan',
-  'Eldoret & Uasin Gishu',
-  'Nakuru & Rift Valley',
-  'Sagana & Kirinyaga',
+  'Eldoret and Uasin Gishu',
+  'Nakuru and Rift Valley',
+  'Sagana and Kirinyaga',
   'Kakamega',
   'Siaya',
   'Homa Bay',
   'Kisii',
   'Bungoma',
   'Kericho',
-  'Nyeri & Central Kenya',
+  'Nyeri and Central Kenya',
   'Machakos',
-  'Mombasa & Coast',
-  'Busia & Western',
+  'Mombasa and Coast',
+  'Busia and Western',
   'Vihiga',
-  'Embu & Eastern',
-  'Nationwide Emergency Dispatch',
+  'Embu and Eastern',
 ];
 
 export default function ServiceAreasSection() {
   return (
-    <section className="bg-[hsl(var(--muted))] py-20 px-4 sm:px-8 md:px-[72px]">
-      <div className="max-w-[1200px] mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-        
-        {/* LEFT: Copy & Tag Cloud */}
+    <section className="bg-[hsl(var(--muted))] py-16 sm:py-20 lg:py-24">
+      <div className="container-site grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
         <div>
-          <h2 className="font-extrabold text-2xl sm:text-3xl tracking-[-0.02em] text-[hsl(var(--foreground))]">
-            Where we work
-          </h2>
-
-          <p className="font-light text-base text-[hsl(var(--muted-foreground))] mt-3 leading-relaxed">
-            Don&apos;t see your county or medical facility listed? Contact us — our biomedical engineers routinely travel nationwide to commission, calibrate, and service hospital and clinic equipment.
+          <h2 className="font-bold tracking-tight leading-tight text-3xl sm:text-4xl">Where we work</h2>
+          <p className="mt-4 text-base sm:text-lg leading-relaxed text-[hsl(var(--muted-foreground))]">
+            Our engineers are based in Kisumu and Nairobi and travel across Kenya to install, calibrate
+            and service equipment. If your county is not listed, contact us anyway.
           </p>
 
-          {/* Tag Cloud */}
-          <div className="mt-7 flex flex-wrap gap-2">
-            {AREAS.map((area, idx) => (
-              <span
-                key={idx}
-                className="bg-white border border-[hsl(var(--border))] rounded-full px-4 py-1.5 font-normal text-sm text-[hsl(var(--muted-foreground))] hover:border-[hsl(var(--primary))] hover:text-[hsl(var(--primary))] transition-colors cursor-pointer shadow-2xs select-none"
-              >
-                {area}
-              </span>
+          <ul className="mt-8 grid grid-cols-2 sm:grid-cols-3 gap-x-6 gap-y-2.5 text-[0.9375rem]">
+            {AREAS.map((area) => (
+              <li key={area} className="flex items-start gap-2">
+                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[hsl(var(--primary))]" aria-hidden="true" />
+                <span>{area}</span>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
 
-        {/* RIGHT: Photo */}
-        <div className="relative rounded-2xl overflow-hidden aspect-[4/3] w-full border border-[hsl(var(--border))] shadow-[0_12px_40px_rgba(0,0,0,0.06)] bg-slate-100">
+        <div className="relative aspect-[4/3] w-full overflow-hidden rounded-lg bg-slate-100">
           <Image
             src="/images/gallery/narok-1.jpeg"
-            alt="Urit CA-200 automated biochemistry and laboratory equipment installed by Medwise engineers in Kenya"
+            alt="URIT CA-200 chemistry analyzer and computer installed by Medwise engineers in Narok"
             fill
-            sizes="(max-width: 768px) 100vw, 50vw"
-            className="object-cover object-center"
+            sizes="(max-width: 1024px) 100vw, 50vw"
+            className="object-cover"
           />
         </div>
-
       </div>
     </section>
   );

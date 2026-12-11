@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { Plus_Jakarta_Sans } from 'next/font/google';
+import { IBM_Plex_Sans } from 'next/font/google';
 import Script from 'next/script';
 import './globals.css';
 import Navbar from '@/components/Navbar';
@@ -9,10 +9,10 @@ import { SITE_CONFIG, getMedicalBusinessSchema } from '@/lib/seo/schema';
 
 const GA_ID = 'G-0Y1TFWLNSE';
 
-const plusJakartaSans = Plus_Jakarta_Sans({
+const plexSans = IBM_Plex_Sans({
   subsets: ['latin'],
-  variable: '--font-jakarta',
-  weight: ['300', '400', '500', '600', '700', '800'],
+  variable: '--font-plex',
+  weight: ['400', '500', '600', '700'],
   display: 'swap',
 });
 
@@ -106,7 +106,7 @@ export default function RootLayout({
   const jsonLd = getMedicalBusinessSchema();
 
   return (
-    <html lang="en" className={`${plusJakartaSans.variable} scroll-smooth`}>
+    <html lang="en" className={`${plexSans.variable} scroll-smooth`}>
       {/* Fonts are self-hosted by next/font, and the verification tag and icons
           come from `metadata` above, so nothing is added to <head> by hand. */}
       <body className="min-h-screen bg-white font-sans text-[hsl(var(--foreground))] antialiased flex flex-col justify-between selection:bg-[hsl(var(--primary))] selection:text-white relative">
