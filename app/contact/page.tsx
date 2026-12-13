@@ -81,8 +81,6 @@ export default function ContactPage() {
                   <dt className="font-semibold">Phone</dt>
                   <dd className="mt-1 text-[0.9375rem]">
                     <a href={`tel:${SITE_CONFIG.telephone}`} className="inline-block py-2.5 hover:text-[hsl(var(--primary))]">+254 117 233 522</a>
-                    <span className="text-[hsl(var(--muted-foreground))]"> or </span>
-                    <a href={`tel:${SITE_CONFIG.altTelephone}`} className="inline-block py-2.5 hover:text-[hsl(var(--primary))]">+254 711 233 522</a>
                   </dd>
                 </div>
               </div>
