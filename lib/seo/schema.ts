@@ -2,7 +2,7 @@ export const SITE_CONFIG = {
   name: 'Medwise Technical Consulting',
   tagline: 'Independent Medical Equipment Consulting, Sourcing & Technical Support in Kenya',
   description:
-    'Proactive technical support, independent medical equipment advisory, sourcing, installation, training, calibration, and maintenance for healthcare facilities across Kisumu, Nairobi, and Kenya.',
+    'Proactive technical support, independent medical equipment advisory, sourcing, installation, training, calibration, and maintenance for healthcare facilities across Kenya.',
   url: process.env.NEXT_PUBLIC_SITE_URL || 'https://www.medwisetechnicalconsulting.co.ke',
   ogImage: '/images/medwise-og.jpg',
   telephone: '+254117233522',

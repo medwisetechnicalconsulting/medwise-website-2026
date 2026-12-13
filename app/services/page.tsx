@@ -71,7 +71,7 @@ export default function ServicesPage() {
             <div>
               <dt className="font-semibold text-lg">Practising engineers</dt>
               <dd className="mt-2 text-[0.9375rem] leading-relaxed text-[hsl(var(--muted-foreground))]">
-                Field-experienced biomedical staff based in Kisumu and Nairobi.
+                Field-experienced biomedical staff based in Kisumu and Nairobi, working across Kenya.
               </dd>
             </div>
             <div>

@@ -181,7 +181,7 @@ export const SERVICES_DATA: Record<string, ServiceItem> = {
     image: '/images/services/medical-equipment-repair.jpg',
     imageAlt: 'Biomedical technician performing fault diagnosis and circuit board repair on medical equipment',
     iconName: 'Activity',
-    intro: 'When medical equipment fails, rapid diagnosis and competent technical repair are crucial. Medwise Technical Consulting provides remote triage and field breakdown service across Kisumu, Nairobi, and nationwide across Kenya.',
+    intro: 'When medical equipment fails, rapid diagnosis and competent technical repair are crucial. Medwise Technical Consulting provides remote triage and field breakdown service across Kenya.',
     sections: [
       {
         heading: 'Systematic Fault Diagnosis',

@@ -5,16 +5,16 @@ import PageHeader from '@/components/PageHeader';
 import FinalCtaSection from '@/components/FinalCtaSection';
 
 export const metadata: Metadata = {
-  title: 'About Us: Biomedical Engineers in Kisumu & Nairobi',
+  title: 'About Us: Biomedical Engineers Working Across Kenya',
   description:
-    'Learn about Medwise Technical Consulting in Kisumu and Nairobi, our biomedical engineering team, and our mission to provide independent medical device advice and maintenance across Kenya.',
+    'Learn about Medwise Technical Consulting, our biomedical engineering team based in Kisumu and Nairobi, and our mission to provide independent medical device advice and maintenance across Kenya.',
   alternates: {
     canonical: '/about',
   },
   openGraph: {
     title: 'About Medwise Technical Consulting: Independent Biomedical Engineering Kenya',
     description:
-      'Biomedical engineering firm dedicated to independent medical device advisory, calibration, and equipment maintenance in Kisumu and Nairobi.',
+      'Biomedical engineering firm dedicated to independent medical device advisory, calibration, and equipment maintenance for healthcare facilities across Kenya.',
     url: `${SITE_CONFIG.url}/about`,
     siteName: SITE_CONFIG.name,
     images: [
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'About Medwise Technical Consulting: Independent Biomedical Engineering Kenya',
     description:
-      'Biomedical engineering firm dedicated to independent medical device advisory, calibration, and equipment maintenance in Kisumu and Nairobi.',
+      'Biomedical engineering firm dedicated to independent medical device advisory, calibration, and equipment maintenance for healthcare facilities across Kenya.',
   },
 };
 

@@ -13,7 +13,7 @@ export default function Hero() {
     <section className="bg-white border-b border-[hsl(var(--border))]">
       <div className="container-site grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center py-12 sm:py-16 lg:py-20">
         <div className="lg:col-span-6">
-          <p className="eyebrow">Independent biomedical engineers in Kisumu and Nairobi</p>
+          <p className="eyebrow">Independent biomedical engineers working across Kenya</p>
 
           <h1 className="mt-4 font-bold tracking-tight leading-[1.08] text-[2.25rem] sm:text-5xl lg:text-[3.5rem]">
             Medical equipment for Kenyan hospitals and clinics
