@@ -101,6 +101,7 @@ export default async function ProductPage({ params }: PageProps) {
   const breadcrumbLd = getBreadcrumbSchema([
     { name: 'Home', url: '/' },
     { name: 'Products', url: '/products' },
+    { name: 'Laboratory equipment', url: '/products/laboratory-equipment' },
     { name: product.name, url: path },
   ]);
 
@@ -119,7 +120,7 @@ export default async function ProductPage({ params }: PageProps) {
               <li><Link href="/" className="hover:text-[hsl(var(--primary))] hover:underline underline-offset-4">Home</Link></li>
               <li aria-hidden="true">/</li>
               <li>
-                <Link href={`/products?category=${product.category}`} className="hover:text-[hsl(var(--primary))] hover:underline underline-offset-4">
+                <Link href={`/products/laboratory-equipment?category=${product.category}`} className="hover:text-[hsl(var(--primary))] hover:underline underline-offset-4">
                   {categoryName}
                 </Link>
               </li>

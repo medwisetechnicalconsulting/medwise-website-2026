@@ -25,6 +25,6 @@ export function getMaternityWhatsAppUrl(
 ): string {
   const phone = SITE_CONFIG.whatsappNumber;
   const baseUrl = options?.customBaseUrl || SITE_CONFIG.url;
-  const text = `Hello Medwise Technical Consulting, I am inquiring about ${product.name} (${product.priceFormatted}). Please share availability, specifications, and delivery details: ${baseUrl}/products/maternity#${product.id}`;
+  const text = `Hello Medwise Technical Consulting, I am inquiring about ${product.name} (${product.priceFormatted}). Please share availability, specifications, and delivery details: ${baseUrl}/products/maternal-newborn#${product.id}`;
   return `https://wa.me/${phone}?text=${encodeURIComponent(text)}`;
 }

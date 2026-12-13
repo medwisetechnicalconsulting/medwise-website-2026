@@ -6,13 +6,9 @@ import { usePathname } from 'next/navigation';
 import { Phone, Menu, X, ChevronDown } from 'lucide-react';
 import { SITE_CONFIG } from '@/lib/seo/schema';
 import MedwiseLogo from './MedwiseLogo';
+import type { CategoryGroupLinks } from '@/lib/categories';
 
-const PRODUCT_LINKS = [
-  { href: '/products', title: 'Laboratory equipment', note: 'Hematology, chemistry, immunoassay and microscopes' },
-  { href: '/products/consumables', title: 'Consumables and reagents', note: 'Vacutainers, rapid test kits and stains' },
-  { href: '/products/others', title: 'Department equipment', note: 'Dental, theatre, maternity, ICU and wards' },
-  { href: '/products/spare-parts', title: 'Spare parts and accessories', note: 'Valves, pumps, probes, gaskets and stands' },
-];
+type ExtraLink = { href: string; name: string; note: string };
 
 const MAIN_LINKS = [
   { href: '/services', label: 'Services' },
@@ -21,7 +17,17 @@ const MAIN_LINKS = [
   { href: '/contact', label: 'Contact' },
 ];
 
-export default function Navbar() {
+const menuLinkClass =
+  '-mx-2 block rounded-md px-2 py-1.5 text-[0.9375rem] font-medium hover:bg-[hsl(var(--muted))] hover:text-[hsl(var(--primary))]';
+
+// The layout passes the live product categories in, so the catalogues stay on the server.
+export default function Navbar({
+  productGroups,
+  extraLinks,
+}: {
+  productGroups: CategoryGroupLinks[];
+  extraLinks: ExtraLink[];
+}) {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [productsOpen, setProductsOpen] = useState(false);
@@ -56,18 +62,22 @@ export default function Navbar() {
       isActive(href) ? 'text-[hsl(var(--primary))]' : 'text-[hsl(var(--foreground))]'
     }`;
 
+  // One column per category group, plus one for setups and spare parts.
+  const columns = productGroups.length + 1;
+
   return (
     <header className="sticky top-0 z-50 w-full bg-white/95 border-b border-[hsl(var(--border))] supports-[backdrop-filter]:bg-white/90">
-      <div className="container-site flex h-16 lg:h-[72px] items-center justify-between gap-6">
+      <div className="container-site relative flex h-16 lg:h-[72px] items-center justify-between gap-6">
         <Link href="/" aria-label="Medwise Technical Consulting, home" className="shrink-0">
           <MedwiseLogo variant="light" size="md" />
         </Link>
 
         {/* Desktop navigation (1024px and up) */}
-        <nav aria-label="Main" className="hidden lg:flex items-center gap-8">
+        <nav aria-label="Main" className="hidden lg:flex self-stretch items-center gap-8">
+          {/* Spans the full header height so the pointer can reach the menu below without closing it. */}
           <div
             ref={productsRef}
-            className="relative"
+            className="flex h-full items-center"
             onMouseEnter={() => setProductsOpen(true)}
             onMouseLeave={() => setProductsOpen(false)}
           >
@@ -83,17 +93,48 @@ export default function Navbar() {
             </button>
 
             {productsOpen && (
-              <div id="products-menu" className="absolute left-0 top-full pt-2 z-50">
-                <ul className="w-[22rem] rounded-lg border border-[hsl(var(--border))] bg-white p-2 shadow-lg">
-                  {PRODUCT_LINKS.map((p) => (
-                    <li key={p.href}>
-                      <Link href={p.href} className="block rounded-md px-3 py-2.5 hover:bg-[hsl(var(--muted))]">
-                        <span className="block text-[0.9375rem] font-semibold text-[hsl(var(--foreground))]">{p.title}</span>
-                        <span className="block text-sm text-[hsl(var(--muted-foreground))]">{p.note}</span>
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
+              <div id="products-menu" className="absolute inset-x-10 top-full z-50">
+                <div
+                  className="rounded-b-lg border border-t-0 border-[hsl(var(--border))] bg-white p-6 shadow-lg"
+                  style={{ maxWidth: `${columns * 16}rem` }}
+                >
+                  <div className="grid gap-8" style={{ gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))` }}>
+                    {productGroups.map((group) => (
+                      <div key={group.id}>
+                        <p className="text-sm font-semibold text-[hsl(var(--muted-foreground))]">{group.name}</p>
+                        <ul className="mt-2 space-y-0.5">
+                          {group.categories.map((c) => (
+                            <li key={c.href}>
+                              <Link href={c.href} className={menuLinkClass}>
+                                {c.name}
+                              </Link>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    ))}
+                    <div>
+                      <p className="text-sm font-semibold text-[hsl(var(--muted-foreground))]">Setups and parts</p>
+                      <ul className="mt-2 space-y-0.5">
+                        {extraLinks.map((l) => (
+                          <li key={l.href}>
+                            <Link href={l.href} className={menuLinkClass}>
+                              {l.name}
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+                  <div className="mt-5 border-t border-[hsl(var(--border))] pt-4">
+                    <Link
+                      href="/products"
+                      className="text-[0.9375rem] font-semibold text-[hsl(var(--primary))] underline-offset-4 hover:underline"
+                    >
+                      All product categories
+                    </Link>
+                  </div>
+                </div>
               </div>
             )}
           </div>
@@ -148,16 +189,39 @@ export default function Navbar() {
         >
           <div className="container-site py-4">
             <p className="pt-2 pb-1 text-sm font-semibold text-[hsl(var(--muted-foreground))]">Products</p>
-            <ul className="border-b border-[hsl(var(--border))] pb-3">
-              {PRODUCT_LINKS.map((p) => (
-                <li key={p.href}>
-                  <Link href={p.href} className="block py-2.5">
-                    <span className="block font-medium">{p.title}</span>
-                    <span className="block text-sm text-[hsl(var(--muted-foreground))]">{p.note}</span>
-                  </Link>
-                </li>
+            <div className="border-b border-[hsl(var(--border))] pb-3">
+              {productGroups.map((group) => (
+                <div key={group.id} className="pt-2">
+                  <p className="text-sm text-[hsl(var(--muted-foreground))]">{group.name}</p>
+                  <ul>
+                    {group.categories.map((c) => (
+                      <li key={c.href}>
+                        <Link href={c.href} className="block py-2.5 font-medium">
+                          {c.name}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               ))}
-            </ul>
+              <div className="pt-2">
+                <p className="text-sm text-[hsl(var(--muted-foreground))]">Setups and parts</p>
+                <ul>
+                  {extraLinks.map((l) => (
+                    <li key={l.href}>
+                      <Link href={l.href} className="block py-2.5 font-medium">
+                        {l.name}
+                      </Link>
+                    </li>
+                  ))}
+                  <li>
+                    <Link href="/products" className="block py-2.5 font-semibold text-[hsl(var(--primary))]">
+                      All product categories
+                    </Link>
+                  </li>
+                </ul>
+              </div>
+            </div>
             <ul className="py-2">
               {MAIN_LINKS.map((l) => (
                 <li key={l.href}>

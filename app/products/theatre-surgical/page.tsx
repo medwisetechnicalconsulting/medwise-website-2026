@@ -1,7 +1,7 @@
 import DepartmentCatalogPage, { getDepartmentMetadata } from '@/components/DepartmentCatalogPage';
 
-export const metadata = getDepartmentMetadata('theater-and-icu');
+export const metadata = getDepartmentMetadata('theatre-surgical');
 
 export default function Page() {
-  return <DepartmentCatalogPage slug="theater-and-icu" />;
+  return <DepartmentCatalogPage slug="theatre-surgical" />;
 }
