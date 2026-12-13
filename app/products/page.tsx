@@ -8,7 +8,7 @@ import { SITE_CONFIG, getBreadcrumbSchema } from '@/lib/seo/schema';
 import { PRODUCT_EXTRA_LINKS, getCategoryGroups } from '@/lib/categories';
 
 const description =
-  'Medical and laboratory equipment in Kenya by category, with prices in KSh. Supplied, installed and serviced by our biomedical engineers in Kisumu and Nairobi.';
+  'Medical and laboratory equipment in Kenya by category, with prices in KSh. Supplied, installed and serviced by our biomedical engineers, who work across Kenya.';
 
 export const metadata: Metadata = {
   title: 'Medical Equipment & Supplies in Kenya by Category',

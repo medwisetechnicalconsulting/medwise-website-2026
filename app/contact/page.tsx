@@ -5,7 +5,7 @@ import { SITE_CONFIG, getBreadcrumbSchema } from '@/lib/seo/schema';
 import ContactForm from '@/components/ContactForm';
 
 export const metadata: Metadata = {
-  title: 'Contact Us: Kisumu & Nairobi',
+  title: 'Contact Us: Serving Healthcare Facilities Across Kenya',
   description:
     'Get in touch with Medwise Technical Consulting on Kisumu Kakamega Road, Kisumu, Kenya for medical device pre-purchase consulting, routine repairs, and calibration services.',
   alternates: {
