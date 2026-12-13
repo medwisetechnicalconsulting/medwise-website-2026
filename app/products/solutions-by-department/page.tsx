@@ -4,7 +4,6 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { Search, X } from 'lucide-react';
 import PageHeader from '@/components/PageHeader';
-import { getLiveDepartments } from '@/lib/departments';
 
 interface DepartmentCard {
   id: string;
@@ -77,7 +76,6 @@ const DEPARTMENTS: DepartmentCard[] = [
 ];
 
 export default function SolutionsByDepartmentPage() {
-  const liveSlugs = new Set(getLiveDepartments().map((d) => d.slug));
   const [searchQuery, setSearchQuery] = useState('');
 
   const filtered = DEPARTMENTS.filter(
@@ -145,11 +143,9 @@ export default function SolutionsByDepartmentPage() {
                       <p className="mt-0.5 text-lg font-bold tracking-tight">{dept.estimatedPrice}</p>
                     </div>
                     <div className="flex flex-wrap items-center gap-3">
-                      {liveSlugs.has(dept.slug) && (
-                        <Link href={`/products/${dept.slug}`} className="btn-pill-secondary">
-                          View products
-                        </Link>
-                      )}
+                      <Link href={`/products/${dept.slug}`} className="btn-pill-secondary">
+                        View equipment
+                      </Link>
                       <Link href="/contact" className="btn-pill-primary">
                         Request a quote
                       </Link>

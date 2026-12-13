@@ -5,7 +5,7 @@ import matter from 'gray-matter';
 import { SITE_CONFIG } from '@/lib/seo/schema';
 import { SERVICES_DATA } from '@/lib/services-data';
 import { PRODUCTS_CATALOG, getProductPath } from '@/lib/products';
-import { getLiveCategories } from '@/lib/categories';
+import { CATALOG_CATEGORIES } from '@/lib/categories';
 
 type ChangeFrequency = NonNullable<MetadataRoute.Sitemap[number]['changeFrequency']>;
 
@@ -48,8 +48,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.7,
   }));
 
-  // Category pages are only listed once they have products.
-  const categoryRoutes: MetadataRoute.Sitemap = getLiveCategories().map((category) => ({
+  // Category pages (/products/<slug>)
+  const categoryRoutes: MetadataRoute.Sitemap = CATALOG_CATEGORIES.map((category) => ({
     url: `${baseUrl}/products/${category.slug}`,
     lastModified: now,
     changeFrequency: 'weekly',
