@@ -20,13 +20,17 @@ export interface FacilityProject {
   equipment: string;
   service: string;
   category: string;
-  dateRange: string;
+  /** Visit date; left out when not known. */
+  dateRange?: string;
   description: string;
   photos: GalleryPhoto[];
 }
 
+const INITIAL_PROJECTS = 6;
+
 export default function GallerySection() {
   const [activeCategory, setActiveCategory] = useState<string>('all');
+  const [showAll, setShowAll] = useState(false);
   const [selectedFacility, setSelectedFacility] = useState<FacilityProject | null>(null);
   const [activePhotoIndex, setActivePhotoIndex] = useState<number>(0);
 
@@ -35,7 +39,181 @@ export default function GallerySection() {
   const touchEndX = useRef<number | null>(null);
 
   const facilityProjects: FacilityProject[] = [
-    // 1. Narok County Referral Hospital
+    // Chiga Sub-County Hospital
+    {
+      id: 'chiga',
+      facility: 'Chiga Sub-County Hospital',
+      location: 'Kisumu County, Kenya',
+      equipment: 'Zybio EXC 200 Chemistry Analyzer, Olympus CX23 Microscope & Dental Chair',
+      service: 'Consultation, Installation & User Training',
+      category: 'installation training',
+      description:
+        'Consultation on the equipment choice, then installation of the laboratory and dental equipment, user training and a walkthrough with the hospital team.',
+      photos: [
+        {
+          id: 'chiga-1',
+          image: '/images/gallery/chiga-1.jpeg',
+          title: 'Chiga Sub-County Hospital',
+          caption: 'Chiga Sub-County Hospital, County Government of Kisumu.',
+          alt: 'Chiga Sub-County Hospital maternity wing building in Kisumu County',
+        },
+        {
+          id: 'chiga-2',
+          image: '/images/gallery/chiga-2.jpeg',
+          title: 'Pre-Purchase Consultation',
+          caption: 'Consultation with the hospital team on the Zybio EXC 200 before installation.',
+          alt: 'Medwise engineer presenting the Zybio EXC 200 chemistry analyzer during a consultation for Chiga Sub-County Hospital',
+        },
+        {
+          id: 'chiga-3',
+          image: '/images/gallery/chiga-3.jpeg',
+          title: 'Chemistry Analyzer User Training',
+          caption: 'Hands-on training on the Zybio EXC 200 in the immunology and chemistry laboratory.',
+          alt: 'Laboratory staff training on the Zybio EXC 200 chemistry analyzer at Chiga Sub-County Hospital',
+        },
+        {
+          id: 'chiga-4',
+          image: '/images/gallery/chiga-4.jpeg',
+          title: 'Microscope Setup & Walkthrough',
+          caption: 'Olympus CX23 microscope set up and checked with the laboratory team.',
+          alt: 'Laboratory technologist using the Olympus CX23 microscope at Chiga Sub-County Hospital',
+        },
+        {
+          id: 'chiga-5',
+          image: '/images/gallery/chiga-5.jpeg',
+          title: 'Dental Chair Installation',
+          caption: 'Dental chair unit installed with its handpieces, operating light and monitor.',
+          alt: 'Newly installed dental chair unit at Chiga Sub-County Hospital',
+        },
+      ],
+    },
+
+    // St. Josephine Mara Hospital
+    {
+      id: 'josephine',
+      facility: 'St. Josephine Mara Hospital',
+      location: 'Kenya',
+      equipment: 'Hematology, Chemistry & Immunoassay Analyzers',
+      service: 'Routine Service & Spare Parts Replacement',
+      category: 'maintenance',
+      description:
+        'Routine servicing of several laboratory analyzers, with worn spare parts replaced and each machine checked before handover.',
+      photos: [
+        {
+          id: 'josephine-1',
+          image: '/images/gallery/josephine-1.jpeg',
+          title: 'St. Josephine Mara Hospital',
+          caption: 'St. Josephine Mara Hospital entrance and laboratory wing.',
+          alt: 'St. Josephine Mara Hospital entrance',
+        },
+        {
+          id: 'josephine-2',
+          image: '/images/gallery/josephine-2.jpeg',
+          title: 'Haematology Bench After Service',
+          caption: 'Mindray BC-10 hematology analyzer and Finecare immunoassay analyzer back in use after servicing.',
+          alt: 'Mindray BC-10 and Finecare analyzers in the haematology laboratory at St. Josephine Mara Hospital',
+        },
+        {
+          id: 'josephine-3',
+          image: '/images/gallery/josephine-3.jpeg',
+          title: 'Fluidics Inspection',
+          caption: 'Valves, tubing and the sampling assembly inspected and cleaned inside the analyzer.',
+          alt: 'Inside view of a hematology analyzer fluidics system during routine service',
+        },
+        {
+          id: 'josephine-4',
+          image: '/images/gallery/josephine-4.jpeg',
+          title: 'Spare Parts Replacement',
+          caption: 'Worn pump tube replaced with a new part.',
+          alt: 'Worn analyzer pump tube next to its replacement during service at St. Josephine Mara Hospital',
+        },
+        {
+          id: 'josephine-5',
+          image: '/images/gallery/josephine-5.jpeg',
+          title: 'Board Cleaning',
+          caption: 'Dust cleared from the circuit boards and optical assembly during the service.',
+          alt: 'Engineer cleaning analyzer circuit boards with an air blower',
+        },
+        {
+          id: 'josephine-6',
+          image: '/images/gallery/josephine-6.jpeg',
+          title: 'Post-Service Check',
+          caption: 'Mindray BC-10 tested after the service before handing it back to the laboratory.',
+          alt: 'Mindray BC-10 hematology analyzer running a check after service at St. Josephine Mara Hospital',
+        },
+        {
+          id: 'josephine-7',
+          image: '/images/gallery/josephine-7.jpeg',
+          title: 'Chemistry Analyzer Walkthrough',
+          caption: 'Walkthrough of the Zybio EXC 200 with the laboratory and hospital team.',
+          alt: 'Engineer walking hospital staff through the Zybio EXC 200 chemistry analyzer',
+        },
+      ],
+    },
+
+    // Naromoru
+    {
+      id: 'naromoru',
+      facility: 'Naromoru',
+      location: 'Nyeri County, Kenya',
+      equipment: 'Bioelab Hematology Analyzer, Icubio iChem-535, Centrifuge & Microscope',
+      service: 'Installation & User Training',
+      category: 'installation training',
+      description:
+        'Installation of a complete laboratory bench and user training for the laboratory staff.',
+      photos: [
+        {
+          id: 'naromoru-1',
+          image: '/images/gallery/naromoru-1.jpeg',
+          title: 'Laboratory Bench Installation',
+          caption: 'Bioelab hematology analyzer, Icubio iChem-535 chemistry analyzer, centrifuge and microscope installed.',
+          alt: 'Laboratory bench with Bioelab hematology analyzer and Icubio iChem-535 installed in Naromoru',
+        },
+        {
+          id: 'naromoru-2',
+          image: '/images/gallery/naromoru-2.jpeg',
+          title: 'Completed Laboratory Setup',
+          caption: 'The finished laboratory, ready for user training.',
+          alt: 'Completed laboratory setup with microscope, centrifuge and analyzers in Naromoru',
+        },
+      ],
+    },
+
+    // Wayside Medical and Dental Clinic
+    {
+      id: 'wayside',
+      facility: 'Wayside Medical and Dental Clinic',
+      location: 'Kenya',
+      equipment: 'Bioelab EC 30 Hematology & Finecare Immunoassay Analyzers',
+      service: 'Installation & User Training',
+      category: 'installation training',
+      description: 'Installation of laboratory analyzers and hands-on user training for the clinic laboratory.',
+      photos: [
+        {
+          id: 'wayside-1',
+          image: '/images/gallery/wayside-1.jpeg',
+          title: 'Wayside Medical and Dental Clinic',
+          caption: 'Wayside Medical and Dental Clinic, offering outpatient, laboratory and dental services.',
+          alt: 'Wayside Medical and Dental Clinic building front',
+        },
+        {
+          id: 'wayside-2',
+          image: '/images/gallery/wayside-2.jpeg',
+          title: 'Analyzer Installation',
+          caption: 'Bioelab EC 30 hematology analyzer and Finecare immunoassay analyzer installed in the laboratory.',
+          alt: 'Bioelab EC 30 hematology analyzer and Finecare analyzer installed at Wayside Medical and Dental Clinic',
+        },
+        {
+          id: 'wayside-3',
+          image: '/images/gallery/wayside-3.jpeg',
+          title: 'User Training',
+          caption: 'Hands-on training with the laboratory technologist on daily operation.',
+          alt: 'Medwise engineer training a laboratory technologist at Wayside Medical and Dental Clinic',
+        },
+      ],
+    },
+
+    // Narok County Referral Hospital
     {
       id: 'narok',
       facility: 'Narok County Referral Hospital',
@@ -259,6 +437,8 @@ export default function GallerySection() {
   const filteredFacilities = activeCategory === 'all'
     ? facilityProjects
     : facilityProjects.filter((p) => p.category.includes(activeCategory));
+  // Show the most recent projects first; the rest open with "Show all".
+  const visibleFacilities = showAll ? filteredFacilities : filteredFacilities.slice(0, INITIAL_PROJECTS);
 
   const handleNextPhoto = useCallback(() => {
     if (!selectedFacility) return;
@@ -373,7 +553,7 @@ export default function GallerySection() {
         </div>
 
         <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {filteredFacilities.map((facility) => (
+          {visibleFacilities.map((facility) => (
             <button
               key={facility.id}
               type="button"
@@ -410,6 +590,19 @@ export default function GallerySection() {
             </button>
           ))}
         </div>
+
+        {filteredFacilities.length > INITIAL_PROJECTS && (
+          <div className="mt-8 flex justify-center">
+            <button
+              type="button"
+              onClick={() => setShowAll((s) => !s)}
+              aria-expanded={showAll}
+              className="btn-pill-secondary cursor-pointer"
+            >
+              {showAll ? 'Show fewer projects' : `Show all ${filteredFacilities.length} projects`}
+            </button>
+          </div>
+        )}
       </div>
 
       {/* Photo viewer */}
@@ -429,7 +622,8 @@ export default function GallerySection() {
               <div className="min-w-0">
                 <h3 className="font-semibold text-base sm:text-lg leading-snug">{selectedFacility.facility}</h3>
                 <p className="mt-0.5 text-sm text-[hsl(var(--muted-foreground))]">
-                  {selectedFacility.location} · {selectedFacility.dateRange}
+                  {selectedFacility.location}
+                  {selectedFacility.dateRange && ` · ${selectedFacility.dateRange}`}
                 </p>
               </div>
               <button
