@@ -1,10 +1,9 @@
-import type { Product, ProductCategoryConfig, ImageCredit } from '@/lib/products';
+import type { Product, ProductCategoryConfig } from '@/lib/products';
 
 // Orthopaedics, physiotherapy and home care catalogue.
 // Prices in KSh per piece, or per pair where the name says so. Specifications are typical for each type of item;
 // the exact model, sizes and ratings are confirmed with each quotation.
-// Photos are representative, licensed from Wikimedia Commons and Pexels
-// (credits below); items without a suitable photo show a plain tile.
+// Photos supplied by Medwise, one per product in /images/products/orthopaedics-home-care.
 
 export const ORTHO_CATEGORIES_CONFIG: ProductCategoryConfig[] = [
   {
@@ -32,7 +31,7 @@ export const ORTHO_CATEGORIES_CONFIG: ProductCategoryConfig[] = [
     id: 'physiotherapy',
     name: 'Physiotherapy',
     shortName: 'Physiotherapy',
-    description: 'TENS machines, massage beds, massagers and therapeutic weights.',
+    description: 'TENS machines, massage beds, massagers, ankle weights and dumbbells.',
     iconName: 'Activity',
   },
   {
@@ -52,37 +51,7 @@ export const ORTHO_CATEGORIES_CONFIG: ProductCategoryConfig[] = [
 ];
 
 const DELIVERY = 'Delivered across Kenya; delivery time confirmed with your quotation';
-const IMG = '/images/products/orthopaedics';
-
-const commons = (author: string, license: string, file: string): ImageCredit => ({
-  author,
-  license,
-  source: `https://commons.wikimedia.org/wiki/File:${file}`,
-});
-const pexels = (author: string, path: string): ImageCredit => ({
-  author,
-  license: 'Pexels licence',
-  source: `https://www.pexels.com/photo/${path}/`,
-});
-
-const CREDITS = {
-  wheelchair: commons('Arnold C (Buchanan-Hermit)', 'CC BY 2.0', 'Blue_folding_lightweight_wheelchair.jpg'),
-  commode: commons('SuSanA Secretariat', 'CC BY 2.0', 'Portable_commode_chair_(Pakistan)_(5601381776).jpg'),
-  powerChair: commons('Stephen B Calvert', 'CC BY-SA 3.0', 'Pride_Jazzy_Select_power_chair_001.JPG'),
-  forearmCrutches: commons('Jessica Fisher', 'CC BY-SA 4.0', 'Forearm_Crutches.jpg'),
-  axillaryCrutches: commons('Jessica Fisher', 'CC BY-SA 4.0', 'Axillary_Crutches.jpg'),
-  bedpan: commons('Michaelwalk', 'Public domain', 'Image-Oval-steel.jpg'),
-  whiteCane: commons('Sarah Chester', 'CC BY 3.0', 'Long_cane.jpg'),
-  quadCane: commons('Asanagi', 'CC0', 'Four-legged_crutches_2012-02-05.JPG'),
-  castSaw: commons('Merzperson', 'Public domain', 'Cast_off.JPG'),
-  ankle: commons('zyang', 'CC BY 3.0', 'Ankle_brace.jpg'),
-  sling: commons('reivax', 'CC BY-SA 2.0', 'Arm_sling.jpg'),
-  stockings: commons('Lentpjuve', 'CC BY-SA 4.0', 'Knee-high_and_thigh-high_anti-embolism_compression_stockings.jpg'),
-  weights: commons('Tiia Monto', 'CC BY-SA 4.0', 'Ankle_weights.png'),
-  tens: pexels('Cansu Hangül', 'physical-therapy-with-electrical-stimulation-30483052'),
-  massageBed: pexels('Pexels contributor', 'massage-table-in-the-room-6628473'),
-  massager: pexels('Pexels contributor', 'a-person-using-a-massager-5327474'),
-};
+const IMG = '/images/products/orthopaedics-home-care';
 
 export const ORTHO_CATALOG: Product[] = [
   // Wheelchairs
@@ -94,9 +63,8 @@ export const ORTHO_CATALOG: Product[] = [
     subcategory: 'Manual wheelchair',
     price: 10000,
     priceFormatted: 'KSh 10,000',
-    tagline: 'Everyday folding wheelchair for wards, outpatient departments and home use.',
     image: `${IMG}/standard-wheelchair.webp`,
-    imageCredit: CREDITS.wheelchair,
+    tagline: 'Everyday folding wheelchair for wards, outpatient departments and home use.',
     description:
       'A standard self-propelled wheelchair with a folding steel frame, large rear wheels with push rims and swivel front castors. It folds flat for storage and transport, which makes it the usual choice for hospital wards, outpatient departments and patients going home after discharge.',
     highlights: [
@@ -122,9 +90,8 @@ export const ORTHO_CATALOG: Product[] = [
     subcategory: 'Toileting aid',
     price: 6000,
     priceFormatted: 'KSh 6,000',
-    tagline: 'Bedside toilet chair with a removable pail for patients who cannot reach the toilet.',
     image: `${IMG}/commode-chair.webp`,
-    imageCredit: CREDITS.commode,
+    tagline: 'Bedside toilet chair with a removable pail for patients who cannot reach the toilet.',
     description:
       'A commode chair is a frame chair with a toilet seat and a removable pail, placed beside the bed for patients with limited mobility. It is used on wards, in nursing homes and at home, and some models can also stand over an ordinary toilet as a raised seat with armrests.',
     highlights: [
@@ -150,6 +117,7 @@ export const ORTHO_CATALOG: Product[] = [
     subcategory: 'Manual wheelchair',
     price: 16000,
     priceFormatted: 'KSh 16,000',
+    image: `${IMG}/detachable-wheelchair.webp`,
     tagline: 'Folding wheelchair whose armrests and footrests come off for easy side transfers.',
     description:
       'This wheelchair has armrests and footrests that lift off or swing away, so a patient can slide sideways onto a bed, toilet or car seat without being lifted over the side. It suits patients who transfer often and carers who work alone, and it folds smaller for transport with the parts removed.',
@@ -176,6 +144,7 @@ export const ORTHO_CATALOG: Product[] = [
     subcategory: 'Manual wheelchair',
     price: 23000,
     priceFormatted: 'KSh 23,000',
+    image: `${IMG}/reclining-wheelchair-with-commode.webp`,
     tagline: 'High-back wheelchair that reclines, with elevating leg rests, for patients who cannot sit upright for long.',
     description:
       'A reclining wheelchair, also called an inclining wheelchair, has a high backrest that tilts back and leg rests that lift. It lets patients with weak trunk control, low blood pressure or leg swelling rest in a semi-lying position, and is used for frail, elderly and post-operative patients.',
@@ -202,6 +171,7 @@ export const ORTHO_CATALOG: Product[] = [
     subcategory: 'Commode wheelchair',
     price: 16000,
     priceFormatted: 'KSh 16,000',
+    image: `${IMG}/standard-wheelchair-with-commode.webp`,
     tagline: 'Wheelchair with a built-in toilet seat and pail, for moving and toileting in one chair.',
     description:
       'A standard wheelchair with a commode opening in the seat and a removable pail underneath. A cushion covers the opening when the chair is used for moving around. It saves transfers between a wheelchair and a commode, which helps patients with limited mobility and the people caring for them.',
@@ -228,6 +198,7 @@ export const ORTHO_CATALOG: Product[] = [
     subcategory: 'Commode wheelchair',
     price: 23000,
     priceFormatted: 'KSh 23,000',
+    image: `${IMG}/reclining-wheelchair-with-commode.webp`,
     tagline: 'Reclining high-back wheelchair with a commode seat, for patients who need both.',
     description:
       'This chair combines a reclining high backrest and elevating leg rests with a commode seat and removable pail. It is used for bedridden or very frail patients who need to recline and to use the toilet without being moved to another chair.',
@@ -254,9 +225,8 @@ export const ORTHO_CATALOG: Product[] = [
     subcategory: 'Powered wheelchair',
     price: 120000,
     priceFormatted: 'KSh 120,000',
-    tagline: 'Battery-powered wheelchair driven by a joystick, for users who cannot self-propel.',
     image: `${IMG}/electric-wheelchair.webp`,
-    imageCredit: CREDITS.powerChair,
+    tagline: 'Battery-powered wheelchair driven by a joystick, for users who cannot self-propel.',
     description:
       'An electric wheelchair is driven by motors and a rechargeable battery and steered with a joystick on the armrest. It gives independent movement to people who do not have the arm strength to push a manual chair. Many models fold or come apart for transport, and the brakes engage when the joystick is released.',
     highlights: [
@@ -284,9 +254,8 @@ export const ORTHO_CATALOG: Product[] = [
     subcategory: 'Crutches',
     price: 2000,
     priceFormatted: 'KSh 2,000',
-    tagline: 'Height-adjustable forearm crutches with arm cuffs, for short or long-term use.',
     image: `${IMG}/elbow-crutches.webp`,
-    imageCredit: CREDITS.forearmCrutches,
+    tagline: 'Height-adjustable forearm crutches with arm cuffs, for short or long-term use.',
     description:
       'Elbow crutches, also called forearm crutches, take weight through the hands, with a cuff around the forearm to keep the crutch in place. They allow a more natural walking pattern than armpit crutches and avoid pressure under the arm, so they are often preferred for longer-term use.',
     highlights: [
@@ -312,9 +281,8 @@ export const ORTHO_CATALOG: Product[] = [
     subcategory: 'Crutches',
     price: 2000,
     priceFormatted: 'KSh 2,000',
-    tagline: 'Classic underarm crutches for short-term use after a leg injury or operation.',
     image: `${IMG}/armpit-crutches.webp`,
-    imageCredit: CREDITS.axillaryCrutches,
+    tagline: 'Classic underarm crutches for short-term use after a leg injury or operation.',
     description:
       'Armpit crutches, or axillary crutches, rest against the side of the chest below the armpit and are held at a hand grip. They give more support than elbow crutches and are easy to learn, which makes them the usual choice after a fracture, sprain or leg operation. The weight should be taken through the hands, not the armpits.',
     highlights: [
@@ -340,9 +308,8 @@ export const ORTHO_CATALOG: Product[] = [
     subcategory: 'Toileting aid',
     price: 3000,
     priceFormatted: 'KSh 3,000',
+    image: `${IMG}/stainless-steel-bedpan.webp`,
     tagline: 'Durable metal bedpan for bedridden patients, easy to clean and sterilise.',
-    image: `${IMG}/bedpan-stainless-steel.webp`,
-    imageCredit: CREDITS.bedpan,
     description:
       'A stainless steel bedpan lets a patient who cannot leave the bed pass urine or stool lying down. Steel withstands repeated washing, disinfection and autoclaving, which is why it is common on hospital wards, while the smooth finish makes it easy to keep clean.',
     highlights: [
@@ -366,6 +333,7 @@ export const ORTHO_CATALOG: Product[] = [
     subcategory: 'Toileting aid',
     price: 1500,
     priceFormatted: 'KSh 1,500',
+    image: `${IMG}/plastic-bedpan.webp`,
     tagline: 'Lightweight bedpan that feels warmer to sit on, for home and ward use.',
     description:
       'A plastic bedpan does the same job as a steel one but is lighter and does not feel cold against the skin, which many patients find more comfortable. It suits home care and wards where bedpans are washed and disinfected rather than autoclaved.',
@@ -390,6 +358,7 @@ export const ORTHO_CATALOG: Product[] = [
     subcategory: 'Walking stick',
     price: 2000,
     priceFormatted: 'KSh 2,000',
+    image: `${IMG}/foldable-walking-stick.webp`,
     tagline: 'Adjustable walking stick that folds into sections to carry in a bag.',
     description:
       'A folding walking stick gives support and balance on one side and folds into sections held by an internal cord, so it fits in a handbag or car. It is useful for people who need a stick only some of the time, such as on long walks or uneven ground.',
@@ -417,9 +386,8 @@ export const ORTHO_CATALOG: Product[] = [
     subcategory: 'Electrotherapy',
     price: 8000,
     priceFormatted: 'KSh 8,000',
-    tagline: 'Electrical nerve stimulator with skin electrodes, used in physiotherapy for pain relief.',
     image: `${IMG}/tens-machine.webp`,
-    imageCredit: CREDITS.tens,
+    tagline: 'Electrical nerve stimulator with skin electrodes, used in physiotherapy for pain relief.',
     description:
       'A TENS (transcutaneous electrical nerve stimulation) machine sends small electrical pulses through self-adhesive pads on the skin. Physiotherapists use it to help manage pain from muscles, joints and nerves, and small units can be used at home after a physiotherapist shows the patient how.',
     highlights: [
@@ -446,9 +414,8 @@ export const ORTHO_CATALOG: Product[] = [
     subcategory: 'Mobility cane',
     price: 2000,
     priceFormatted: 'KSh 2,000',
-    tagline: 'Folding white mobility cane that detects obstacles and signals that the user is visually impaired.',
     image: `${IMG}/white-cane.webp`,
-    imageCredit: CREDITS.whiteCane,
+    tagline: 'Folding white mobility cane that detects obstacles and signals that the user is visually impaired.',
     description:
       'A white cane, or blind walking stick, is swept in front of the user to find steps, kerbs and obstacles, and its white colour tells others that the user is blind or visually impaired. Most fold into sections for carrying when not in use.',
     highlights: [
@@ -473,9 +440,8 @@ export const ORTHO_CATALOG: Product[] = [
     subcategory: 'Walking stick',
     price: 2500,
     priceFormatted: 'KSh 2,500',
-    tagline: 'Walking stick with a three-legged base that stands on its own and gives a wider support.',
     image: `${IMG}/tripod-walking-stick.webp`,
-    imageCredit: CREDITS.quadCane,
+    tagline: 'Walking stick with a three-legged base that stands on its own and gives a wider support.',
     description:
       'A tripod walking stick has three short legs at the base, giving a wider and steadier support than a single-tip stick. It stands up by itself when let go, which helps people recovering from a stroke or with poor balance who need one hand free.',
     highlights: [
@@ -500,9 +466,8 @@ export const ORTHO_CATALOG: Product[] = [
     subcategory: 'Treatment couch',
     price: 30000,
     priceFormatted: 'KSh 30,000',
+    image: `${IMG}/foldable-massage-bed.webp`,
     tagline: 'Portable padded treatment couch with a face cradle, for physiotherapy and massage.',
-    image: `${IMG}/folding-massage-bed.webp`,
-    imageCredit: CREDITS.massageBed,
     description:
       'A foldable massage bed is a padded treatment couch that folds in half with a carry case, used by physiotherapists, massage therapists and clinics that need a couch they can move or store. A face cradle lets the patient lie face down comfortably, and the legs adjust to the therapist\'s working height.',
     highlights: [
@@ -530,6 +495,7 @@ export const ORTHO_CATALOG: Product[] = [
     subcategory: 'Cast removal',
     price: 12000,
     priceFormatted: 'KSh 12,000',
+    image: `${IMG}/mechanical-plaster-cutter.webp`,
     tagline: 'Hand-operated cast cutter for opening and removing plaster of Paris casts.',
     description:
       'A mechanical plaster cutter is a heavy-duty hand tool with long handles and short, strong jaws for cutting through plaster of Paris casts. It needs no power supply, so it is used in orthopaedic clinics, casualty departments and health centres alongside or instead of an electric saw.',
@@ -554,9 +520,8 @@ export const ORTHO_CATALOG: Product[] = [
     subcategory: 'Cast removal',
     price: 35000,
     priceFormatted: 'KSh 35,000',
-    tagline: 'Oscillating cast saw that cuts plaster and fibreglass casts quickly.',
     image: `${IMG}/electric-plaster-cutter.webp`,
-    imageCredit: CREDITS.castSaw,
+    tagline: 'Oscillating cast saw that cuts plaster and fibreglass casts quickly.',
     description:
       'An electric plaster cutter, or cast saw, has a round blade that vibrates back and forth rather than spinning. The rigid cast is cut while soft, elastic skin moves with the blade. It removes plaster and fibreglass casts much faster than hand cutters and is standard in orthopaedic and fracture clinics.',
     highlights: [
@@ -583,6 +548,7 @@ export const ORTHO_CATALOG: Product[] = [
     subcategory: 'Back support',
     price: 3000,
     priceFormatted: 'KSh 3,000',
+    image: `${IMG}/sacro-lumbar-support.webp`,
     tagline: 'Elastic lower-back belt with stays, worn for support of the lumbar spine and sacrum.',
     description:
       'A sacro lumbar support is a wide elastic belt worn around the lower back and pelvis, usually with flexible stays at the back. It is commonly used for lower back pain, after back injuries and by people who lift at work, to support the lumbar spine and the sacroiliac joints.',
@@ -607,9 +573,8 @@ export const ORTHO_CATALOG: Product[] = [
     subcategory: 'Ankle support',
     price: 1200,
     priceFormatted: 'KSh 1,200',
-    tagline: 'Compressive ankle support for mild sprains, swelling and return to activity.',
     image: `${IMG}/elastic-ankle-support.webp`,
-    imageCredit: CREDITS.ankle,
+    tagline: 'Compressive ankle support for mild sprains, swelling and return to activity.',
     description:
       'An elastic ankle support gives light compression and support to the ankle joint. It is commonly used after mild sprains, for ankle swelling, and by people returning to sport or walking after an ankle injury. It fits inside most shoes.',
     highlights: [
@@ -633,6 +598,7 @@ export const ORTHO_CATALOG: Product[] = [
     subcategory: 'Knee support',
     price: 1500,
     priceFormatted: 'KSh 1,500',
+    image: `${IMG}/knee-support.webp`,
     tagline: 'Elastic knee sleeve for mild knee pain, swelling and minor injuries.',
     description:
       'An elastic knee support is a sleeve that gives warmth and light compression around the knee. It is commonly used for mild knee pain, arthritis, swelling and minor sprains, and many models have an opening or pad around the kneecap.',
@@ -657,9 +623,8 @@ export const ORTHO_CATALOG: Product[] = [
     subcategory: 'Arm support',
     price: 1500,
     priceFormatted: 'KSh 1,500',
-    tagline: 'Pouch sling that holds the forearm and rests the shoulder, elbow and wrist.',
     image: `${IMG}/arm-sling.webp`,
-    imageCredit: CREDITS.sling,
+    tagline: 'Pouch sling that holds the forearm and rests the shoulder, elbow and wrist.',
     description:
       'An arm sling holds the forearm in a fabric pouch supported by a strap around the neck. It rests the arm after fractures, dislocations, sprains and operations on the shoulder, elbow or wrist, and keeps the arm in a comfortable position while it heals.',
     highlights: [
@@ -683,6 +648,7 @@ export const ORTHO_CATALOG: Product[] = [
     subcategory: 'Knee brace',
     price: 3500,
     priceFormatted: 'KSh 3,500',
+    image: `${IMG}/hinged-knee-brace.webp`,
     tagline: 'Knee brace with side hinges that support the joint and can limit its range of movement.',
     description:
       'A hinged knee brace has rigid side bars with hinges at the knee, held on by straps. It supports the knee after ligament injuries and operations, and on post-operative models the hinges can be set to limit how far the knee bends and straightens while it heals.',
@@ -708,6 +674,7 @@ export const ORTHO_CATALOG: Product[] = [
     subcategory: 'Neck support',
     price: 1600,
     priceFormatted: 'KSh 1,600',
+    image: `${IMG}/soft-cervical-collar.webp`,
     tagline: 'Foam neck collar for comfort and gentle support of the neck.',
     description:
       'A soft cervical collar is a foam collar covered in fabric and fastened with Velcro at the back. It gives gentle support and reminds the wearer to limit neck movement, and is commonly used for neck strain and muscle pain. It is not a rigid collar for suspected neck fractures.',
@@ -732,9 +699,8 @@ export const ORTHO_CATALOG: Product[] = [
     subcategory: 'Compression stocking',
     price: 3000,
     priceFormatted: 'KSh 3,000',
+    image: `${IMG}/compression-stocking-below-knee.webp`,
     tagline: 'Graduated compression stocking to the knee, for varicose veins and leg swelling.',
-    image: `${IMG}/compression-stockings.webp`,
-    imageCredit: CREDITS.stockings,
     description:
       'Below-knee medical compression stockings apply graduated pressure, strongest at the ankle, to help blood return from the legs. They are commonly used for varicose veins, leg swelling and in pregnancy. The compression class should be chosen with a clinician, since stockings are not suitable for everyone.',
     highlights: [
@@ -759,9 +725,8 @@ export const ORTHO_CATALOG: Product[] = [
     subcategory: 'Compression stocking',
     price: 3500,
     priceFormatted: 'KSh 3,500',
+    image: `${IMG}/compression-stocking-above-knee.webp`,
     tagline: 'Thigh-length graduated compression stocking for swelling and veins above the knee.',
-    image: `${IMG}/compression-stockings.webp`,
-    imageCredit: CREDITS.stockings,
     description:
       'Above-knee, or thigh-length, compression stockings extend the graduated pressure up the thigh. They are used when swelling or varicose veins reach above the knee, and in hospitals to help prevent blood clots in patients who are not moving much. The compression class should be chosen with a clinician.',
     highlights: [
@@ -786,9 +751,8 @@ export const ORTHO_CATALOG: Product[] = [
     subcategory: 'Massage',
     price: 4500,
     priceFormatted: 'KSh 4,500',
-    tagline: 'Electric handheld massager for relieving muscle tension and stiffness.',
     image: `${IMG}/massager.webp`,
-    imageCredit: CREDITS.massager,
+    tagline: 'Electric handheld massager for relieving muscle tension and stiffness.',
     description:
       'A handheld electric massager uses vibration or percussion to massage muscles. It is used by physiotherapists, athletes and people at home to ease muscle tension and stiffness. Several speed settings and interchangeable heads let it be used on large and small muscle groups.',
     highlights: [
@@ -813,9 +777,8 @@ export const ORTHO_CATALOG: Product[] = [
     subcategory: 'Exercise weights',
     price: 4500,
     priceFormatted: 'KSh 4,500',
+    image: `${IMG}/therapeutic-weights-1-5kg.webp`,
     tagline: 'Strap-on wrist and ankle weights, 1.5 kg each, for rehabilitation exercises.',
-    image: `${IMG}/therapeutic-weights.webp`,
-    imageCredit: CREDITS.weights,
     description:
       'Therapeutic weights strap around the wrist or ankle to add resistance to rehabilitation exercises. The 1.5 kg pair is a common middle step in strengthening programmes after injury or surgery, used under a physiotherapist\'s guidance in the clinic or at home.',
     highlights: [
@@ -840,22 +803,21 @@ export const ORTHO_CATALOG: Product[] = [
     subcategory: 'Exercise weights',
     price: 4500,
     priceFormatted: 'KSh 4,500',
-    tagline: 'Light strap-on wrist and ankle weights, 0.5 kg each, for early rehabilitation.',
-    image: `${IMG}/therapeutic-weights.webp`,
-    imageCredit: CREDITS.weights,
+    image: `${IMG}/therapeutic-weights-0-5kg.webp`,
+    tagline: 'Light coated dumbbells, 0.5 kg each, for early rehabilitation and small muscle groups.',
     description:
-      'The 0.5 kg therapeutic weights are the lightest in the range, used at the start of rehabilitation, for children and elderly patients, and for small muscle groups such as the wrist and shoulder. They strap around the wrist or ankle and are used under a physiotherapist\'s guidance.',
+      'The 0.5 kg dumbbells are the lightest in the range, used at the start of rehabilitation, for children and elderly patients, and for small muscle groups such as the wrist, elbow and shoulder. The coating gives a comfortable, non-slip grip. They are used under a physiotherapist\'s guidance in the clinic or at home.',
     highlights: [
       '0.5 kg each, supplied as a pair',
-      'Wraps around the wrist or ankle',
-      'Velcro strap with D-ring',
-      'Soft, padded cover',
+      'Soft-touch coating for a non-slip grip',
+      'Hexagonal ends stop them rolling',
+      'Weight marked on each end',
     ],
     specs: [
       { label: 'Weight', value: '0.5 kg each' },
       { label: 'Supplied as', value: 'Pair' },
-      { label: 'Fastening', value: 'Velcro strap' },
-      { label: 'Fill', value: 'Sand or iron filling in a fabric cover' },
+      { label: 'Type', value: 'Hand-held dumbbell' },
+      { label: 'Finish', value: 'Neoprene or vinyl coating over a cast iron core' },
     ],
     delivery: DELIVERY,
   },
@@ -867,22 +829,21 @@ export const ORTHO_CATALOG: Product[] = [
     subcategory: 'Exercise weights',
     price: 6000,
     priceFormatted: 'KSh 6,000',
-    tagline: 'Heavier strap-on ankle and wrist weights, 3.0 kg each, for later-stage strengthening.',
-    image: `${IMG}/therapeutic-weights.webp`,
-    imageCredit: CREDITS.weights,
+    image: `${IMG}/therapeutic-weights-3kg.webp`,
+    tagline: 'Coated dumbbells, 3.0 kg each, for later-stage strengthening.',
     description:
-      'The 3.0 kg therapeutic weights are used in the later stages of rehabilitation, mostly around the ankle for hip, knee and leg strengthening. They strap on with Velcro and are used under a physiotherapist\'s guidance in the clinic or at home.',
+      'The 3.0 kg dumbbells are used in the later stages of rehabilitation, for strengthening the arms, shoulders and trunk once lighter weights are easy. The coating gives a comfortable, non-slip grip. They are used under a physiotherapist\'s guidance in the clinic or at home.',
     highlights: [
       '3.0 kg each, supplied as a pair',
-      'Mostly worn around the ankle',
-      'Velcro strap with D-ring',
-      'Soft, padded cover',
+      'Soft-touch coating for a non-slip grip',
+      'Shaped ends stop them rolling',
+      'Weight marked on each end',
     ],
     specs: [
       { label: 'Weight', value: '3.0 kg each' },
       { label: 'Supplied as', value: 'Pair' },
-      { label: 'Fastening', value: 'Velcro strap' },
-      { label: 'Fill', value: 'Sand or iron filling in a fabric cover' },
+      { label: 'Type', value: 'Hand-held dumbbell' },
+      { label: 'Finish', value: 'Neoprene or vinyl coating over a cast iron core' },
     ],
     delivery: DELIVERY,
   },
