@@ -50,7 +50,7 @@ const COLUMNS = [
 export default function Footer() {
   const year = new Date().getFullYear();
   return (
-    <footer className="bg-[hsl(var(--muted))] border-t border-[hsl(var(--border))]">
+    <footer className="bg-[hsl(var(--muted))] border-t-[3px] border-t-[hsl(var(--accent))]">
       <div className="container-site py-14 sm:py-16">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8">
           <div className="sm:col-span-2 lg:col-span-4">

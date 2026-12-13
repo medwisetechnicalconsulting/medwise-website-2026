@@ -2,7 +2,8 @@
 @plugin "@tailwindcss/typography";
 
 /*
-  Design tokens. One brand blue, neutral greys, one accent for urgent repair.
+  Design tokens. One brand blue, neutral greys, and the logo red used sparingly as a
+  signature (thin rules and small labels) and for urgent repair.
   Corners are small and consistent; no gradients, glows or pill shapes.
 */
 :root {
@@ -12,7 +13,7 @@
   --primary-hover: 210 85% 24%;      /* #094073 */
   --primary-light: 210 60% 96%;      /* pale blue #F0F5FB */
   --primary-foreground: 0 0% 100%;
-  --accent: 4 72% 45%;               /* logo red #C4301F, urgent repair only */
+  --accent: 4 72% 45%;               /* logo red #C4301F: header and footer rules, eyebrow labels, CTA rule, urgent repair. Never on buttons. */
   --muted: 210 20% 97%;              /* section grey #F5F7F9 */
   --muted-foreground: 215 16% 35%;   /* body grey #4B5768, AA on white and muted */
   --border: 214 18% 88%;             /* #DCE1E8 */
@@ -96,7 +97,7 @@
   display: block;
   font-size: 0.875rem;
   font-weight: 600;
-  color: hsl(var(--primary));
+  color: hsl(var(--accent));
 }
 
 /* Buttons. Class names kept from the old system so every page picks this up. */

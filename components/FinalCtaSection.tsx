@@ -7,6 +7,8 @@ export default function FinalCtaSection() {
     <section className="bg-[hsl(var(--foreground))] text-white py-16 sm:py-20">
       <div className="container-site grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center">
         <div className="lg:col-span-7">
+          {/* Short rule in the logo red, the same mark as the header and footer lines */}
+          <span className="mb-6 block h-[3px] w-12 bg-[hsl(var(--accent))]" aria-hidden="true" />
           <h2 className="font-bold tracking-tight leading-tight text-3xl sm:text-4xl text-white">
             Planning a new clinic, lab or ward?
           </h2>
