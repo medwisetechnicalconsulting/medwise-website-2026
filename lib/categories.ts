@@ -1,4 +1,5 @@
 import { PRODUCTS_CATALOG } from '@/lib/products';
+import { ORTHO_CATALOG } from '@/lib/orthopaedics';
 import { CONSUMABLES_CATALOG } from '@/lib/consumables';
 import { DEPARTMENTS } from '@/lib/departments';
 
@@ -342,7 +343,7 @@ export const CATALOG_CATEGORIES: CatalogCategory[] = [
     name: 'Orthopaedics, physiotherapy and home care',
     note: 'Supports, mobility aids, physiotherapy and home care equipment',
     group: 'care',
-    productCount: 0,
+    productCount: ORTHO_CATALOG.length,
     title: 'Orthopaedic, Physiotherapy & Home Care Equipment Kenya',
     description:
       'Wheelchairs, walking aids, orthopaedic supports, physiotherapy equipment and home care beds in Kenya, for hospitals and patients at home.',

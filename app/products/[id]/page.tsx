@@ -4,13 +4,8 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { Phone } from 'lucide-react';
 import ProductCard from '@/components/ProductCard';
-import {
-  PRODUCTS_CATALOG,
-  CATEGORIES_CONFIG,
-  getProductById,
-  getProductPath,
-  getProductWhatsAppUrl,
-} from '@/lib/products';
+import { getProductPath, getProductWhatsAppUrl } from '@/lib/products';
+import { ALL_PRODUCTS, catalogPath, findProduct } from '@/lib/catalogs';
 import { SITE_CONFIG, getBreadcrumbSchema } from '@/lib/seo/schema';
 
 interface PageProps {
@@ -21,7 +16,7 @@ interface PageProps {
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return PRODUCTS_CATALOG.map((product) => ({ id: product.id }));
+  return ALL_PRODUCTS.map((product) => ({ id: product.id }));
 }
 
 function metaDescription(description: string): string {
@@ -31,7 +26,7 @@ function metaDescription(description: string): string {
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { id } = await params;
-  const product = getProductById(id);
+  const product = findProduct(id)?.product;
   if (!product) return { title: 'Product Not Found' };
 
   const title = product.price
@@ -58,14 +53,18 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 export default async function ProductPage({ params }: PageProps) {
   const { id } = await params;
-  const product = getProductById(id);
-  if (!product) notFound();
+  const found = findProduct(id);
+  if (!found) notFound();
+  const { product, catalog } = found;
 
   const path = getProductPath(product.id);
   const url = `${SITE_CONFIG.url}${path}`;
+  const listPath = catalogPath(catalog);
   const categoryName =
-    CATEGORIES_CONFIG.find((category) => category.id === product.category)?.name ?? product.subcategory;
-  const related = PRODUCTS_CATALOG.filter(
+    catalog.categories.find((category) => category.id === product.category)?.name ?? product.subcategory;
+  // Branded models are named by model ("About the BC-10"); generic items are not.
+  const branded = Boolean(product.brand);
+  const related = catalog.products.filter(
     (other) => other.category === product.category && other.id !== product.id
   ).slice(0, 3);
   const whatsAppUrl = getProductWhatsAppUrl(product);
@@ -79,7 +78,7 @@ export default async function ProductPage({ params }: PageProps) {
     name: product.name,
     description: product.description,
     ...(product.image && { image: `${SITE_CONFIG.url}${product.image}` }),
-    brand: { '@type': 'Brand', name: product.brand },
+    ...(product.brand && { brand: { '@type': 'Brand', name: product.brand } }),
     model: product.model,
     category: product.subcategory,
     ...(product.price && {
@@ -101,7 +100,7 @@ export default async function ProductPage({ params }: PageProps) {
   const breadcrumbLd = getBreadcrumbSchema([
     { name: 'Home', url: '/' },
     { name: 'Products', url: '/products' },
-    { name: 'Laboratory equipment', url: '/products/laboratory-equipment' },
+    { name: catalog.label, url: listPath },
     { name: product.name, url: path },
   ]);
 
@@ -120,7 +119,7 @@ export default async function ProductPage({ params }: PageProps) {
               <li><Link href="/" className="hover:text-[hsl(var(--primary))] hover:underline underline-offset-4">Home</Link></li>
               <li aria-hidden="true">/</li>
               <li>
-                <Link href={`/products/laboratory-equipment?category=${product.category}`} className="hover:text-[hsl(var(--primary))] hover:underline underline-offset-4">
+                <Link href={`${listPath}?category=${product.category}`} className="hover:text-[hsl(var(--primary))] hover:underline underline-offset-4">
                   {categoryName}
                 </Link>
               </li>
@@ -130,7 +129,12 @@ export default async function ProductPage({ params }: PageProps) {
           </nav>
 
           <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-14 items-start">
-            <div className="relative flex aspect-square items-center justify-center rounded-lg border border-[hsl(var(--border))] bg-white p-8">
+            <div>
+            <div
+              className={`relative flex aspect-square items-center justify-center rounded-lg border border-[hsl(var(--border))] p-8 ${
+                product.image ? 'bg-white' : 'bg-[hsl(var(--muted))]'
+              }`}
+            >
               {product.image ? (
                 <Image
                   src={product.image}
@@ -141,13 +145,28 @@ export default async function ProductPage({ params }: PageProps) {
                   className="object-contain p-8"
                 />
               ) : (
-                <span className="text-sm font-semibold text-[hsl(var(--muted-foreground))]">{product.model}</span>
+                <span className="text-center">
+                  <span className="block font-semibold">{product.model}</span>
+                  <span className="mt-1 block text-sm text-[hsl(var(--muted-foreground))]">
+                    Photo on request. Ask us on WhatsApp for pictures of the model in stock.
+                  </span>
+                </span>
               )}
+            </div>
+            {product.imageCredit && (
+              <p className="mt-2 text-xs text-[hsl(var(--muted-foreground))]">
+                {branded ? 'Photo' : 'Representative photo'}:{' '}
+                <a href={product.imageCredit.source} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-[hsl(var(--primary))]">
+                  {product.imageCredit.author}
+                </a>
+                , {product.imageCredit.license}
+              </p>
+            )}
             </div>
 
             <div>
               <p className="text-[0.9375rem] text-[hsl(var(--muted-foreground))]">
-                {product.brand} · {product.subcategory}
+                {product.brand ? `${product.brand} · ${product.subcategory}` : categoryName}
               </p>
               <h1 className="mt-2 font-bold tracking-tight leading-tight text-3xl lg:text-4xl">{product.name}</h1>
               <p className="mt-4 text-base sm:text-lg leading-relaxed text-[hsl(var(--muted-foreground))]">{product.tagline}</p>
@@ -155,6 +174,11 @@ export default async function ProductPage({ params }: PageProps) {
               <div className="mt-6 border-y border-[hsl(var(--border))] py-5">
                 <p className="text-sm text-[hsl(var(--muted-foreground))]">Price in Kenya</p>
                 <p className="mt-1 text-3xl font-bold tracking-tight">{product.priceFormatted}</p>
+                {!product.price && (
+                  <p className="mt-2 text-[0.9375rem] text-[hsl(var(--muted-foreground))]">
+                    Ask on WhatsApp or call for a current price and the models in stock.
+                  </p>
+                )}
               </div>
 
               {product.delivery && (
@@ -182,7 +206,9 @@ export default async function ProductPage({ params }: PageProps) {
 
           <div className="mt-14 sm:mt-16 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 border-t border-[hsl(var(--border))] pt-10 sm:pt-12">
             <section className="lg:col-span-7">
-              <h2 className="font-bold tracking-tight text-2xl sm:text-[1.75rem]">About the {product.model}</h2>
+              <h2 className="font-bold tracking-tight text-2xl sm:text-[1.75rem]">
+                {branded ? `About the ${product.model}` : `About the ${product.model.toLowerCase()}`}
+              </h2>
               <p className="mt-4 text-base sm:text-[1.0625rem] leading-relaxed text-[hsl(var(--muted-foreground))]">{product.description}</p>
               {product.highlights.length > 0 && (
                 <>
@@ -201,7 +227,9 @@ export default async function ProductPage({ params }: PageProps) {
 
             {product.specs.length > 0 && (
               <section className="lg:col-span-5">
-                <h2 className="font-bold tracking-tight text-2xl sm:text-[1.75rem]">{product.model} specifications</h2>
+                <h2 className="font-bold tracking-tight text-2xl sm:text-[1.75rem]">
+                  {branded ? `${product.model} specifications` : 'Typical specifications'}
+                </h2>
                 <dl className="mt-4 divide-y divide-[hsl(var(--border))] border-y border-[hsl(var(--border))] text-[0.9375rem]">
                   {product.specs.map((spec) => (
                     <div key={spec.label} className="grid grid-cols-1 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-x-4 gap-y-1 py-3">
@@ -210,6 +238,9 @@ export default async function ProductPage({ params }: PageProps) {
                     </div>
                   ))}
                 </dl>
+                {catalog.specsNote && (
+                  <p className="mt-3 text-sm text-[hsl(var(--muted-foreground))]">{catalog.specsNote}</p>
+                )}
               </section>
             )}
           </div>

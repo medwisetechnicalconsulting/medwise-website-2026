@@ -23,7 +23,11 @@ export default function ProductCard({ product }: ProductCardProps) {
       id={product.id}
       className="service-card group relative flex flex-col rounded-lg border border-[hsl(var(--border))] bg-white scroll-mt-28"
     >
-      <div className="relative flex aspect-[4/3] items-center justify-center border-b border-[hsl(var(--border))] bg-white p-6">
+      <div
+        className={`relative flex aspect-[4/3] items-center justify-center border-b border-[hsl(var(--border))] p-6 ${
+          product.image && !imgError ? 'bg-white' : 'bg-[hsl(var(--muted))]'
+        }`}
+      >
         {product.image && !imgError ? (
           <Image
             src={product.image}
@@ -34,13 +38,17 @@ export default function ProductCard({ product }: ProductCardProps) {
             className="object-contain p-6"
           />
         ) : (
-          <span className="text-sm font-semibold text-[hsl(var(--muted-foreground))]">{product.model}</span>
+          // No suitable photo yet: a plain tile rather than an unrelated picture.
+          <span className="text-center">
+            <span className="block text-sm font-semibold text-[hsl(var(--foreground))]">{product.model}</span>
+            <span className="mt-1 block text-xs text-[hsl(var(--muted-foreground))]">Photo on request</span>
+          </span>
         )}
       </div>
 
       <div className="flex flex-1 flex-col p-5">
         <p className="text-sm text-[hsl(var(--muted-foreground))]">
-          {product.brand} · {product.subcategory}
+          {product.brand ? `${product.brand} · ${product.subcategory}` : product.subcategory}
         </p>
         <h3 className="mt-1.5 font-semibold text-lg leading-snug group-hover:text-[hsl(var(--primary))]">
           {/* The link covers the whole card; the WhatsApp link sits above it. */}
