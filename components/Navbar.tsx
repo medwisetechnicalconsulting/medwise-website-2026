@@ -69,8 +69,9 @@ export default function Navbar({
   // One column per category group, plus one for setups and spare parts.
   const columns = productGroups.length + 1;
 
+  // The thin red line along the top of the header is the brand red from the logo.
   return (
-    <header className="sticky top-0 z-50 w-full bg-white/95 border-b border-[hsl(var(--border))] supports-[backdrop-filter]:bg-white/90">
+    <header className="sticky top-0 z-50 w-full bg-white/95 border-t-[3px] border-t-[hsl(var(--accent))] border-b border-b-[hsl(var(--border))] supports-[backdrop-filter]:bg-white/90">
       <div className="container-site relative flex h-16 lg:h-[72px] items-center justify-between gap-6">
         <Link href="/" aria-label="Medwise Technical Consulting, home" className="shrink-0">
           <MedwiseLogo variant="light" size="md" />
@@ -189,7 +190,7 @@ export default function Navbar({
         <nav
           id="mobile-menu"
           aria-label="Main"
-          className="lg:hidden border-t border-[hsl(var(--border))] bg-white max-h-[calc(100dvh-4rem)] overflow-y-auto"
+          className="lg:hidden border-t border-[hsl(var(--border))] bg-white max-h-[calc(100dvh-4rem-3px)] overflow-y-auto"
         >
           <div className="container-site py-2">
             <ul className="divide-y divide-[hsl(var(--border))]">
