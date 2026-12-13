@@ -38,7 +38,7 @@ const DEPARTMENTS: DepartmentCard[] = [
     department: "Operating Theatre",
     description: "Surgical OT installation comprising anesthesia workstation, electro-hydraulic operating table, shadowless LED lights, and diathermy.",
     estimatedPrice: "KES 2,800,000 - 5,500,000",
-    slug: "theater-and-icu",
+    slug: "theatre-surgical",
     constituents: [
       "Electro-Hydraulic Operating Table",
       "Anesthesia Workstation with Ventilator",
@@ -52,7 +52,7 @@ const DEPARTMENTS: DepartmentCard[] = [
     department: "Maternity Ward",
     description: "Complete labor, delivery, and recovery setup with obstetric delivery beds, CTG monitors, radiant warmers, and suction units.",
     estimatedPrice: "KES 850,000 - 1,800,000",
-    slug: "maternity",
+    slug: "maternal-newborn",
     constituents: [
       "Hydraulic Obstetric Delivery Bed",
       "Cardiotocography (CTG) Fetal Monitor",
@@ -66,7 +66,7 @@ const DEPARTMENTS: DepartmentCard[] = [
     department: "Critical Care",
     description: "Critical care equipment bundle including multi-parameter patient monitors, ICU ventilators, syringe pumps, and crash carts.",
     estimatedPrice: "KES 3,200,000 - 6,800,000",
-    slug: "theater-and-icu",
+    slug: "icu-critical-care",
     constituents: [
       "Multi-Parameter ICU Patient Monitor",
       "ICU Ventilator (Invasive/Non-Invasive)",
@@ -76,7 +76,7 @@ const DEPARTMENTS: DepartmentCard[] = [
   }
 ];
 
-export default function OthersProductsPage() {
+export default function SolutionsByDepartmentPage() {
   const liveSlugs = new Set(getLiveDepartments().map((d) => d.slug));
   const [searchQuery, setSearchQuery] = useState('');
 
@@ -91,8 +91,8 @@ export default function OthersProductsPage() {
   return (
     <>
       <PageHeader
-        crumbs={[{ name: 'Home', href: '/' }, { name: 'Products', href: '/products' }, { name: 'Department equipment' }]}
-        title="Department equipment packages"
+        crumbs={[{ name: 'Home', href: '/' }, { name: 'Products', href: '/products' }, { name: 'Solutions by department' }]}
+        title="Equipment solutions by department"
         intro="Equipment for dental units, operating theatres, maternity and newborn units, ICU and wards in Kenya, with budget ranges in KSh. Installation and certified calibration are included."
       />
 

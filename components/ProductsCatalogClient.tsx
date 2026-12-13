@@ -19,7 +19,7 @@ export default function ProductsCatalogClient() {
     const params = new URLSearchParams(window.location.search);
     const catParam = params.get('category');
     if (catParam === 'consumables') {
-      router.push('/products/consumables');
+      router.push('/products/lab-consumables');
       return;
     }
     // The URL is only available in the browser, so it is read once after the first render.

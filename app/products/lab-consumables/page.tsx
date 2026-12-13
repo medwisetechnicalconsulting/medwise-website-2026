@@ -29,12 +29,12 @@ export const metadata: Metadata = {
     'hospital lab supplies wholesale Kenya',
   ],
   alternates: {
-    canonical: '/products/consumables',
+    canonical: '/products/lab-consumables',
   },
   openGraph: {
     type: 'website',
     locale: 'en_KE',
-    url: `${SITE_CONFIG.url}/products/consumables`,
+    url: `${SITE_CONFIG.url}/products/lab-consumables`,
     title: 'Laboratory Consumables & Rapid Diagnostic Kits Kenya | Medwise',
     description:
       'Standardized vacutainer tubes, staining kits, rapid diagnostic test cassettes, microscope slides, and laboratory PPE, delivered to facilities across Kenya.',
@@ -77,7 +77,7 @@ export default function ConsumablesPage() {
   const breadcrumbLd = getBreadcrumbSchema([
     { name: 'Home', url: '/' },
     { name: 'Products', url: '/products' },
-    { name: 'Laboratory Consumables & Diagnostic Kits', url: '/products/consumables' },
+    { name: 'Lab consumables and reagents', url: '/products/lab-consumables' },
   ]);
 
   const faqLd = getFaqSchema(consumablesFaqs);
@@ -88,13 +88,13 @@ export default function ConsumablesPage() {
       name: 'Laboratory Consumables & Rapid Diagnostic Kits Kenya',
       description:
         'Blood collection tubes, rapid diagnostic kits, staining kits, slides, pipette tips and other laboratory consumables supplied in Kenya.',
-      pagePath: '/products/consumables',
+      pagePath: '/products/lab-consumables',
     },
     CONSUMABLES_CATALOG.map((item) => ({
       id: item.id,
       name: item.name,
       description: item.description,
-      pagePath: '/products/consumables',
+      pagePath: '/products/lab-consumables',
       image: item.image,
       category: item.subcategory,
     }))
@@ -107,13 +107,13 @@ export default function ConsumablesPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
 
       <PageHeader
-        crumbs={[{ name: 'Home', href: '/' }, { name: 'Products', href: '/products' }, { name: 'Consumables and reagents' }]}
+        crumbs={[{ name: 'Home', href: '/' }, { name: 'Products', href: '/products' }, { name: 'Lab consumables and reagents' }]}
         title="Laboratory consumables and rapid diagnostic kits"
         intro="Blood collection tubes, staining solutions, rapid test cassettes, microscope slides, pipette tips and PPE for clinics, laboratories and hospitals across Kenya."
       >
         <p className="mt-5 text-[0.9375rem] text-[hsl(var(--muted-foreground))]">
           Looking for analyzers, centrifuges or microscopes?{' '}
-          <Link href="/products" className="font-semibold text-[hsl(var(--primary))] underline underline-offset-4">
+          <Link href="/products/laboratory-equipment" className="font-semibold text-[hsl(var(--primary))] underline underline-offset-4">
             See laboratory equipment
           </Link>
         </p>

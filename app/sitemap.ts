@@ -5,7 +5,7 @@ import matter from 'gray-matter';
 import { SITE_CONFIG } from '@/lib/seo/schema';
 import { SERVICES_DATA } from '@/lib/services-data';
 import { PRODUCTS_CATALOG, getProductPath } from '@/lib/products';
-import { getLiveDepartments } from '@/lib/departments';
+import { getLiveCategories } from '@/lib/categories';
 
 type ChangeFrequency = NonNullable<MetadataRoute.Sitemap[number]['changeFrequency']>;
 
@@ -18,9 +18,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { route: '', priority: 1.0, changeFrequency: 'weekly' },
     { route: '/services', priority: 0.9, changeFrequency: 'monthly' },
     { route: '/products', priority: 0.9, changeFrequency: 'weekly' },
-    { route: '/products/consumables', priority: 0.8, changeFrequency: 'weekly' },
     { route: '/products/spare-parts', priority: 0.8, changeFrequency: 'weekly' },
-    { route: '/products/others', priority: 0.8, changeFrequency: 'weekly' },
+    { route: '/products/solutions-by-department', priority: 0.8, changeFrequency: 'weekly' },
     { route: '/about', priority: 0.7, changeFrequency: 'monthly' },
     { route: '/contact', priority: 0.7, changeFrequency: 'monthly' },
     { route: '/blog', priority: 0.8, changeFrequency: 'weekly' },
@@ -49,9 +48,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.7,
   }));
 
-  // Department pages only exist once their catalog has products.
-  const departmentRoutes: MetadataRoute.Sitemap = getLiveDepartments().map((department) => ({
-    url: `${baseUrl}/products/${department.slug}`,
+  // Category pages are only listed once they have products.
+  const categoryRoutes: MetadataRoute.Sitemap = getLiveCategories().map((category) => ({
+    url: `${baseUrl}/products/${category.slug}`,
     lastModified: now,
     changeFrequency: 'weekly',
     priority: 0.8,
@@ -79,5 +78,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     console.error('Failed to parse blog directory for sitemap:', error);
   }
 
-  return [...staticRoutes, ...serviceRoutes, ...productRoutes, ...departmentRoutes, ...blogRoutes];
+  return [...staticRoutes, ...serviceRoutes, ...productRoutes, ...categoryRoutes, ...blogRoutes];
 }

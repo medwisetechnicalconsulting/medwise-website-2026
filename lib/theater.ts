@@ -1,10 +1,10 @@
 import { SITE_CONFIG } from '@/lib/seo/schema';
 
-export interface TheaterIcuProduct {
+export interface TheatreProduct {
   id: string;
   name: string;
   unit?: string;
-  department: 'Theater' | 'ICU' | 'Theater & ICU';
+  department: string;
   tagline: string;
   badge: string;
   image: string;
@@ -17,14 +17,14 @@ export interface TheaterIcuProduct {
   deliveryTime: string;
 }
 
-export const THEATER_ICU_CATALOG: TheaterIcuProduct[] = [];
+export const THEATRE_CATALOG: TheatreProduct[] = [];
 
-export function getTheaterIcuWhatsAppUrl(
-  product: TheaterIcuProduct,
+export function getTheatreWhatsAppUrl(
+  product: TheatreProduct,
   options?: { customBaseUrl?: string }
 ): string {
   const phone = SITE_CONFIG.whatsappNumber;
   const baseUrl = options?.customBaseUrl || SITE_CONFIG.url;
-  const text = `Hello Medwise Technical Consulting, I am inquiring about ${product.name} (${product.department} — ${product.priceFormatted}). Please share quotation and installation/delivery details: ${baseUrl}/products/theater-and-icu#${product.id}`;
+  const text = `Hello Medwise Technical Consulting, I am inquiring about ${product.name} (${product.priceFormatted}). Please share quotation and installation/delivery details: ${baseUrl}/products/theatre-surgical#${product.id}`;
   return `https://wa.me/${phone}?text=${encodeURIComponent(text)}`;
 }

@@ -1108,7 +1108,7 @@ export function getConsumableWhatsAppUrl(
   options?: { customBaseUrl?: string }
 ): string {
   const baseUrl = (options?.customBaseUrl || SITE_CONFIG.url || 'https://www.medwisetechnicalconsulting.co.ke').replace(/\/$/, '');
-  const productUrl = `${baseUrl}/products/consumables#${item.id}`;
+  const productUrl = `${baseUrl}/products/lab-consumables#${item.id}`;
 
   const message = [
     `Hello Medwise Technical Consulting,`,
