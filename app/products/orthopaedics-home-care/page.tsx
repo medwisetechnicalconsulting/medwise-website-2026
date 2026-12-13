@@ -10,7 +10,7 @@ import { ORTHO_CATALOG, ORTHO_CATEGORIES_CONFIG } from '@/lib/orthopaedics';
 const PATH = '/products/orthopaedics-home-care';
 const TITLE = 'Wheelchairs, Crutches & Orthopaedic Supplies in Kenya';
 const DESCRIPTION =
-  'Wheelchairs, crutches, walking aids, orthopaedic supports, compression stockings, TENS machines, massage beds and plaster cutters in Kenya. Prices on request.';
+  'Wheelchairs, crutches, walking aids, orthopaedic supports, compression stockings, TENS machines, massage beds and plaster cutters in Kenya, with prices in KSh.';
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -73,7 +73,7 @@ const faqs = [
   {
     question: 'How much do these items cost?',
     answer:
-      'Prices depend on the model and quantity, so we quote each order. Tap WhatsApp on any product or call +254 117 233 522 for a current price and photos of the models in stock.',
+      'Each product shows its price in KSh. Prices can change with stock and the model supplied, so we confirm the price with your quotation. Tap WhatsApp on any product or call +254 117 233 522 to order or to ask for photos of the models in stock.',
   },
   {
     question: 'Do you deliver across Kenya?',
@@ -123,7 +123,7 @@ export default function OrthopaedicsHomeCarePage() {
           { name: 'Orthopaedics, physiotherapy and home care' },
         ]}
         title="Orthopaedic, physiotherapy and home care equipment in Kenya"
-        intro="Wheelchairs, crutches and walking aids, orthopaedic supports and compression stockings, physiotherapy equipment and plaster cutters, for hospitals, clinics and patients at home. Prices on request."
+        intro="Wheelchairs, crutches and walking aids, orthopaedic supports and compression stockings, physiotherapy equipment and plaster cutters, for hospitals, clinics and patients at home, with prices in KSh."
       />
 
       <section aria-label="Product catalogue" className="bg-white py-10 sm:py-14">
