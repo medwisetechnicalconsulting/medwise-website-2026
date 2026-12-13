@@ -5,79 +5,93 @@ import matter from 'gray-matter';
 import { SITE_CONFIG } from '@/lib/seo/schema';
 import { SERVICES_DATA } from '@/lib/services-data';
 import { getProductPath } from '@/lib/products';
-import { ALL_PRODUCTS } from '@/lib/catalogs';
+import { PRODUCT_CATALOGS } from '@/lib/catalogs';
 import { CATALOG_CATEGORIES } from '@/lib/categories';
 
-type ChangeFrequency = NonNullable<MetadataRoute.Sitemap[number]['changeFrequency']>;
+type Entry = MetadataRoute.Sitemap[number];
 
+const baseUrl = SITE_CONFIG.url;
+const abs = (p: string) => (p.startsWith('http') ? p : `${baseUrl}${p}`);
+
+// When each part of the site last really changed. Update the date when you change
+// that part, so Google can trust lastmod (a date that is always "today" gets ignored).
+const LAST_CHANGED: Record<string, string> = {
+  default: '2026-12-13',
+  '/blog': '2026-12-12',
+  '/products/spare-parts': '2026-12-12',
+};
+const changed = (route: string) => new Date(LAST_CHANGED[route] ?? LAST_CHANGED.default);
+
+const page = (
+  route: string,
+  priority: number,
+  changeFrequency: Entry['changeFrequency'],
+  extra: Partial<Entry> = {}
+): Entry => ({ url: abs(route || '/'), lastModified: changed(route), changeFrequency, priority, ...extra });
+
+function blogPosts(): Entry[] {
+  const dir = path.join(process.cwd(), 'content/blog');
+  if (!fs.existsSync(dir)) return [];
+  try {
+    return fs
+      .readdirSync(dir)
+      .filter((file) => file.endsWith('.mdx'))
+      .map((file) => ({ slug: file.replace(/\.mdx$/, ''), data: matter(fs.readFileSync(path.join(dir, file), 'utf8')).data }))
+      .sort((a, b) => String(b.data.date ?? '').localeCompare(String(a.data.date ?? '')))
+      .map(({ slug, data }) => ({
+        url: `${baseUrl}/blog/${slug}`,
+        lastModified: new Date(data.updated ?? data.date ?? LAST_CHANGED.default),
+        changeFrequency: 'yearly' as const,
+        priority: 0.5,
+        ...(data.image && { images: [abs(String(data.image))] }),
+      }));
+  } catch (error) {
+    console.error('Failed to read the blog directory for the sitemap:', error);
+    return [];
+  }
+}
+
+// Ordered by importance: home, the two hubs, services, contact, product categories,
+// individual products, then company and blog pages.
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = SITE_CONFIG.url;
-  const now = new Date();
-
-  // 1. Core static pages
-  const staticPages: { route: string; priority: number; changeFrequency: ChangeFrequency }[] = [
-    { route: '', priority: 1.0, changeFrequency: 'weekly' },
-    { route: '/services', priority: 0.9, changeFrequency: 'monthly' },
-    { route: '/products', priority: 0.9, changeFrequency: 'weekly' },
-    { route: '/products/spare-parts', priority: 0.8, changeFrequency: 'weekly' },
-    { route: '/products/solutions-by-department', priority: 0.8, changeFrequency: 'weekly' },
-    { route: '/about', priority: 0.7, changeFrequency: 'monthly' },
-    { route: '/contact', priority: 0.7, changeFrequency: 'monthly' },
-    { route: '/blog', priority: 0.8, changeFrequency: 'weekly' },
+  // Core business pages
+  const core = [
+    page('', 1.0, 'weekly'),
+    page('/services', 0.9, 'monthly'),
+    page('/products', 0.9, 'weekly'),
   ];
 
-  const staticRoutes: MetadataRoute.Sitemap = staticPages.map((page) => ({
-    url: `${baseUrl}${page.route}`,
-    lastModified: now,
-    changeFrequency: page.changeFrequency,
-    priority: page.priority,
-  }));
+  // Consulting and engineering services: what sets Medwise apart
+  const services = Object.values(SERVICES_DATA).map((service) => page(`/services/${service.slug}`, 0.9, 'monthly'));
 
-  // 2. Individual service pages (/services/[slug])
-  const serviceRoutes: MetadataRoute.Sitemap = Object.values(SERVICES_DATA).map((service) => ({
-    url: `${baseUrl}/services/${service.slug}`,
-    lastModified: now,
-    changeFrequency: 'monthly',
-    priority: 0.8,
-  }));
+  const contact = [page('/contact', 0.8, 'yearly')];
 
-  // 3. Individual product pages (/products/[id])
-  const productRoutes: MetadataRoute.Sitemap = ALL_PRODUCTS.map((product) => ({
-    url: `${baseUrl}${getProductPath(product.id)}`,
-    lastModified: now,
-    changeFrequency: 'weekly',
-    priority: 0.7,
-  }));
+  // Product categories: pages with listed products first, then the rest
+  const categories = [...CATALOG_CATEGORIES]
+    .sort((a, b) => b.productCount - a.productCount)
+    .map((category) =>
+      category.productCount > 0
+        ? page(`/products/${category.slug}`, 0.8, 'weekly')
+        : page(`/products/${category.slug}`, 0.6, 'monthly')
+    );
 
-  // Category pages (/products/<slug>)
-  const categoryRoutes: MetadataRoute.Sitemap = CATALOG_CATEGORIES.map((category) => ({
-    url: `${baseUrl}/products/${category.slug}`,
-    lastModified: now,
-    changeFrequency: 'weekly',
-    priority: 0.8,
-  }));
+  const productHubs = [
+    page('/products/solutions-by-department', 0.7, 'monthly'),
+    page('/products/spare-parts', 0.6, 'monthly'),
+  ];
 
-  // 4. Blog posts from the MDX content directory
-  let blogRoutes: MetadataRoute.Sitemap = [];
-  try {
-    const blogDirectory = path.join(process.cwd(), 'content/blog');
-    if (fs.existsSync(blogDirectory)) {
-      blogRoutes = fs
-        .readdirSync(blogDirectory)
-        .filter((file) => file.endsWith('.mdx'))
-        .map((file) => {
-          const { data } = matter(fs.readFileSync(path.join(blogDirectory, file), 'utf8'));
-          return {
-            url: `${baseUrl}/blog/${file.replace(/\.mdx$/, '')}`,
-            lastModified: data.date ? new Date(data.date) : now,
-            changeFrequency: 'monthly' as const,
-            priority: 0.6,
-          };
-        });
-    }
-  } catch (error) {
-    console.error('Failed to parse blog directory for sitemap:', error);
-  }
+  // Individual products, grouped by catalogue, with their photos
+  const products = PRODUCT_CATALOGS.flatMap((catalog) =>
+    catalog.products.map((product) =>
+      page(getProductPath(product.id), 0.7, 'monthly', product.image ? { images: [abs(product.image)] } : {})
+    )
+  );
 
-  return [...staticRoutes, ...serviceRoutes, ...productRoutes, ...categoryRoutes, ...blogRoutes];
+  const company = [page('/about', 0.6, 'yearly'), page('/blog', 0.6, 'weekly')];
+
+  const all = [...core, ...services, ...contact, ...categories, ...productHubs, ...products, ...company, ...blogPosts()];
+
+  // Never list the same page twice, even if a route is added to two lists by mistake
+  const seen = new Set<string>();
+  return all.filter((entry) => !seen.has(entry.url) && seen.add(entry.url));
 }
