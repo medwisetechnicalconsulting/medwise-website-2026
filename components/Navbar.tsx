@@ -31,6 +31,8 @@ export default function Navbar({
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [productsOpen, setProductsOpen] = useState(false);
+  const [mobileProductsOpen, setMobileProductsOpen] = useState(false);
+  const [openGroup, setOpenGroup] = useState<string | null>(null);
   const productsRef = useRef<HTMLDivElement>(null);
 
   // Close menus on navigation (adjusting state during render, as React recommends)
@@ -39,6 +41,8 @@ export default function Navbar({
     setLastPath(pathname);
     setMobileOpen(false);
     setProductsOpen(false);
+    setMobileProductsOpen(false);
+    setOpenGroup(null);
   }
 
   // Close the products menu on outside click or Escape
@@ -187,45 +191,88 @@ export default function Navbar({
           aria-label="Main"
           className="lg:hidden border-t border-[hsl(var(--border))] bg-white max-h-[calc(100dvh-4rem)] overflow-y-auto"
         >
-          <div className="container-site py-4">
-            <p className="pt-2 pb-1 text-sm font-semibold text-[hsl(var(--muted-foreground))]">Products</p>
-            <div className="border-b border-[hsl(var(--border))] pb-3">
-              {productGroups.map((group) => (
-                <div key={group.id} className="pt-2">
-                  <p className="text-sm text-[hsl(var(--muted-foreground))]">{group.name}</p>
-                  <ul>
-                    {group.categories.map((c) => (
-                      <li key={c.href}>
-                        <Link href={c.href} className="block py-2.5 font-medium">
-                          {c.name}
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-              <div className="pt-2">
-                <p className="text-sm text-[hsl(var(--muted-foreground))]">Setups and parts</p>
-                <ul>
-                  {extraLinks.map((l) => (
-                    <li key={l.href}>
-                      <Link href={l.href} className="block py-2.5 font-medium">
-                        {l.name}
-                      </Link>
-                    </li>
-                  ))}
-                  <li>
+          <div className="container-site py-2">
+            <ul className="divide-y divide-[hsl(var(--border))]">
+              {/* Products is collapsed by default so the other links stay in view. */}
+              <li>
+                <button
+                  type="button"
+                  onClick={() => setMobileProductsOpen((o) => !o)}
+                  aria-expanded={mobileProductsOpen}
+                  aria-controls="mobile-products"
+                  className={`flex w-full items-center justify-between py-3.5 text-base font-medium cursor-pointer ${
+                    isActive('/products') ? 'text-[hsl(var(--primary))]' : ''
+                  }`}
+                >
+                  Products
+                  <ChevronDown
+                    className={`w-5 h-5 transition-transform ${mobileProductsOpen ? 'rotate-180' : ''}`}
+                    aria-hidden="true"
+                  />
+                </button>
+                {mobileProductsOpen && (
+                  <div id="mobile-products" className="pb-3">
                     <Link href="/products" className="block py-2.5 font-semibold text-[hsl(var(--primary))]">
                       All product categories
                     </Link>
-                  </li>
-                </ul>
-              </div>
-            </div>
-            <ul className="py-2">
+                    <ul className="border-l-2 border-[hsl(var(--border))]">
+                      {productGroups.map((group) => {
+                        const open = openGroup === group.id;
+                        return (
+                          <li key={group.id}>
+                            <button
+                              type="button"
+                              onClick={() => setOpenGroup(open ? null : group.id)}
+                              aria-expanded={open}
+                              aria-controls={`mobile-group-${group.id}`}
+                              className="flex w-full items-center justify-between py-2.5 pl-4 font-medium cursor-pointer"
+                            >
+                              {group.name}
+                              <ChevronDown
+                                className={`w-4 h-4 text-[hsl(var(--muted-foreground))] transition-transform ${open ? 'rotate-180' : ''}`}
+                                aria-hidden="true"
+                              />
+                            </button>
+                            {open && (
+                              <ul id={`mobile-group-${group.id}`} className="pb-2">
+                                {group.categories.map((c) => (
+                                  <li key={c.href}>
+                                    <Link
+                                      href={c.href}
+                                      aria-current={pathname === c.href ? 'page' : undefined}
+                                      className={`block py-2 pl-8 text-[0.9375rem] ${
+                                        pathname === c.href
+                                          ? 'font-semibold text-[hsl(var(--primary))]'
+                                          : 'text-[hsl(var(--muted-foreground))]'
+                                      }`}
+                                    >
+                                      {c.name}
+                                    </Link>
+                                  </li>
+                                ))}
+                              </ul>
+                            )}
+                          </li>
+                        );
+                      })}
+                      {extraLinks.map((l) => (
+                        <li key={l.href}>
+                          <Link href={l.href} className="block py-2.5 pl-4 font-medium">
+                            {l.name}
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+              </li>
               {MAIN_LINKS.map((l) => (
                 <li key={l.href}>
-                  <Link href={l.href} className={`block ${linkClass(l.href)} py-3 text-base`}>
+                  <Link
+                    href={l.href}
+                    aria-current={isActive(l.href) ? 'page' : undefined}
+                    className={`block py-3.5 text-base font-medium ${isActive(l.href) ? 'text-[hsl(var(--primary))]' : ''}`}
+                  >
                     {l.label}
                   </Link>
                 </li>

@@ -75,20 +75,20 @@ export default function Footer() {
                 <span>Kisumu Kakamega Road, Kisumu (head office) and Nairobi</span>
               </li>
               <li className="flex gap-3">
-                <Phone className="mt-0.5 h-4 w-4 shrink-0 text-[hsl(var(--primary))]" aria-hidden="true" />
+                <Phone className="mt-1.5 h-4 w-4 shrink-0 text-[hsl(var(--primary))]" aria-hidden="true" />
                 <span>
-                  <a href={`tel:${SITE_CONFIG.telephone}`} className="font-semibold hover:text-[hsl(var(--primary))]">
+                  <a href={`tel:${SITE_CONFIG.telephone}`} className="inline-block py-1 font-semibold hover:text-[hsl(var(--primary))]">
                     {SITE_CONFIG.telephone}
                   </a>
                   <span className="text-[hsl(var(--muted-foreground))]"> or </span>
-                  <a href={`tel:${SITE_CONFIG.altTelephone}`} className="hover:text-[hsl(var(--primary))]">
+                  <a href={`tel:${SITE_CONFIG.altTelephone}`} className="inline-block py-1 hover:text-[hsl(var(--primary))]">
                     {SITE_CONFIG.altTelephone}
                   </a>
                 </span>
               </li>
               <li className="flex gap-3">
-                <Mail className="mt-0.5 h-4 w-4 shrink-0 text-[hsl(var(--primary))]" aria-hidden="true" />
-                <a href={`mailto:${SITE_CONFIG.email}`} className="break-all hover:text-[hsl(var(--primary))]">
+                <Mail className="mt-1.5 h-4 w-4 shrink-0 text-[hsl(var(--primary))]" aria-hidden="true" />
+                <a href={`mailto:${SITE_CONFIG.email}`} className="inline-block py-1 break-all hover:text-[hsl(var(--primary))]">
                   {SITE_CONFIG.email}
                 </a>
               </li>
@@ -102,10 +102,11 @@ export default function Footer() {
           {COLUMNS.map((col) => (
             <nav key={col.title} aria-label={col.title} className="lg:col-span-2">
               <h2 className="text-sm font-semibold text-[hsl(var(--foreground))]">{col.title}</h2>
-              <ul className="mt-4 space-y-2.5 text-[0.9375rem] text-[hsl(var(--muted-foreground))]">
+              <ul className="mt-3 text-[0.9375rem] text-[hsl(var(--muted-foreground))]">
                 {col.links.map((l) => (
                   <li key={l.label}>
-                    <Link href={l.href} className="hover:text-[hsl(var(--primary))]">
+                    {/* py-1.5 makes each link a comfortable tap target on phones */}
+                    <Link href={l.href} className="inline-block py-1.5 hover:text-[hsl(var(--primary))]">
                       {l.label}
                     </Link>
                   </li>

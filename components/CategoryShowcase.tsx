@@ -60,19 +60,17 @@ export function HowWeWork() {
         <p className="mt-3 max-w-2xl text-base sm:text-lg leading-relaxed text-[hsl(var(--muted-foreground))]">
           One team of biomedical engineers from the first question to years of servicing.
         </p>
-        <ol className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        {/* Same ruled-step style as the homepage "How a project runs" section. */}
+        <ol className="mt-8 sm:mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-8">
           {STEPS.map((step, i) => (
-            <li key={step.title} className="flex flex-col rounded-lg border border-[hsl(var(--border))] bg-white p-5">
-              <span className="text-sm font-semibold text-[hsl(var(--primary))]">Step {i + 1}</span>
-              <h3 className="mt-1 font-semibold text-lg leading-snug">{step.title}</h3>
+            <li key={step.title} className="border-t-2 border-[hsl(var(--primary))] pt-5">
+              <span className="block text-sm font-semibold text-[hsl(var(--primary))]">Step {i + 1}</span>
+              <h3 className="mt-2 font-semibold text-lg leading-snug">
+                <Link href={step.href} className="underline-offset-4 hover:text-[hsl(var(--primary))] hover:underline">
+                  {step.title}
+                </Link>
+              </h3>
               <p className="mt-2 text-[0.9375rem] leading-relaxed text-[hsl(var(--muted-foreground))]">{step.text}</p>
-              <Link
-                href={step.href}
-                className="mt-auto pt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-[hsl(var(--primary))]"
-              >
-                Learn more
-                <ArrowRight className="w-4 h-4" aria-hidden="true" />
-              </Link>
             </li>
           ))}
         </ol>
@@ -184,21 +182,22 @@ export default function CategoryShowcase({ slug }: { slug: string }) {
           <p className="mt-3 max-w-2xl text-base leading-relaxed text-[hsl(var(--muted-foreground))]">
             Prices depend on brand, model and configuration. Ask about any item and we will send options with prices.
           </p>
-          <ul className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          {/* A price-list style table of rows; each whole row opens a WhatsApp quote request. */}
+          <ul className="mt-8 grid grid-cols-1 lg:grid-cols-2 lg:gap-x-12 border-t border-[hsl(var(--border))]">
             {category.items.map((item) => (
-              <li
-                key={item}
-                className="flex flex-col justify-between gap-4 rounded-lg border border-[hsl(var(--border))] bg-white p-5"
-              >
-                <span className="font-semibold leading-snug">{item}</span>
+              <li key={item} className="border-b border-[hsl(var(--border))]">
                 <a
                   href={whatsAppQuoteUrl(item, category)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-[hsl(var(--primary))]"
+                  className="group flex min-h-[3.5rem] items-center justify-between gap-4 py-3.5"
                 >
-                  Ask for a price
-                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                  <span className="font-medium leading-snug group-hover:text-[hsl(var(--primary))]">{item}</span>
+                  <span className="inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-[hsl(var(--primary))]">
+                    <span className="hidden sm:inline">Ask for a price</span>
+                    <span className="sm:hidden">Price</span>
+                    <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                  </span>
                 </a>
               </li>
             ))}
