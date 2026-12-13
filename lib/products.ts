@@ -6,18 +6,35 @@ export type ProductCategory =
   | 'immunoassay'
   | 'microscopes'
   | 'lab-equipment'
-  | 'consumables';
+  | 'consumables'
+  // Orthopaedics, physiotherapy and home care (lib/orthopaedics.ts)
+  | 'wheelchairs'
+  | 'walking-aids'
+  | 'supports-braces'
+  | 'physiotherapy'
+  | 'home-care'
+  | 'cast-care';
 
 export interface ProductSpecItem {
   label: string;
   value: string;
 }
 
+/** Credit for a photo used under a licence that asks for one (e.g. CC BY). */
+export interface ImageCredit {
+  author: string;
+  license: string;
+  /** The photo's page on Wikimedia Commons, Pexels, etc. */
+  source: string;
+}
+
 export interface Product {
   id: string;
   name: string;
+  /** Short name used in breadcrumbs and headings, e.g. "BC-10" or "Standard wheelchair". */
   model: string;
-  brand: string;
+  /** Left out for generic items that are not sold under one brand. */
+  brand?: string;
   category: ProductCategory;
   subcategory: string;
   price: number | null; // null for Price on Request
@@ -26,19 +43,22 @@ export interface Product {
   description: string;
   badge?: string;
   image?: string;
+  imageCredit?: ImageCredit;
   highlights: string[];
   specs: ProductSpecItem[];
   warranty?: string;
   delivery?: string;
 }
 
-export const CATEGORIES_CONFIG: {
+export interface ProductCategoryConfig {
   id: ProductCategory;
   name: string;
   shortName: string;
   description: string;
   iconName: string;
-}[] = [
+}
+
+export const CATEGORIES_CONFIG: ProductCategoryConfig[] = [
   {
     id: 'hematology',
     name: 'Hematology Analyzers',
@@ -1019,7 +1039,7 @@ export function getProductWhatsAppUrl(
     `Hello Medwise Technical Consulting,`,
     ``,
     `I would like to BUY / INQUIRE via WhatsApp regarding:`,
-    `• Product: ${product.name} (${product.model})`,
+    product.brand ? `• Product: ${product.name} (${product.model})` : `• Product: ${product.name}`,
     `• Category: ${product.subcategory}`,
     `• Product Link: ${productUrl}`,
     ``,

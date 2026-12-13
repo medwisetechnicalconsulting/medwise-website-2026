@@ -5,7 +5,7 @@ import PageHeader from '@/components/PageHeader';
 import FinalCtaSection from '@/components/FinalCtaSection';
 import ProductsCatalogClient from '@/components/ProductsCatalogClient';
 import { SITE_CONFIG, getBreadcrumbSchema, getCatalogListSchema, getFaqSchema } from '@/lib/seo/schema';
-import { PRODUCTS_CATALOG, getProductPath } from '@/lib/products';
+import { PRODUCTS_CATALOG, CATEGORIES_CONFIG, getProductPath } from '@/lib/products';
 
 export const metadata: Metadata = {
   title: 'Medical & Lab Equipment Prices in Kenya (KSh)',
@@ -153,7 +153,7 @@ export default function LaboratoryEquipmentPage() {
 
       <section aria-label="Equipment catalogue" className="bg-white py-10 sm:py-14">
         <div className="container-site">
-          <ProductsCatalogClient />
+          <ProductsCatalogClient products={PRODUCTS_CATALOG} categories={CATEGORIES_CONFIG} />
         </div>
       </section>
 

@@ -4,7 +4,8 @@ import path from 'path';
 import matter from 'gray-matter';
 import { SITE_CONFIG } from '@/lib/seo/schema';
 import { SERVICES_DATA } from '@/lib/services-data';
-import { PRODUCTS_CATALOG, getProductPath } from '@/lib/products';
+import { getProductPath } from '@/lib/products';
+import { ALL_PRODUCTS } from '@/lib/catalogs';
 import { CATALOG_CATEGORIES } from '@/lib/categories';
 
 type ChangeFrequency = NonNullable<MetadataRoute.Sitemap[number]['changeFrequency']>;
@@ -41,7 +42,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }));
 
   // 3. Individual product pages (/products/[id])
-  const productRoutes: MetadataRoute.Sitemap = PRODUCTS_CATALOG.map((product) => ({
+  const productRoutes: MetadataRoute.Sitemap = ALL_PRODUCTS.map((product) => ({
     url: `${baseUrl}${getProductPath(product.id)}`,
     lastModified: now,
     changeFrequency: 'weekly',

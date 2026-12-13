@@ -3,14 +3,27 @@
 import { useState, useMemo, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { Search, X } from 'lucide-react';
-import { ProductCategory, CATEGORIES_CONFIG, PRODUCTS_CATALOG } from '@/lib/products';
+import type { Product, ProductCategory, ProductCategoryConfig } from '@/lib/products';
 import ProductCard from './ProductCard';
 import { SITE_CONFIG } from '@/lib/seo/schema';
 
-const VALID = ['hematology', 'biochemistry', 'immunoassay', 'microscopes', 'lab-equipment'];
+interface ProductsCatalogClientProps {
+  products: Product[];
+  categories: ProductCategoryConfig[];
+  /** Wording for this catalogue, e.g. "equipment" and "models", or "products" and "products". */
+  labels?: { all: string; noun: string; count: string; search: string };
+}
 
-export default function ProductsCatalogClient() {
+const LAB_LABELS = {
+  all: 'All equipment',
+  noun: 'equipment',
+  count: 'models',
+  search: 'Search by model, brand or specification',
+};
+
+export default function ProductsCatalogClient({ products, categories, labels = LAB_LABELS }: ProductsCatalogClientProps) {
   const router = useRouter();
+  const VALID = categories.map((c) => c.id as string);
   const [selectedCategory, setSelectedCategory] = useState<ProductCategory | 'all'>('all');
   const [searchQuery, setSearchQuery] = useState('');
 
@@ -31,6 +44,8 @@ export default function ProductsCatalogClient() {
       const el = document.getElementById(window.location.hash.slice(1));
       if (el) setTimeout(() => el.scrollIntoView({ block: 'center' }), 300);
     }
+    // VALID is derived from the categories prop, which does not change after the first render.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [router]);
 
   const handleCategoryChange = (cat: ProductCategory | 'all') => {
@@ -43,15 +58,15 @@ export default function ProductsCatalogClient() {
 
   const filteredProducts = useMemo(() => {
     const q = searchQuery.toLowerCase().trim();
-    return PRODUCTS_CATALOG.filter((p) => {
+    return products.filter((p) => {
       if (selectedCategory !== 'all' && p.category !== selectedCategory) return false;
       if (!q) return true;
       return (
-        [p.name, p.model, p.brand, p.subcategory, p.tagline].some((s) => s.toLowerCase().includes(q)) ||
+        [p.name, p.model, p.brand ?? '', p.subcategory, p.tagline].some((s) => s.toLowerCase().includes(q)) ||
         p.specs.some((s) => s.label.toLowerCase().includes(q) || s.value.toLowerCase().includes(q))
       );
     });
-  }, [selectedCategory, searchQuery]);
+  }, [products, selectedCategory, searchQuery]);
 
   const isFiltering = selectedCategory !== 'all' || searchQuery.trim() !== '';
   const reset = () => {
@@ -60,11 +75,11 @@ export default function ProductsCatalogClient() {
   };
 
   const tabs: { id: ProductCategory | 'all'; label: string; count: number }[] = [
-    { id: 'all', label: 'All equipment', count: PRODUCTS_CATALOG.length },
-    ...CATEGORIES_CONFIG.map((c) => ({
+    { id: 'all', label: labels.all, count: products.length },
+    ...categories.map((c) => ({
       id: c.id,
       label: c.name,
-      count: PRODUCTS_CATALOG.filter((p) => p.category === c.id).length,
+      count: products.filter((p) => p.category === c.id).length,
     })),
   ];
 
@@ -73,7 +88,7 @@ export default function ProductsCatalogClient() {
       <div className="flex flex-col md:flex-row md:items-center gap-4 justify-between">
         <div className="relative w-full md:max-w-md">
           <label htmlFor="product-search" className="sr-only">
-            Search equipment
+            Search {labels.noun}
           </label>
           <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[hsl(var(--muted-foreground))]" aria-hidden="true" />
           <input
@@ -81,7 +96,7 @@ export default function ProductsCatalogClient() {
             type="search"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Search by model, brand or specification"
+            placeholder={labels.search}
             className="w-full min-h-[44px] rounded-md border border-[hsl(var(--border))] bg-white py-2.5 pl-10 pr-10 text-base placeholder:text-[hsl(var(--muted-foreground))] focus:border-[hsl(var(--primary))] focus:outline-none focus:ring-2 focus:ring-[hsl(var(--primary)/0.15)]"
           />
           {searchQuery && (
@@ -97,7 +112,7 @@ export default function ProductsCatalogClient() {
         </div>
         <p className="text-sm text-[hsl(var(--muted-foreground))]" aria-live="polite">
           Showing <strong className="font-semibold text-[hsl(var(--foreground))]">{filteredProducts.length}</strong> of{' '}
-          {PRODUCTS_CATALOG.length} models
+          {products.length} {labels.count}
           {isFiltering && (
             <button type="button" onClick={reset} className="ml-3 font-semibold text-[hsl(var(--primary))] hover:underline cursor-pointer">
               Clear filters
@@ -137,9 +152,9 @@ export default function ProductsCatalogClient() {
         </div>
       ) : (
         <div className="mt-8 rounded-lg border border-dashed border-[hsl(var(--border))] p-10 text-center">
-          <h3 className="font-semibold text-lg">No equipment matched &ldquo;{searchQuery}&rdquo;</h3>
+          <h3 className="font-semibold text-lg">No {labels.noun} matched &ldquo;{searchQuery}&rdquo;</h3>
           <p className="mx-auto mt-2 max-w-md text-[0.9375rem] text-[hsl(var(--muted-foreground))]">
-            We source many models that are not listed here. Tell us what you need and we will quote it.
+            We source many items that are not listed here. Tell us what you need and we will quote it.
           </p>
           <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
             <button type="button" onClick={reset} className="btn-pill-secondary cursor-pointer">
