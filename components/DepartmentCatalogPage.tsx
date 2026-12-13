@@ -1,63 +1,44 @@
-import type { Metadata } from 'next';
 import Image from 'next/image';
-import { redirect } from 'next/navigation';
 import PageHeader from './PageHeader';
-import { getDepartment, getDepartmentHref } from '@/lib/departments';
-import { SITE_CONFIG, getBreadcrumbSchema, getCatalogListSchema } from '@/lib/seo/schema';
+import FinalCtaSection from './FinalCtaSection';
+import CategoryShowcase, { CategoryExtras, categoryBreadcrumbLd, getCategoryMetadata } from './CategoryShowcase';
+import { getDepartment } from '@/lib/departments';
+import { getCategory } from '@/lib/categories';
+import { getCatalogListSchema } from '@/lib/seo/schema';
 
-export function getDepartmentMetadata(slug: string): Metadata {
-  const department = getDepartment(slug);
-  const path = `/products/${department.slug}`;
-  return {
-    title: department.title,
-    description: department.description,
-    alternates: { canonical: path },
-    openGraph: {
-      title: `${department.title} | ${SITE_CONFIG.name}`,
-      description: department.description,
-      url: `${SITE_CONFIG.url}${path}`,
-      siteName: SITE_CONFIG.name,
-      images: [{ url: SITE_CONFIG.ogImage }],
-    },
-  };
-}
+export const getDepartmentMetadata = getCategoryMetadata;
 
+// A category with its own product catalog. Until the catalog has products,
+// the page shows what we supply in that category instead.
 export default function DepartmentCatalogPage({ slug }: { slug: string }) {
   const department = getDepartment(slug);
+  if (department.products.length === 0) return <CategoryShowcase slug={slug} />;
 
-  // No products yet: send visitors to the Others page instead of showing an empty page.
-  // redirect() is temporary (307), so search engines will pick the page up once it has products.
-  if (department.products.length === 0) redirect(getDepartmentHref(slug));
-
-  const path = `/products/${department.slug}`;
+  const category = getCategory(slug);
+  const path = `/products/${slug}`;
   const listLd = getCatalogListSchema(
-    { name: department.title, description: department.description, pagePath: path },
+    { name: category.title, description: category.description, pagePath: path },
     department.products.map((product) => ({
       id: product.id,
       name: product.name,
       description: product.description,
       pagePath: path,
       image: product.image,
-      category: department.name,
+      category: category.name,
       price: product.price,
       specs: product.keySpecs,
     }))
   );
-  const breadcrumbLd = getBreadcrumbSchema([
-    { name: 'Home', url: '/' },
-    { name: 'Products', url: '/products' },
-    { name: department.name, url: path },
-  ]);
 
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(listLd) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(categoryBreadcrumbLd(category)) }} />
 
       <PageHeader
-        crumbs={[{ name: 'Home', href: '/' }, { name: 'Products', href: '/products' }, { name: department.name }]}
-        title={department.title}
-        intro={department.intro}
+        crumbs={[{ name: 'Home', href: '/' }, { name: 'Products', href: '/products' }, { name: category.name }]}
+        title={category.title}
+        intro={category.intro}
       />
 
       <section className="bg-white py-10 sm:py-14">
@@ -117,6 +98,9 @@ export default function DepartmentCatalogPage({ slug }: { slug: string }) {
           ))}
         </div>
       </section>
+
+      <CategoryExtras category={category} />
+      <FinalCtaSection />
     </>
   );
 }

@@ -3,8 +3,9 @@ import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import PageHeader from '@/components/PageHeader';
 import FinalCtaSection from '@/components/FinalCtaSection';
+import { HowWeWork } from '@/components/CategoryShowcase';
 import { SITE_CONFIG, getBreadcrumbSchema } from '@/lib/seo/schema';
-import { PRODUCT_EXTRA_LINKS, getLiveCategoryGroups } from '@/lib/categories';
+import { PRODUCT_EXTRA_LINKS, getCategoryGroups } from '@/lib/categories';
 
 const description =
   'Medical and laboratory equipment in Kenya by category, with prices in KSh. Supplied, installed and serviced by our biomedical engineers in Kisumu and Nairobi.';
@@ -24,7 +25,7 @@ export const metadata: Metadata = {
   },
 };
 
-function CategoryCard({ href, name, note, count }: { href: string; name: string; note: string; count?: number }) {
+function CategoryCard({ href, name, note, cta }: { href: string; name: string; note: string; cta: string }) {
   return (
     <Link
       href={href}
@@ -33,7 +34,7 @@ function CategoryCard({ href, name, note, count }: { href: string; name: string;
       <h3 className="font-semibold text-lg leading-snug group-hover:text-[hsl(var(--primary))]">{name}</h3>
       <p className="mt-2 text-[0.9375rem] leading-relaxed text-[hsl(var(--muted-foreground))]">{note}</p>
       <span className="mt-auto pt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-[hsl(var(--primary))]">
-        {count ? `View ${count} products` : 'View'}
+        {cta}
         <ArrowRight className="w-4 h-4" aria-hidden="true" />
       </span>
     </Link>
@@ -41,7 +42,7 @@ function CategoryCard({ href, name, note, count }: { href: string; name: string;
 }
 
 export default function ProductsHubPage() {
-  const groups = getLiveCategoryGroups();
+  const groups = getCategoryGroups();
   const breadcrumbLd = getBreadcrumbSchema([
     { name: 'Home', url: '/' },
     { name: 'Products', url: '/products' },
@@ -54,7 +55,7 @@ export default function ProductsHubPage() {
       <PageHeader
         crumbs={[{ name: 'Home', href: '/' }, { name: 'Products' }]}
         title="Medical equipment and supplies in Kenya"
-        intro="Browse by category, with prices in KSh. Every delivery includes site inspection, commissioning and training by our engineers."
+        intro="Equipment and supplies for clinics, laboratories and hospitals, with advice before you buy and engineers who install, train and maintain. Every delivery includes site inspection, commissioning and training."
       />
 
       <section aria-label="Product categories" className="bg-white py-12 sm:py-16">
@@ -64,7 +65,13 @@ export default function ProductsHubPage() {
               <h2 className="font-bold tracking-tight text-2xl sm:text-3xl">{group.name}</h2>
               <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
                 {group.categories.map((c) => (
-                  <CategoryCard key={c.href} href={c.href} name={c.name} note={c.note} count={c.productCount} />
+                  <CategoryCard
+                    key={c.href}
+                    href={c.href}
+                    name={c.name}
+                    note={c.note}
+                    cta={c.productCount ? `View ${c.productCount} products` : 'See what we supply'}
+                  />
                 ))}
               </div>
             </div>
@@ -74,7 +81,7 @@ export default function ProductsHubPage() {
             <h2 className="font-bold tracking-tight text-2xl sm:text-3xl">Setups and parts</h2>
             <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
               {PRODUCT_EXTRA_LINKS.map((l) => (
-                <CategoryCard key={l.href} href={l.href} name={l.name} note={l.note} />
+                <CategoryCard key={l.href} href={l.href} name={l.name} note={l.note} cta="View" />
               ))}
             </div>
           </div>
@@ -89,6 +96,7 @@ export default function ProductsHubPage() {
         </div>
       </section>
 
+      <HowWeWork />
       <FinalCtaSection />
     </>
   );

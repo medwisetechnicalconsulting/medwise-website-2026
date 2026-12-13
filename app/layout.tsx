@@ -6,7 +6,7 @@ import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import FloatingWhatsApp from '@/components/FloatingWhatsApp';
 import { SITE_CONFIG, getMedicalBusinessSchema } from '@/lib/seo/schema';
-import { PRODUCT_EXTRA_LINKS, getLiveCategoryGroups } from '@/lib/categories';
+import { PRODUCT_EXTRA_LINKS, getCategoryGroups } from '@/lib/categories';
 
 const GA_ID = 'G-0Y1TFWLNSE';
 
@@ -124,7 +124,7 @@ function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());
 gtag('config', '${GA_ID}');`}
         </Script>
-        <Navbar productGroups={getLiveCategoryGroups()} extraLinks={PRODUCT_EXTRA_LINKS} />
+        <Navbar productGroups={getCategoryGroups()} extraLinks={PRODUCT_EXTRA_LINKS} />
         <main className="flex-grow">{children}</main>
         <Footer />
         <FloatingWhatsApp />
