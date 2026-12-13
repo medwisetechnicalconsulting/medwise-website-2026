@@ -76,15 +76,9 @@ export default function Footer() {
               </li>
               <li className="flex gap-3">
                 <Phone className="mt-1.5 h-4 w-4 shrink-0 text-[hsl(var(--primary))]" aria-hidden="true" />
-                <span>
-                  <a href={`tel:${SITE_CONFIG.telephone}`} className="inline-block py-1 font-semibold hover:text-[hsl(var(--primary))]">
-                    {SITE_CONFIG.telephone}
-                  </a>
-                  <span className="text-[hsl(var(--muted-foreground))]"> or </span>
-                  <a href={`tel:${SITE_CONFIG.altTelephone}`} className="inline-block py-1 hover:text-[hsl(var(--primary))]">
-                    {SITE_CONFIG.altTelephone}
-                  </a>
-                </span>
+                <a href={`tel:${SITE_CONFIG.telephone}`} className="inline-block py-1 font-semibold hover:text-[hsl(var(--primary))]">
+                  {SITE_CONFIG.telephone}
+                </a>
               </li>
               <li className="flex gap-3">
                 <Mail className="mt-1.5 h-4 w-4 shrink-0 text-[hsl(var(--primary))]" aria-hidden="true" />
