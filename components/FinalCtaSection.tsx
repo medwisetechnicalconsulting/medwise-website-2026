@@ -1,10 +1,12 @@
 import Link from 'next/link';
 import { Phone } from 'lucide-react';
 import { SITE_CONFIG } from '@/lib/seo/schema';
+import PhotoBackdrop from '@/components/PhotoBackdrop';
 
 export default function FinalCtaSection() {
   return (
-    <section className="bg-[hsl(var(--foreground))] text-white py-16 sm:py-20">
+    <section className="relative isolate overflow-hidden bg-[hsl(var(--foreground))] text-white py-16 sm:py-20">
+      <PhotoBackdrop src="/images/backgrounds/hospital-ward.jpg" position="center 60%" tint={0.85} />
       <div className="container-site grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center">
         <div className="lg:col-span-7">
           {/* Short rule in the logo red, the same mark as the header and footer lines */}

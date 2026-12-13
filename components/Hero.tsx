@@ -50,22 +50,20 @@ export default function Hero() {
           </dl>
         </div>
 
-        <figure className="lg:col-span-6">
+        {/* Licensed photo (Pexels), not a Medwise project, so it has no caption. */}
+        <div className="lg:col-span-6">
           <div className="relative aspect-[4/3] lg:aspect-[5/6] w-full overflow-hidden rounded-lg bg-slate-100">
             <Image
-              src="/images/gallery/narok-2.jpeg"
-              alt="Laboratory staff training on a newly installed chemistry analyzer at a hospital in Narok"
+              src="/images/backgrounds/lab-microscope.jpg"
+              alt="Laboratory scientist examining a slide under a microscope"
               fill
               priority
               quality={85}
               sizes="(max-width: 1024px) 100vw, 50vw"
-              className="object-cover object-[30%_center]"
+              className="object-cover object-[45%_center]"
             />
           </div>
-          <figcaption className="mt-3 text-sm text-[hsl(var(--muted-foreground))]">
-            Operator training after a chemistry analyzer installation in Narok.
-          </figcaption>
-        </figure>
+        </div>
       </div>
     </section>
   );
