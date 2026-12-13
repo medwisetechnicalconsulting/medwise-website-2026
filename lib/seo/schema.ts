@@ -32,7 +32,7 @@ export const SITE_CONFIG = {
     googleMaps: 'https://maps.google.com/?q=Medwise+Technical+Consulting+Kisumu+Kakamega+Road+Kenya',
     tiktok: 'https://www.tiktok.com/@medwise.technical',
     linkedin: 'https://www.linkedin.com/company/medwisetechnicalconsulting/',
-    facebook: 'https://www.facebook.com/share/1DcUPmPes2/',
+    facebook: 'https://www.facebook.com/profile.php?id=61575040874341',
     instagram: 'https://www.instagram.com/medwise_technical/',
     whatsapp: 'https://wa.me/254117233522',
   },
