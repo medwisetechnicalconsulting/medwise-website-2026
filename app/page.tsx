@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Hero from '@/components/Hero';
+import CategoryGridSection from '@/components/CategoryGridSection';
 import ServicesSection from '@/components/ServicesSection';
 import HowWeHelp from '@/components/HowWeHelp';
 import ProblemSection from '@/components/ProblemSection';
@@ -44,6 +45,8 @@ export default function HomePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }}
       />
       <Hero />
+      {/* The full product range right after the hero, as buyers expect from a supplier. */}
+      <CategoryGridSection />
       <ServicesSection />
       {/* Real project photos: the strongest proof, so they come early. */}
       <GallerySection />
