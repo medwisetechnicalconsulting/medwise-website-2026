@@ -1,5 +1,6 @@
 import { PRODUCTS_CATALOG } from '@/lib/products';
 import { ORTHO_CATALOG } from '@/lib/orthopaedics';
+import { FURNITURE_CATALOG } from '@/lib/hospital-furniture';
 import { CONSUMABLES_CATALOG } from '@/lib/consumables';
 import { DEPARTMENTS } from '@/lib/departments';
 
@@ -256,7 +257,7 @@ export const CATALOG_CATEGORIES: CatalogCategory[] = [
     name: 'Hospital furniture and beds',
     note: 'Hospital beds, couches, trolleys, lockers and ward furniture',
     group: 'infrastructure',
-    productCount: departmentCount('hospital-furniture'),
+    productCount: FURNITURE_CATALOG.length,
     title: 'Hospital Beds & Furniture Prices in Kenya',
     description:
       'Hospital beds, examination couches, bedside lockers, trolleys, screens and ward furniture in Kenya, with prices and delivery.',

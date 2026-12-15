@@ -2,7 +2,6 @@ import { DENTAL_CATALOG, getDentalWhatsAppUrl, type DentalProduct } from '@/lib/
 import { MATERNITY_CATALOG, getMaternityWhatsAppUrl } from '@/lib/maternity';
 import { THEATRE_CATALOG, getTheatreWhatsAppUrl } from '@/lib/theater';
 import { ICU_CATALOG, getIcuWhatsAppUrl } from '@/lib/icu';
-import { HOSPITAL_FURNITURE_CATALOG, getHospitalFurnitureWhatsAppUrl } from '@/lib/hospitalfuniture';
 
 // All department catalogs share the same product shape.
 export type DepartmentProduct = Omit<DentalProduct, 'department'> & { department: string };
@@ -21,11 +20,6 @@ export const DEPARTMENTS: Department[] = [
   { slug: 'maternal-newborn', products: MATERNITY_CATALOG, whatsAppUrl: (p) => getMaternityWhatsAppUrl(p) },
   { slug: 'theatre-surgical', products: THEATRE_CATALOG, whatsAppUrl: (p) => getTheatreWhatsAppUrl(p) },
   { slug: 'icu-critical-care', products: ICU_CATALOG, whatsAppUrl: (p) => getIcuWhatsAppUrl(p) },
-  {
-    slug: 'hospital-furniture',
-    products: HOSPITAL_FURNITURE_CATALOG,
-    whatsAppUrl: (p) => getHospitalFurnitureWhatsAppUrl(p),
-  },
 ];
 
 export function getDepartment(slug: string): Department {

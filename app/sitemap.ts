@@ -19,6 +19,7 @@ const LAST_CHANGED: Record<string, string> = {
   default: '2026-12-13',
   '/blog': '2026-12-12',
   '/products/spare-parts': '2026-12-12',
+  '/products/hospital-furniture': '2026-12-15',
 };
 const changed = (route: string) => new Date(LAST_CHANGED[route] ?? LAST_CHANGED.default);
 
@@ -83,7 +84,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // Individual products, grouped by catalogue, with their photos
   const products = PRODUCT_CATALOGS.flatMap((catalog) =>
     catalog.products.map((product) =>
-      page(getProductPath(product.id), 0.7, 'monthly', product.image ? { images: [abs(product.image)] } : {})
+      page(getProductPath(product.id), 0.7, 'monthly', {
+        // A product changes with its catalogue page
+        lastModified: changed(`/products/${catalog.slug}`),
+        ...(product.image && { images: [abs(product.image)] }),
+      })
     )
   );
 
