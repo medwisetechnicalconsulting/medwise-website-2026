@@ -74,7 +74,7 @@ const faqs = [
   {
     question: 'How much does dental equipment cost?',
     answer:
-      'Each product shows its price in KSh, and items marked "Price on request" are quoted when you ask. Prices can change with stock and the model supplied, so we confirm the price with your quotation. For a full clinic setup we quote the whole list together. Tap WhatsApp on any product or call +254 117 233 522.',
+      'Each product shows its price in KSh. Prices can change with stock and the model supplied, so we confirm the price with your quotation. For a full clinic setup we quote the whole list together. Tap WhatsApp on any product or call +254 117 233 522.',
   },
 ];
 
