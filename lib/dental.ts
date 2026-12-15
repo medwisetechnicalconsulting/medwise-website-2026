@@ -164,8 +164,8 @@ export const DENTAL_CATALOG: Product[] = [
     model: 'Ultrasonic scaler',
     category: 'restorative-hygiene',
     subcategory: 'Scaler',
-    price: null,
-    priceFormatted: 'Price on request',
+    price: 30000,
+    priceFormatted: 'KSh 30,000',
     image: `${IMG}/ultrasonic-scaler.webp`,
     tagline: 'Removes tartar, plaque and stains with vibration and water. Four tips included.',
     description:
@@ -190,8 +190,8 @@ export const DENTAL_CATALOG: Product[] = [
     model: 'LED curing light',
     category: 'restorative-hygiene',
     subcategory: 'Curing light',
-    price: null,
-    priceFormatted: 'Price on request',
+    price: 15000,
+    priceFormatted: 'KSh 15,000',
     image: `${IMG}/led-curing-light.webp`,
     tagline: 'Rechargeable blue light that sets composite fillings, with three modes and a timer.',
     description:
