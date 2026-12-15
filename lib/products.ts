@@ -13,7 +13,18 @@ export type ProductCategory =
   | 'supports-braces'
   | 'physiotherapy'
   | 'home-care'
-  | 'cast-care';
+  | 'cast-care'
+  // Hospital furniture and beds (lib/hospital-furniture.ts)
+  | 'hospital-beds'
+  | 'mattresses'
+  | 'trolleys'
+  | 'ward-furniture'
+  | 'examination-delivery'
+  // Dental (lib/dental.ts)
+  | 'dental-units'
+  | 'endodontics'
+  | 'restorative-hygiene'
+  | 'compressors-sterilisation';
 
 export interface ProductSpecItem {
   label: string;

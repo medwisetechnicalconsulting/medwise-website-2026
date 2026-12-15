@@ -12,6 +12,13 @@ interface PageProps {
   params: Promise<{ id: string }>;
 }
 
+// Lowercase the first word for use mid-sentence, but keep acronyms (ICU, TENS) and proper names (Mayo) as written.
+function lowerFirst(text: string): string {
+  const [first, ...rest] = text.split(' ');
+  if (/^[A-Z0-9]{2,}$/.test(first) || first === 'Mayo') return text;
+  return [first.toLowerCase(), ...rest].join(' ');
+}
+
 // Only the products in the catalog get pages; any other /products/<id> is a 404.
 export const dynamicParams = false;
 
@@ -207,7 +214,7 @@ export default async function ProductPage({ params }: PageProps) {
           <div className="mt-14 sm:mt-16 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 border-t border-[hsl(var(--border))] pt-10 sm:pt-12">
             <section className="lg:col-span-7">
               <h2 className="font-bold tracking-tight text-2xl sm:text-[1.75rem]">
-                {branded ? `About the ${product.model}` : `About the ${product.model.toLowerCase()}`}
+                {branded ? `About the ${product.model}` : `About the ${lowerFirst(product.model)}`}
               </h2>
               <p className="mt-4 text-base sm:text-[1.0625rem] leading-relaxed text-[hsl(var(--muted-foreground))]">{product.description}</p>
               {product.highlights.length > 0 && (
