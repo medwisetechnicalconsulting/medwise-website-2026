@@ -19,7 +19,12 @@ export type ProductCategory =
   | 'mattresses'
   | 'trolleys'
   | 'ward-furniture'
-  | 'examination-delivery';
+  | 'examination-delivery'
+  // Dental (lib/dental.ts)
+  | 'dental-units'
+  | 'endodontics'
+  | 'restorative-hygiene'
+  | 'compressors-sterilisation';
 
 export interface ProductSpecItem {
   label: string;

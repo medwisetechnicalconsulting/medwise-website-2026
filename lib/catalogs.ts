@@ -1,6 +1,7 @@
 import { PRODUCTS_CATALOG, CATEGORIES_CONFIG, type Product, type ProductCategoryConfig } from '@/lib/products';
 import { ORTHO_CATALOG, ORTHO_CATEGORIES_CONFIG } from '@/lib/orthopaedics';
 import { FURNITURE_CATALOG, FURNITURE_CATEGORIES_CONFIG } from '@/lib/hospital-furniture';
+import { DENTAL_CATALOG, DENTAL_CATEGORIES_CONFIG } from '@/lib/dental';
 
 // Every product catalogue that has its own product pages at /products/<id>.
 // Add a catalogue here and its products get pages, sitemap entries and breadcrumbs.
@@ -30,6 +31,14 @@ export const PRODUCT_CATALOGS: ProductCatalog[] = [
     categories: ORTHO_CATEGORIES_CONFIG,
     specsNote:
       'Typical specifications for this type of product. The exact model, sizes and ratings are confirmed with your quotation.',
+  },
+  {
+    slug: 'dental',
+    label: 'Dental',
+    products: DENTAL_CATALOG,
+    categories: DENTAL_CATEGORIES_CONFIG,
+    specsNote:
+      'Typical specifications for this type of product. The exact model and ratings are confirmed with your quotation.',
   },
   {
     slug: 'hospital-furniture',

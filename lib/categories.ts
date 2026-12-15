@@ -1,6 +1,7 @@
 import { PRODUCTS_CATALOG } from '@/lib/products';
 import { ORTHO_CATALOG } from '@/lib/orthopaedics';
 import { FURNITURE_CATALOG } from '@/lib/hospital-furniture';
+import { DENTAL_CATALOG } from '@/lib/dental';
 import { CONSUMABLES_CATALOG } from '@/lib/consumables';
 import { DEPARTMENTS } from '@/lib/departments';
 
@@ -213,7 +214,7 @@ export const CATALOG_CATEGORIES: CatalogCategory[] = [
     name: 'Dental',
     note: 'Dental chairs, compressors, dental X-ray and handpieces',
     group: 'departments',
-    productCount: departmentCount('dental'),
+    productCount: DENTAL_CATALOG.length,
     title: 'Dental Equipment & Prices in Kenya',
     description:
       'Dental chairs, compressors, intraoral X-ray, scalers, curing lights and autoclaves for dental clinics in Kenya, with installation and servicing.',

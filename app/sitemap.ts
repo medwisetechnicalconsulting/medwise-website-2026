@@ -20,6 +20,7 @@ const LAST_CHANGED: Record<string, string> = {
   '/blog': '2026-12-12',
   '/products/spare-parts': '2026-12-12',
   '/products/hospital-furniture': '2026-12-15',
+  '/products/dental': '2026-12-15',
 };
 const changed = (route: string) => new Date(LAST_CHANGED[route] ?? LAST_CHANGED.default);
 
