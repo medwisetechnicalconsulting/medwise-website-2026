@@ -2,6 +2,7 @@ import { PRODUCTS_CATALOG, CATEGORIES_CONFIG, type Product, type ProductCategory
 import { ORTHO_CATALOG, ORTHO_CATEGORIES_CONFIG } from '@/lib/orthopaedics';
 import { FURNITURE_CATALOG, FURNITURE_CATEGORIES_CONFIG } from '@/lib/hospital-furniture';
 import { DENTAL_CATALOG, DENTAL_CATEGORIES_CONFIG } from '@/lib/dental';
+import { MATERNITY_CATALOG, MATERNITY_CATEGORIES_CONFIG } from '@/lib/maternity';
 
 // Every product catalogue that has its own product pages at /products/<id>.
 // Add a catalogue here and its products get pages, sitemap entries and breadcrumbs.
@@ -48,9 +49,22 @@ export const PRODUCT_CATALOGS: ProductCatalog[] = [
     specsNote:
       'Typical specifications for this type of product. The exact model, sizes and ratings are confirmed with your quotation.',
   },
+  {
+    // Also lists four hospital furniture products; their pages stay under hospital furniture.
+    slug: 'maternal-newborn',
+    label: 'Maternal and newborn',
+    products: MATERNITY_CATALOG,
+    categories: MATERNITY_CATEGORIES_CONFIG,
+    specsNote:
+      'Typical specifications for this type of product. The exact model and ratings are confirmed with your quotation.',
+  },
 ];
 
-export const ALL_PRODUCTS: Product[] = PRODUCT_CATALOGS.flatMap((catalog) => catalog.products);
+// A product listed in more than one catalogue still gets one page,
+// under the first catalogue that lists it (see findProduct).
+export const ALL_PRODUCTS: Product[] = [
+  ...new Map(PRODUCT_CATALOGS.flatMap((catalog) => catalog.products).map((p) => [p.id, p] as const)).values(),
+];
 
 export function catalogPath(catalog: ProductCatalog): string {
   return `/products/${catalog.slug}`;

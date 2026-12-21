@@ -2,6 +2,7 @@ import { PRODUCTS_CATALOG } from '@/lib/products';
 import { ORTHO_CATALOG } from '@/lib/orthopaedics';
 import { FURNITURE_CATALOG } from '@/lib/hospital-furniture';
 import { DENTAL_CATALOG } from '@/lib/dental';
+import { MATERNITY_CATALOG } from '@/lib/maternity';
 import { CONSUMABLES_CATALOG } from '@/lib/consumables';
 import { DEPARTMENTS } from '@/lib/departments';
 
@@ -186,12 +187,12 @@ export const CATALOG_CATEGORIES: CatalogCategory[] = [
   {
     slug: 'maternal-newborn',
     name: 'Maternal and newborn',
-    note: 'Delivery beds, fetal monitors, infant warmers and NICU',
+    note: 'Delivery beds and sets, incubators, warmers and phototherapy',
     group: 'departments',
-    productCount: departmentCount('maternal-newborn'),
+    productCount: MATERNITY_CATALOG.length,
     title: 'Maternity, Delivery & Newborn Equipment Kenya',
     description:
-      'Delivery beds, fetal monitors, infant warmers, incubators and phototherapy for maternity and newborn units in Kenya, with installation.',
+      'Delivery beds and sets, fetal dopplers, incubators, radiant warmers, resuscitaires, bubble CPAP and phototherapy for maternity and newborn units in Kenya.',
     intro: 'Equipment for maternity wards, delivery rooms and newborn units.',
     items: [
       'Delivery beds',
