@@ -1,4 +1,3 @@
-import { MATERNITY_CATALOG, getMaternityWhatsAppUrl } from '@/lib/maternity';
 import { THEATRE_CATALOG, getTheatreWhatsAppUrl } from '@/lib/theater';
 import { ICU_CATALOG, getIcuWhatsAppUrl } from '@/lib/icu';
 
@@ -30,7 +29,6 @@ export interface Department {
 // Category pages with their own product catalog in lib/<department>.ts.
 // Page titles, intros and descriptions come from lib/categories.ts.
 export const DEPARTMENTS: Department[] = [
-  { slug: 'maternal-newborn', products: MATERNITY_CATALOG, whatsAppUrl: (p) => getMaternityWhatsAppUrl(p) },
   { slug: 'theatre-surgical', products: THEATRE_CATALOG, whatsAppUrl: (p) => getTheatreWhatsAppUrl(p) },
   { slug: 'icu-critical-care', products: ICU_CATALOG, whatsAppUrl: (p) => getIcuWhatsAppUrl(p) },
 ];

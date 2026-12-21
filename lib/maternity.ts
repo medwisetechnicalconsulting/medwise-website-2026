@@ -1,30 +1,582 @@
-import { SITE_CONFIG } from '@/lib/seo/schema';
+import type { Product, ProductCategoryConfig } from '@/lib/products';
+import { FURNITURE_CATALOG } from '@/lib/hospital-furniture';
 
-export interface MaternityProduct {
-  id: string;
-  name: string;
-  unit?: string;
-  department: string;
-  tagline: string;
-  badge: string;
-  image: string;
-  description: string;
-  highlights: string[];
-  keySpecs: { label: string; value: string }[];
-  price: number | null;
-  priceFormatted: string;
-  warranty?: string;
-  deliveryTime: string;
+// Maternity and newborn catalogue.
+// Prices in KSh per piece. Specifications are typical for each type of item unless a brand is named;
+// the exact model and ratings are confirmed with each quotation.
+// Photos supplied by Medwise, one per product in /images/products/maternal-newborn.
+// The delivery bed, stepping stool, instrument trolley and drip stand are the same products
+// as in hospital furniture: they are listed here too, but keep their one product page there.
+
+export const MATERNITY_CATEGORIES_CONFIG: ProductCategoryConfig[] = [
+  {
+    id: 'labour-delivery',
+    name: 'Labour and delivery',
+    shortName: 'Labour and delivery',
+    description: 'Delivery beds, delivery sets, fetal dopplers, vacuum extractors, MVA kits and examination lights.',
+    iconName: 'Stethoscope',
+  },
+  {
+    id: 'newborn-care',
+    name: 'Newborn care',
+    shortName: 'Newborn care',
+    description: 'Incubators, radiant warmers, resuscitaires, bubble CPAP, phototherapy, bilirubinometers, cots and baby scales.',
+    iconName: 'Baby',
+  },
+  {
+    id: 'maternity-ward',
+    name: 'Suction and ward equipment',
+    shortName: 'Suction and ward',
+    description: 'Suction machines, ward screens, trolleys, drip stands, room heaters and waste bins.',
+    iconName: 'BedSingle',
+  },
+];
+
+const DELIVERY = 'Delivered across Kenya; delivery time confirmed with your quotation';
+const INSTALLED = 'Delivered and installed across Kenya; delivery time confirmed with your quotation';
+const IMG = '/images/products/maternal-newborn';
+
+/** A hospital furniture product, listed under a maternity category. */
+function fromFurniture(id: string, category: Product['category']): Product {
+  const product = FURNITURE_CATALOG.find((p) => p.id === id);
+  if (!product) throw new Error(`Unknown hospital furniture product: ${id}`);
+  return { ...product, category };
 }
 
-export const MATERNITY_CATALOG: MaternityProduct[] = [];
+export const MATERNITY_CATALOG: Product[] = [
+  // Labour and delivery
+  fromFurniture('delivery-bed-stainless-steel', 'labour-delivery'),
+  {
+    id: 'fetal-doppler',
+    name: 'Fetal Doppler',
+    model: 'Fetal doppler',
+    category: 'labour-delivery',
+    subcategory: 'Fetal monitoring',
+    price: 9000,
+    priceFormatted: 'KSh 9,000',
+    image: `${IMG}/fetal-doppler.webp`,
+    tagline: 'Handheld doppler that shows the baby\'s heart rate on a screen and plays it through a speaker.',
+    description:
+      'A handheld fetal doppler for antenatal clinics, labour wards and outreach. Put gel on the mother\'s abdomen, place the probe and the baby\'s heartbeat comes through the speaker while the screen shows the rate in beats per minute. Mothers can hear the heartbeat too. Midwives use it at every antenatal visit and to check the baby\'s heart rate between contractions in labour. It runs on batteries, so it also works where there is no power point.',
+    highlights: [
+      'Digital display of the fetal heart rate',
+      'Built-in speaker',
+      'Probe on a coiled cable',
+      'Battery powered, fits in a pocket',
+    ],
+    specs: [
+      { label: 'Display', value: 'Digital, fetal heart rate in bpm' },
+      { label: 'Probe', value: 'Ultrasound probe on a coiled cable' },
+      { label: 'Sound', value: 'Built-in speaker' },
+      { label: 'Power', value: 'Batteries' },
+      { label: 'Used for', value: 'Antenatal visits and intermittent monitoring in labour' },
+    ],
+    delivery: DELIVERY,
+  },
+  {
+    id: 'major-delivery-set',
+    name: 'Major Delivery Set with Tray',
+    model: 'Major delivery set',
+    category: 'labour-delivery',
+    subcategory: 'Delivery instrument set',
+    price: 14000,
+    priceFormatted: 'KSh 14,000',
+    image: `${IMG}/major-delivery-set.webp`,
+    tagline: 'Full set of stainless steel delivery instruments in a covered tray.',
+    description:
+      'A complete set of instruments for a delivery and for the repairs and procedures that can follow it, packed in a stainless steel tray. A typical set has artery forceps, scissors, needle holders, tissue forceps, sponge-holding forceps, a speculum, kidney dishes and a gallipot. Labour wards usually keep several sets so that one is always sterile and ready while others are being cleaned and autoclaved. The exact pieces in the set are listed on your quotation.',
+    highlights: [
+      'Stainless steel instruments',
+      'Supplied in a stainless steel tray',
+      'Can be autoclaved',
+      'Contents listed on the quotation',
+    ],
+    specs: [
+      { label: 'Material', value: 'Stainless steel' },
+      { label: 'Typical contents', value: 'Artery forceps, scissors, needle holders, tissue and sponge-holding forceps, speculum, kidney dishes, gallipot' },
+      { label: 'Supplied with', value: 'Stainless steel tray' },
+      { label: 'Sterilisation', value: 'Autoclave' },
+    ],
+    delivery: DELIVERY,
+  },
+  {
+    id: 'minor-delivery-set',
+    name: 'Minor Delivery Set with Tray',
+    model: 'Minor delivery set',
+    category: 'labour-delivery',
+    subcategory: 'Delivery instrument set',
+    price: 6500,
+    priceFormatted: 'KSh 6,500',
+    image: `${IMG}/minor-delivery-set.webp`,
+    tagline: 'Basic delivery instruments with a tray and kidney dishes for normal deliveries.',
+    description:
+      'The basic instruments for a normal delivery: artery forceps to clamp the cord, scissors to cut it and for an episiotomy, and kidney dishes, supplied with a tray. It suits health centres, dispensaries and maternity units that need enough sets for a busy shift. For deliveries that need repairs or more instruments, see the major delivery set.',
+    highlights: [
+      'Stainless steel instruments',
+      'Tray and kidney dishes included',
+      'Can be autoclaved',
+      'For routine, normal deliveries',
+    ],
+    specs: [
+      { label: 'Material', value: 'Stainless steel' },
+      { label: 'Typical contents', value: 'Artery forceps, scissors, kidney dishes' },
+      { label: 'Supplied with', value: 'Tray' },
+      { label: 'Sterilisation', value: 'Autoclave' },
+    ],
+    delivery: DELIVERY,
+  },
+  {
+    id: 'vacuum-extractor',
+    name: 'Obstetric Vacuum Extractor (Ventouse)',
+    model: 'Vacuum extractor',
+    category: 'labour-delivery',
+    subcategory: 'Assisted delivery',
+    price: 18500,
+    priceFormatted: 'KSh 18,500',
+    image: `${IMG}/vacuum-extractor.webp`,
+    tagline: 'Ventouse with a silicone cup, handle and tubing for assisted vaginal delivery.',
+    description:
+      'When the second stage of labour stops progressing, a vacuum extractor lets the midwife or doctor help the baby out without a caesarean. The soft silicone cup goes on the baby\'s head, the vacuum holds it in place and the clinician pulls gently with each contraction. The set comes with the cup, a handle and connecting tubing. The cup and tubing can be cleaned and sterilised for the next delivery.',
+    highlights: [
+      'Soft Silastic (silicone) cup',
+      'Handle and connecting tubing',
+      'Reusable after cleaning and sterilisation',
+      'For assisted vaginal delivery',
+    ],
+    specs: [
+      { label: 'Cup', value: 'Silastic (silicone) ventouse cup' },
+      { label: 'Included', value: 'Cup, handle, connecting tubing' },
+      { label: 'Used for', value: 'Assisted vaginal delivery' },
+    ],
+    delivery: DELIVERY,
+  },
+  {
+    id: 'mva-kit-double-valve',
+    name: 'MVA Kit, Double Valve, with Cannulas',
+    model: 'MVA kit',
+    category: 'labour-delivery',
+    subcategory: 'Uterine evacuation',
+    price: 3500,
+    priceFormatted: 'KSh 3,500',
+    image: `${IMG}/mva-kit.webp`,
+    tagline: 'Double valve manual vacuum aspirator with a set of cannulas. Can be autoclaved.',
+    description:
+      'A manual vacuum aspiration (MVA) kit for emptying the uterus after an incomplete miscarriage, and for taking endometrial samples. The syringe is charged by hand, so it needs no electricity or suction machine, and the procedure can be done in a procedure room rather than theatre. The double valve lets the clinician hold the vacuum and release it with a button. The kit comes with cannulas in a range of sizes, and the aspirator can be autoclaved.',
+    highlights: [
+      'Double valve aspirator',
+      'Cannulas in several sizes',
+      'Needs no electricity',
+      'Can be autoclaved',
+    ],
+    specs: [
+      { label: 'Aspirator', value: 'Hand-held, double valve' },
+      { label: 'Included', value: 'Aspirator and cannulas' },
+      { label: 'Power', value: 'None, hand operated' },
+      { label: 'Sterilisation', value: 'Autoclave' },
+    ],
+    delivery: DELIVERY,
+  },
+  {
+    id: 'led-examination-light',
+    name: 'LED Examination Light, Mobile',
+    model: 'LED examination light',
+    category: 'labour-delivery',
+    subcategory: 'Examination light',
+    price: 16000,
+    priceFormatted: 'KSh 16,000',
+    image: `${IMG}/led-examination-light.webp`,
+    tagline: 'LED light head on a wheeled stand with a flexible arm, for examinations and suturing.',
+    description:
+      'A mobile examination light for delivery rooms, examination rooms and minor procedures. The LED head sits on an arm that bends and holds its position, so you can point the light exactly where you are working, for example when repairing a tear after delivery. The stand has wheels and moves from bed to bed. LEDs stay cool and rarely need replacing.',
+    highlights: [
+      'LED light head',
+      'Arm holds its position',
+      'Wheeled stand',
+      'Runs cool',
+    ],
+    specs: [
+      { label: 'Light', value: 'LED' },
+      { label: 'Mounting', value: 'Mobile stand with wheels' },
+      { label: 'Arm', value: 'Adjustable, holds position' },
+      { label: 'Power', value: 'Mains' },
+    ],
+    delivery: DELIVERY,
+  },
 
-export function getMaternityWhatsAppUrl(
-  product: MaternityProduct,
-  options?: { customBaseUrl?: string }
-): string {
-  const phone = SITE_CONFIG.whatsappNumber;
-  const baseUrl = options?.customBaseUrl || SITE_CONFIG.url;
-  const text = `Hello Medwise Technical Consulting, I am inquiring about ${product.name} (${product.priceFormatted}). Please share availability, specifications, and delivery details: ${baseUrl}/products/maternal-newborn#${product.id}`;
-  return `https://wa.me/${phone}?text=${encodeURIComponent(text)}`;
-}
+  // Newborn care
+  {
+    id: 'infant-incubator',
+    name: 'Infant Incubator',
+    model: 'Infant incubator',
+    category: 'newborn-care',
+    subcategory: 'Incubator',
+    price: 250000,
+    priceFormatted: 'KSh 250,000',
+    image: `${IMG}/infant-incubator.webp`,
+    tagline: 'Closed incubator with temperature control and a clear hood for premature and small babies.',
+    description:
+      'Premature and low birth weight babies lose heat quickly. An incubator keeps them in a warm, closed space where the air temperature is controlled and the baby can be watched through a clear hood. Nurses reach in through the hand ports to feed and turn the baby without opening the hood. The control panel shows the set and measured temperature. Before delivery we check the power supply in your newborn unit. Our engineers then install the incubator, show your nurses how to clean it and set the temperature, and service it afterwards.',
+    highlights: [
+      'Temperature control with display',
+      'Clear hood with hand ports',
+      'Mattress inside the hood',
+      'Mobile stand with a shelf',
+      'Installed and serviced by our engineers',
+    ],
+    specs: [
+      { label: 'Type', value: 'Closed infant incubator' },
+      { label: 'Control', value: 'Air temperature, with display' },
+      { label: 'Hood', value: 'Clear, with hand ports' },
+      { label: 'Stand', value: 'On wheels' },
+      { label: 'Power', value: 'Mains' },
+      { label: 'Installation', value: 'By our engineers, with staff training' },
+    ],
+    delivery: INSTALLED,
+  },
+  {
+    id: 'infant-radiant-warmer',
+    name: 'Infant Radiant Warmer',
+    model: 'Infant radiant warmer',
+    category: 'newborn-care',
+    subcategory: 'Radiant warmer',
+    price: 250000,
+    priceFormatted: 'KSh 250,000',
+    image: `${IMG}/infant-radiant-warmer.webp`,
+    tagline: 'Overhead heater above an open bassinet, so the newborn stays warm while you work.',
+    description:
+      'A radiant warmer keeps a newborn warm on an open bed, so staff can dry, examine and treat the baby from all sides. A heater above the bassinet warms the baby directly and the display shows the temperature. It belongs next to every delivery bed and in the newborn unit, for babies who need care in the first minutes and hours. Our engineers install it, check the heater and controls, and train your staff.',
+    highlights: [
+      'Overhead radiant heater',
+      'Open bassinet with side panels',
+      'Temperature display',
+      'Mobile, on wheels',
+    ],
+    specs: [
+      { label: 'Heating', value: 'Overhead radiant heater' },
+      { label: 'Bed', value: 'Open bassinet with side panels' },
+      { label: 'Display', value: 'Temperature' },
+      { label: 'Stand', value: 'On wheels' },
+      { label: 'Power', value: 'Mains' },
+    ],
+    delivery: INSTALLED,
+  },
+  {
+    id: 'infant-resuscitaire',
+    name: 'Infant Resuscitaire',
+    model: 'Infant resuscitaire',
+    category: 'newborn-care',
+    subcategory: 'Neonatal resuscitation',
+    price: 720000,
+    priceFormatted: 'KSh 720,000',
+    image: `${IMG}/infant-resuscitaire.webp`,
+    tagline: 'Radiant warmer with built-in suction, oxygen and gauges for newborn resuscitation.',
+    description:
+      'A resuscitaire puts everything needed to resuscitate a newborn in one place: a radiant warmer over the bed, suction to clear the airway, an oxygen supply and pressure gauges for breathing support. When a baby is born not breathing, there is no time to fetch separate pieces of equipment, so a resuscitaire is set up in the delivery room or theatre, ready before the birth. Our engineers install it, connect it to your oxygen supply and train your team.',
+    highlights: [
+      'Radiant warmer over the bed',
+      'Built-in suction',
+      'Oxygen supply with pressure gauges',
+      'Storage drawer under the bed',
+      'Installed by our engineers',
+    ],
+    specs: [
+      { label: 'Heating', value: 'Overhead radiant warmer' },
+      { label: 'Airway', value: 'Built-in suction' },
+      { label: 'Breathing support', value: 'Oxygen supply with pressure gauges' },
+      { label: 'Needs', value: 'Mains power and an oxygen supply' },
+      { label: 'Installation', value: 'By our engineers, with staff training' },
+    ],
+    delivery: INSTALLED,
+  },
+  {
+    id: 'pumani-bubble-cpap',
+    name: 'Pumani Bubble CPAP for Newborns',
+    model: 'Pumani bubble CPAP',
+    brand: 'Pumani',
+    category: 'newborn-care',
+    subcategory: 'Neonatal CPAP',
+    price: 250000,
+    priceFormatted: 'KSh 250,000',
+    image: `${IMG}/pumani-bubble-cpap.webp`,
+    tagline: 'Bubble CPAP machine that gives newborns breathing support through nasal prongs.',
+    description:
+      'Many premature babies struggle to breathe because their lungs collapse between breaths. Bubble CPAP keeps a gentle, steady pressure in the lungs through small nasal prongs, which helps them stay open. The Pumani was designed for newborn units in low-resource hospitals, where equipment has to be simple and dependable. The pressure is set by how deep the tube sits in a water bottle, which makes it easy to check at a glance. Flow meters on the front set the air and oxygen flow. Our engineers install it in your newborn unit and train your nurses to use it.',
+    highlights: [
+      'Bubble CPAP for newborn breathing support',
+      'Flow meters on the front panel',
+      'Pressure set by a water bottle',
+      'Simple to use and check',
+    ],
+    specs: [
+      { label: 'Brand', value: 'Pumani' },
+      { label: 'Type', value: 'Bubble CPAP' },
+      { label: 'Delivery to baby', value: 'Nasal prongs' },
+      { label: 'Controls', value: 'Flow meters on the front panel' },
+      { label: 'Power', value: 'Mains' },
+      { label: 'Installation', value: 'By our engineers, with staff training' },
+    ],
+    delivery: INSTALLED,
+  },
+  {
+    id: 'phototherapy-light',
+    name: 'Phototherapy Light (without Light Meter)',
+    model: 'Phototherapy light',
+    category: 'newborn-care',
+    subcategory: 'Phototherapy',
+    price: 68000,
+    priceFormatted: 'KSh 68,000',
+    image: `${IMG}/phototherapy-light.webp`,
+    tagline: 'Blue light unit for treating newborn jaundice, placed over a cot or incubator.',
+    description:
+      'Jaundice is common in newborns and most cases clear without treatment, but high bilirubin levels need phototherapy. The unit shines blue light on the baby\'s skin, which helps the body clear the bilirubin. It is positioned over a cot, warmer or incubator while the baby lies undressed with eyes covered. This version comes without a light meter. If you want to measure the light intensity reaching the baby, choose the model with a meter.',
+    highlights: [
+      'Blue light for neonatal jaundice',
+      'Fits over a cot, warmer or incubator',
+      'Without light meter',
+    ],
+    specs: [
+      { label: 'Light', value: 'Blue phototherapy light' },
+      { label: 'Used for', value: 'Neonatal jaundice' },
+      { label: 'Light meter', value: 'Not included' },
+      { label: 'Power', value: 'Mains' },
+    ],
+    delivery: DELIVERY,
+  },
+  {
+    id: 'phototherapy-light-with-meter',
+    name: 'Phototherapy Light with Light Meter',
+    model: 'Phototherapy light with meter',
+    category: 'newborn-care',
+    subcategory: 'Phototherapy',
+    price: 95000,
+    priceFormatted: 'KSh 95,000',
+    image: `${IMG}/phototherapy-light-with-meter.webp`,
+    tagline: 'Phototherapy unit with a light meter, so you can check the dose the baby is getting.',
+    description:
+      'The same treatment for newborn jaundice, with a light meter included. The light gets weaker as lamps age and as the distance to the baby changes, and you cannot judge this by eye. A light meter shows the intensity reaching the baby, so nurses can confirm the baby is getting enough light and know when it is time to adjust the unit or replace the lamps.',
+    highlights: [
+      'Blue light for neonatal jaundice',
+      'Light meter to check intensity',
+      'Fits over a cot, warmer or incubator',
+      'Shows when the lamps need attention',
+    ],
+    specs: [
+      { label: 'Light', value: 'Blue phototherapy light' },
+      { label: 'Used for', value: 'Neonatal jaundice' },
+      { label: 'Light meter', value: 'Included' },
+      { label: 'Power', value: 'Mains' },
+    ],
+    delivery: DELIVERY,
+  },
+  {
+    id: 'transcutaneous-bilirubinometer',
+    name: 'Transcutaneous Bilirubinometer',
+    model: 'Bilirubinometer',
+    category: 'newborn-care',
+    subcategory: 'Jaundice screening',
+    price: 250000,
+    priceFormatted: 'KSh 250,000',
+    image: `${IMG}/bilirubinometer.webp`,
+    tagline: 'Measures a newborn\'s bilirubin through the skin, with no blood sample.',
+    description:
+      'Checking a baby for jaundice usually means a heel prick and a lab test. A transcutaneous bilirubinometer gives an estimate in seconds: hold it against the baby\'s forehead or chest and press, and the screen shows the reading. There is no needle and no waiting, so you can screen every baby before discharge and follow jaundiced babies day by day. A high reading tells you which babies need a blood test or phototherapy.',
+    highlights: [
+      'No blood sample needed',
+      'Reading in seconds',
+      'Handheld, fits in a pocket',
+      'For screening and follow-up of jaundice',
+    ],
+    specs: [
+      { label: 'Method', value: 'Transcutaneous (through the skin)' },
+      { label: 'Display', value: 'Digital bilirubin reading' },
+      { label: 'Type', value: 'Handheld' },
+      { label: 'Used for', value: 'Newborn jaundice screening and follow-up' },
+    ],
+    delivery: DELIVERY,
+  },
+  {
+    id: 'baby-cot-stainless-steel',
+    name: 'Baby Cot, Stainless Steel, with Mattress',
+    model: 'Baby cot',
+    category: 'newborn-care',
+    subcategory: 'Baby cot',
+    price: 16000,
+    priceFormatted: 'KSh 16,000',
+    image: `${IMG}/baby-cot.webp`,
+    tagline: 'Stainless steel cot on wheels with a mattress and a storage shelf underneath.',
+    description:
+      'A hospital baby cot for postnatal wards and newborn units. The stainless steel frame has railed sides and wipes clean between babies. It sits on wheels so it can stay beside the mother\'s bed and move with her. A mattress is included and the shelf underneath holds nappies, clothes and blankets.',
+    highlights: [
+      'Stainless steel frame with railed sides',
+      'Mattress included',
+      'Storage shelf underneath',
+      'On wheels',
+    ],
+    specs: [
+      { label: 'Frame', value: 'Stainless steel' },
+      { label: 'Included', value: 'Mattress' },
+      { label: 'Storage', value: 'Lower shelf' },
+      { label: 'Mobility', value: 'Wheels' },
+    ],
+    delivery: DELIVERY,
+  },
+  {
+    id: 'digital-baby-weighing-scale',
+    name: 'Digital Baby Weighing Scale (20 kg)',
+    model: 'Baby weighing scale',
+    category: 'newborn-care',
+    subcategory: 'Baby scale',
+    price: 6500,
+    priceFormatted: 'KSh 6,500',
+    image: `${IMG}/baby-weighing-scale.webp`,
+    tagline: 'Digital scale with a curved tray for weighing babies up to 20 kg.',
+    description:
+      'Birth weight is one of the first things recorded for every baby, and weight gain is checked at every postnatal and child welfare visit. This digital scale has a curved tray that holds the baby safely and a clear display. It weighs up to 20 kg, so the same scale serves the labour ward, the newborn unit and the child welfare clinic.',
+    highlights: [
+      'Digital display',
+      'Curved tray holds the baby safely',
+      'Up to 20 kg',
+      'For labour ward, newborn unit and child welfare clinic',
+    ],
+    specs: [
+      { label: 'Capacity', value: '20 kg' },
+      { label: 'Display', value: 'Digital' },
+      { label: 'Tray', value: 'Curved' },
+    ],
+    delivery: DELIVERY,
+  },
+
+  // Suction and ward equipment
+  {
+    id: 'electric-suction-machine-two-bottle',
+    name: 'Electric Suction Machine, Two Bottles',
+    model: 'Suction machine, 2 bottle',
+    category: 'maternity-ward',
+    subcategory: 'Suction machine',
+    price: 22000,
+    priceFormatted: 'KSh 22,000',
+    image: `${IMG}/suction-machine-two-bottle.webp`,
+    tagline: 'Mobile electric suction with two collection bottles and a vacuum gauge.',
+    description:
+      'An electric suction machine on wheels for labour wards, theatres and wards. It clears secretions and fluids, for example from a mother\'s airway or during a procedure. With two collection bottles, suction can continue while one bottle is being emptied. A gauge on the front shows the vacuum and a knob adjusts it.',
+    highlights: [
+      'Two collection bottles',
+      'Vacuum gauge and regulator',
+      'Mobile cabinet on wheels',
+      'Mains powered',
+    ],
+    specs: [
+      { label: 'Bottles', value: '2' },
+      { label: 'Controls', value: 'Vacuum gauge and regulator' },
+      { label: 'Mobility', value: 'Cabinet on wheels' },
+      { label: 'Power', value: 'Mains' },
+    ],
+    delivery: DELIVERY,
+  },
+  {
+    id: 'portable-suction-unit-one-bottle',
+    name: 'Portable Suction Unit, One Bottle',
+    model: 'Suction unit, 1 bottle',
+    category: 'maternity-ward',
+    subcategory: 'Suction machine',
+    price: 11500,
+    priceFormatted: 'KSh 11,500',
+    image: `${IMG}/suction-unit-one-bottle.webp`,
+    tagline: 'Compact suction unit with one collection bottle, for the bedside or a small clinic.',
+    description:
+      'A compact, portable suction unit for removing fluids and secretions. It sits on a trolley or bedside table and is light enough to carry between rooms. It has one collection bottle, a vacuum gauge and a pressure regulator. A good choice for smaller maternity units and clinics, or as a second machine in a busy labour ward.',
+    highlights: [
+      'One collection bottle',
+      'Vacuum gauge and pressure regulator',
+      'Compact and portable',
+      'Mains powered',
+    ],
+    specs: [
+      { label: 'Bottles', value: '1' },
+      { label: 'Controls', value: 'Vacuum gauge and pressure regulator' },
+      { label: 'Type', value: 'Portable, tabletop' },
+      { label: 'Power', value: 'Mains' },
+    ],
+    delivery: DELIVERY,
+  },
+  {
+    id: 'ward-screen-four-fold',
+    name: 'Ward Screen, Stainless Steel, 4 Folds',
+    model: 'Ward screen',
+    category: 'maternity-ward',
+    subcategory: 'Ward screen',
+    price: 10000,
+    priceFormatted: 'KSh 10,000',
+    image: `${IMG}/ward-screen.webp`,
+    tagline: 'Four-panel stainless steel screen with blue curtains, on wheels, for patient privacy.',
+    description:
+      'A folding privacy screen for wards, labour rooms and examination areas. It has four stainless steel panels with blue curtains and wheels at the base, so it can be opened around a bed in seconds and folded flat against the wall when not needed. The curtains come off for washing.',
+    highlights: [
+      'Four folding panels',
+      'Stainless steel frame',
+      'Blue curtains',
+      'On wheels',
+    ],
+    specs: [
+      { label: 'Panels', value: '4, folding' },
+      { label: 'Frame', value: 'Stainless steel' },
+      { label: 'Curtains', value: 'Blue' },
+      { label: 'Mobility', value: 'Wheels' },
+    ],
+    delivery: DELIVERY,
+  },
+  fromFurniture('stepping-stool', 'maternity-ward'),
+  fromFurniture('instrument-trolley', 'maternity-ward'),
+  fromFurniture('drip-stand', 'maternity-ward'),
+  {
+    id: 'room-heater',
+    name: 'Electric Room Heater',
+    model: 'Room heater',
+    category: 'maternity-ward',
+    subcategory: 'Room heater',
+    price: 3800,
+    priceFormatted: 'KSh 3,800',
+    image: `${IMG}/room-heater.webp`,
+    tagline: 'Portable electric heater on wheels to keep nursery and maternity rooms warm.',
+    description:
+      'Newborns get cold quickly, especially at night and in the highlands. A warm room is part of keeping them warm, alongside skin-to-skin contact and wrapping. This portable electric heater has a dial to set the heat and moves on wheels between the nursery, postnatal ward and delivery room.',
+    highlights: [
+      'Electric, plugs into a socket',
+      'Heat setting dial',
+      'On wheels',
+      'For nurseries and maternity rooms',
+    ],
+    specs: [
+      { label: 'Type', value: 'Portable electric heater' },
+      { label: 'Controls', value: 'Heat setting dial' },
+      { label: 'Mobility', value: 'Wheels' },
+      { label: 'Power', value: 'Mains' },
+    ],
+    delivery: DELIVERY,
+  },
+  {
+    id: 'pedal-bin-30l',
+    name: 'Pedal Bin, 30 Litres (Black, Yellow or Red)',
+    model: 'Pedal bin 30 L',
+    category: 'maternity-ward',
+    subcategory: 'Waste bin',
+    price: 1500,
+    priceFormatted: 'KSh 1,500',
+    image: `${IMG}/pedal-bins.webp`,
+    tagline: '30 litre foot-pedal bin in black, yellow or red for sorting healthcare waste.',
+    description:
+      'A 30 litre bin with a foot pedal, so staff open it without touching the lid. It comes in three colours for sorting waste where it is made: most facilities in Kenya use black for general waste, yellow for infectious waste and red for highly infectious and anatomical waste. A labour ward usually needs one of each colour at every delivery bed area. Price is per bin; tell us how many of each colour you need.',
+    highlights: [
+      '30 litres',
+      'Foot pedal, hands-free lid',
+      'Black, yellow or red',
+      'Price per bin',
+    ],
+    specs: [
+      { label: 'Capacity', value: '30 litres' },
+      { label: 'Opening', value: 'Foot pedal' },
+      { label: 'Colours', value: 'Black, yellow, red' },
+    ],
+    delivery: DELIVERY,
+  },
+];

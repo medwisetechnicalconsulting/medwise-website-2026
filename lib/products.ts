@@ -24,7 +24,11 @@ export type ProductCategory =
   | 'dental-units'
   | 'endodontics'
   | 'restorative-hygiene'
-  | 'compressors-sterilisation';
+  | 'compressors-sterilisation'
+  // Maternity and newborn (lib/maternity.ts)
+  | 'labour-delivery'
+  | 'newborn-care'
+  | 'maternity-ward';
 
 export interface ProductSpecItem {
   label: string;
