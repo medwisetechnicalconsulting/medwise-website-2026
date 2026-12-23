@@ -1,4 +1,3 @@
-import { THEATRE_CATALOG, getTheatreWhatsAppUrl } from '@/lib/theater';
 import { ICU_CATALOG, getIcuWhatsAppUrl } from '@/lib/icu';
 
 // All department catalogs share the same product shape.
@@ -29,7 +28,6 @@ export interface Department {
 // Category pages with their own product catalog in lib/<department>.ts.
 // Page titles, intros and descriptions come from lib/categories.ts.
 export const DEPARTMENTS: Department[] = [
-  { slug: 'theatre-surgical', products: THEATRE_CATALOG, whatsAppUrl: (p) => getTheatreWhatsAppUrl(p) },
   { slug: 'icu-critical-care', products: ICU_CATALOG, whatsAppUrl: (p) => getIcuWhatsAppUrl(p) },
 ];
 

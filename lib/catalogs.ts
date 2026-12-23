@@ -3,6 +3,7 @@ import { ORTHO_CATALOG, ORTHO_CATEGORIES_CONFIG } from '@/lib/orthopaedics';
 import { FURNITURE_CATALOG, FURNITURE_CATEGORIES_CONFIG } from '@/lib/hospital-furniture';
 import { DENTAL_CATALOG, DENTAL_CATEGORIES_CONFIG } from '@/lib/dental';
 import { MATERNITY_CATALOG, MATERNITY_CATEGORIES_CONFIG } from '@/lib/maternity';
+import { THEATRE_CATALOG, THEATRE_CATEGORIES_CONFIG } from '@/lib/theatre';
 
 // Every product catalogue that has its own product pages at /products/<id>.
 // Add a catalogue here and its products get pages, sitemap entries and breadcrumbs.
@@ -55,6 +56,15 @@ export const PRODUCT_CATALOGS: ProductCatalog[] = [
     label: 'Maternal and newborn',
     products: MATERNITY_CATALOG,
     categories: MATERNITY_CATEGORIES_CONFIG,
+    specsNote:
+      'Typical specifications for this type of product. The exact model and ratings are confirmed with your quotation.',
+  },
+  {
+    // Also lists five furniture and maternity products; their pages stay under those catalogues.
+    slug: 'theatre-surgical',
+    label: 'Theatre and surgical',
+    products: THEATRE_CATALOG,
+    categories: THEATRE_CATEGORIES_CONFIG,
     specsNote:
       'Typical specifications for this type of product. The exact model and ratings are confirmed with your quotation.',
   },
