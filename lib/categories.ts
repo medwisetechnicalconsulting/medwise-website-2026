@@ -3,6 +3,7 @@ import { ORTHO_CATALOG } from '@/lib/orthopaedics';
 import { FURNITURE_CATALOG } from '@/lib/hospital-furniture';
 import { DENTAL_CATALOG } from '@/lib/dental';
 import { MATERNITY_CATALOG } from '@/lib/maternity';
+import { THEATRE_CATALOG } from '@/lib/theatre';
 import { CONSUMABLES_CATALOG } from '@/lib/consumables';
 import { DEPARTMENTS } from '@/lib/departments';
 
@@ -121,12 +122,12 @@ export const CATALOG_CATEGORIES: CatalogCategory[] = [
   {
     slug: 'theatre-surgical',
     name: 'Theatre and surgical',
-    note: 'Operating tables, theatre lights, anaesthesia, instruments and suction',
+    note: 'Operating tables, theatre lights, anaesthesia, surgical sets and autoclaves',
     group: 'departments',
-    productCount: departmentCount('theatre-surgical'),
+    productCount: THEATRE_CATALOG.length,
     title: 'Operating Theatre & Surgical Equipment Kenya',
     description:
-      'Operating tables, theatre lights, anaesthesia machines, diathermy, surgical instruments and suction machines in Kenya, with installation.',
+      'Operating tables, theatre lights, anaesthesia machines, diathermy, surgical sets and autoclaves in Kenya, with prices in KSh and installation.',
     intro:
       'Equipment for operating theatres and procedure rooms. We plan the theatre layout with you, then supply, install and commission the equipment and train your team.',
     items: [

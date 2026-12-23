@@ -28,7 +28,13 @@ export type ProductCategory =
   // Maternity and newborn (lib/maternity.ts)
   | 'labour-delivery'
   | 'newborn-care'
-  | 'maternity-ward';
+  | 'maternity-ward'
+  // Theatre and surgical (lib/theatre.ts)
+  | 'theatre-equipment'
+  | 'anaesthesia-airway'
+  | 'surgical-sets'
+  | 'theatre-autoclaves'
+  | 'theatre-furniture-wear';
 
 export interface ProductSpecItem {
   label: string;

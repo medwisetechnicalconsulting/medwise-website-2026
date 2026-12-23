@@ -19,11 +19,12 @@ const LAST_CHANGED: Record<string, string> = {
   default: '2026-12-13',
   '/blog': '2026-12-12',
   '/products/spare-parts': '2026-12-12',
-  '/products': '2026-12-22',
+  '/products': '2026-12-23',
   '/products/orthopaedics-home-care': '2026-12-14',
   '/products/hospital-furniture': '2026-12-15',
   '/products/dental': '2026-12-15',
   '/products/maternal-newborn': '2026-12-22',
+  '/products/theatre-surgical': '2026-12-23',
 };
 const changed = (route: string) => new Date(LAST_CHANGED[route] ?? LAST_CHANGED.default);
 
